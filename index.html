@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14171a">
+  <title>Ballistik</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <select id="profile-select" aria-label="Aktives Profil"></select>
+  </header>
+
+  <main>
+    <section id="view-shot" class="view">
+      <div class="big-inputs">
+        <label>Entfernung <span>m</span><input id="c-distance" type="number" inputmode="decimal" min="1" step="1"></label>
+        <label>Wind <span>m/s</span><input id="c-windSpeed" type="number" inputmode="decimal" min="0" step="0.5"></label>
+        <label>Windrichtung
+          <span><select id="c-windDirUnit"><option value="clock">Uhr</option><option value="deg">Grad</option></select></span>
+          <input id="c-windDir" type="number" inputmode="decimal" step="1">
+        </label>
+        <label>Schusswinkel
+          <span>° <button id="angle-camera" type="button" class="inline">Kamera</button></span>
+          <input id="c-lookAngleDeg" type="number" inputmode="decimal" step="1">
+        </label>
+      </div>
+
+      <div id="shot-result" class="result"></div>
+
+      <details class="atmo">
+        <summary id="atmo-summary">Atmosphäre</summary>
+        <div class="grid">
+          <label>Temperatur <span>°C</span><input id="c-tempC" type="number" inputmode="decimal" step="1"></label>
+          <label>Luftfeuchte <span>%</span><input id="c-humidity" type="number" inputmode="decimal" min="0" max="100" step="5"></label>
+          <label>Pulvertemperatur <span>°C</span><input id="c-powderTempC" type="number" inputmode="decimal" step="1" placeholder="= Lufttemperatur"></label>
+          <label>
+            <select id="c-pressureMode"><option value="pressure">Luftdruck (Station) hPa</option><option value="altitude">Höhe ü. NN m</option></select>
+            <input id="c-pressureValue" type="number" inputmode="decimal" step="1">
+          </label>
+        </div>
+      </details>
+      <p class="disclaimer">Alle Werte sind Näherungen eines Rechenmodells. Vor der Jagd am Schießstand auf den tatsächlichen Distanzen überprüfen.</p>
+    </section>
+
+    <section id="view-table" class="view" hidden>
+      <div class="grid three">
+        <label>Von <span>m</span><input id="t-from" type="number" inputmode="decimal" min="0" step="10"></label>
+        <label>Bis <span>m</span><input id="t-to" type="number" inputmode="decimal" min="10" step="10"></label>
+        <label>Schritt <span>m</span><input id="t-step" type="number" inputmode="decimal" min="1" step="5"></label>
+      </div>
+      <div class="table-wrap"><table id="trajectory-table"></table></div>
+      <div class="card">
+        <label>Treffbereich: Zielzone <span>cm</span><input id="t-zoneCm" type="number" inputmode="decimal" min="2" step="1"></label>
+        <div id="point-blank" class="caption"></div>
+        <p class="disclaimer">Flache Bahn ohne Wind unter den aktuellen Bedingungen. 8 cm (±4 cm) entspricht der klassischen GEE.</p>
+      </div>
+      <p class="disclaimer">Höhe/Seite positiv = nach oben/rechts verstellen. Seite enthält Wind und Drallabweichung.</p>
+    </section>
+
+    <section id="view-reticle" class="view" hidden>
+      <label id="reticle-mag-wrap">Eingestellte Vergrößerung <span>fach</span><input id="r-mag" type="number" inputmode="decimal" min="1" step="1"></label>
+      <div id="reticle"></div>
+      <p id="reticle-caption" class="caption"></p>
+      <p class="disclaimer">Generisches Absehen. Den roten Punkt ins Ziel legen. 1. Bildebene: die Teilung stimmt bei jeder Vergrößerung. 2. Bildebene: Striche gelten für die oben eingestellte Vergrößerung.</p>
+    </section>
+
+    <section id="view-truing" class="view" hidden>
+      <p>Auf Distanz schießen, die tatsächlich nötige Höhenkorrektur ermitteln und hier eintragen. Die App passt die V0 so an, dass die Rechnung zum Treffer passt. Es gelten die Atmosphärenwerte vom Schuss-Bildschirm.</p>
+      <div class="grid">
+        <label>Distanz <span>m</span><input id="tr-distance" type="number" inputmode="decimal" min="100" step="10"></label>
+        <label>Gemessene Höhenkorrektur <span id="tr-unit"></span><input id="tr-measured" type="number" inputmode="decimal" step="0.1"></label>
+      </div>
+      <button id="tr-run" type="button">V0 berechnen</button>
+      <div id="tr-result" class="caption"></div>
+
+      <h3>Temperatur-Sensitivität aus zwei Messungen</h3>
+      <p>V0 derselben Munition bei zwei Temperaturen (z. B. Sommer und Winter, Chronograph).</p>
+      <div class="grid">
+        <label>V0 Messung 1 <span>m/s</span><input id="ps-v1" type="number" inputmode="decimal" step="1"></label>
+        <label>bei <span>°C</span><input id="ps-t1" type="number" inputmode="decimal" step="1"></label>
+        <label>V0 Messung 2 <span>m/s</span><input id="ps-v2" type="number" inputmode="decimal" step="1"></label>
+        <label>bei <span>°C</span><input id="ps-t2" type="number" inputmode="decimal" step="1"></label>
+      </div>
+      <button id="ps-run" type="button">Sensitivität berechnen</button>
+      <div id="ps-result" class="caption"></div>
+    </section>
+
+    <section id="view-profiles" class="view" hidden>
+      <form id="profile-form"></form>
+      <div class="buttons">
+        <button id="p-new" type="button">Neues Profil</button>
+        <button id="p-copy" type="button">Kopieren</button>
+        <button id="p-delete" type="button" class="danger">Löschen</button>
+      </div>
+    </section>
+  </main>
+
+  <nav>
+    <button data-view="shot" class="active">Schuss</button>
+    <button data-view="table">Tabelle</button>
+    <button data-view="reticle">Absehen</button>
+    <button data-view="truing">Abgleich</button>
+    <button data-view="profiles">Profile</button>
+  </nav>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

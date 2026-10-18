@@ -1,0 +1,342 @@
+[
+ {
+  "name": "308 Win 168gr G7, 100 m, Standardbedingungen",
+  "profile": {
+   "sightHeightCm": 4.5,
+   "zeroRangeM": 100,
+   "twistMm": 279.4,
+   "twistRight": true,
+   "weightG": 10.886,
+   "diameterMm": 7.823,
+   "lengthMm": 31.2,
+   "bc": 0.223,
+   "dragModel": "G7",
+   "v0": 790,
+   "v0TempC": 15,
+   "powderSens": 0,
+   "zeroTempC": 15,
+   "zeroPressureHpa": 1013.25
+  },
+  "conditions": {
+   "tempC": 15,
+   "pressureHpa": 1013.25,
+   "humidity": 0,
+   "windSpeed": 0,
+   "windFromDeg": 0,
+   "lookAngleDeg": 0
+  },
+  "rows": [
+   {
+    "distance": 100,
+    "elevationMrad": 6.93379575977815e-07,
+    "windageMrad": -0.02470724214820308,
+    "velocity": 723.840218562392,
+    "timeS": 0.13224546558724162
+   },
+   {
+    "distance": 200,
+    "elevationMrad": 0.7138662330352978,
+    "windageMrad": -0.04774293164900481,
+    "velocity": 660.9839887250524,
+    "timeS": 0.2768270684401158
+   },
+   {
+    "distance": 300,
+    "elevationMrad": 1.7026020538256568,
+    "windageMrad": -0.07291343591504414,
+    "velocity": 601.4437303688179,
+    "timeS": 0.43543592669041814
+   },
+   {
+    "distance": 400,
+    "elevationMrad": 2.8773683412383613,
+    "windageMrad": -0.10138447911505223,
+    "velocity": 544.7574029449809,
+    "timeS": 0.6101385107102355
+   },
+   {
+    "distance": 500,
+    "elevationMrad": 4.246096653173659,
+    "windageMrad": -0.13425279937173684,
+    "velocity": 490.58436922233875,
+    "timeS": 0.8035725611647287
+   },
+   {
+    "distance": 600,
+    "elevationMrad": 5.841179269717944,
+    "windageMrad": -0.17281514620659522,
+    "velocity": 438.84581909999565,
+    "timeS": 1.0190985699577741
+   },
+   {
+    "distance": 800,
+    "elevationMrad": 9.926829651631449,
+    "windageMrad": -0.2739174071519429,
+    "velocity": 344.73597346772885,
+    "timeS": 1.5339069615097185
+   },
+   {
+    "distance": 1000,
+    "elevationMrad": 15.64399825511601,
+    "windageMrad": -0.4104310176383764,
+    "velocity": 302.94311837954814,
+    "timeS": 2.1613386839274282
+   }
+  ]
+ },
+ {
+  "name": "308 Win G7, Seitenwind 4 m/s von rechts, kalt, Höhenlage",
+  "profile": {
+   "sightHeightCm": 4.5,
+   "zeroRangeM": 100,
+   "twistMm": 279.4,
+   "twistRight": true,
+   "weightG": 10.886,
+   "diameterMm": 7.823,
+   "lengthMm": 31.2,
+   "bc": 0.223,
+   "dragModel": "G7",
+   "v0": 790,
+   "v0TempC": 15,
+   "powderSens": 0,
+   "zeroTempC": 15,
+   "zeroPressureHpa": 1013.25
+  },
+  "conditions": {
+   "tempC": -5,
+   "pressureHpa": 900,
+   "humidity": 50,
+   "windSpeed": 4,
+   "windFromDeg": 90,
+   "lookAngleDeg": 0
+  },
+  "rows": [
+   {
+    "distance": 100,
+    "elevationMrad": -0.003082985124525095,
+    "windageMrad": 0.1866546392350621,
+    "velocity": 727.8216610878635,
+    "timeS": 0.13188150173187826
+   },
+   {
+    "distance": 200,
+    "elevationMrad": 0.700190534154762,
+    "windageMrad": 0.3931516771371104,
+    "velocity": 668.466370361644,
+    "timeS": 0.2752546222119151
+   },
+   {
+    "distance": 300,
+    "elevationMrad": 1.6683643433118576,
+    "windageMrad": 0.6175193832711763,
+    "velocity": 612.0767755010463,
+    "timeS": 0.43160096539172754
+   },
+   {
+    "distance": 400,
+    "elevationMrad": 2.809026033794867,
+    "windageMrad": 0.8611572390980207,
+    "velocity": 558.4425425886026,
+    "timeS": 0.6026503830335226
+   },
+   {
+    "distance": 500,
+    "elevationMrad": 4.1247114961073805,
+    "windageMrad": 1.1269995335987382,
+    "velocity": 507.1669450348207,
+    "timeS": 0.7905562082067714
+   },
+   {
+    "distance": 600,
+    "elevationMrad": 5.640004479441796,
+    "windageMrad": 1.4190426432398873,
+    "velocity": 458.0452550924499,
+    "timeS": 0.9980392920322249
+   },
+   {
+    "distance": 800,
+    "elevationMrad": 9.4377611804187,
+    "windageMrad": 2.101330269861851,
+    "velocity": 366.7334424135559,
+    "timeS": 1.4861582367997288
+   },
+   {
+    "distance": 1000,
+    "elevationMrad": 14.68212046189499,
+    "windageMrad": 2.9165491860364496,
+    "velocity": 304.55862217012736,
+    "timeS": 2.0947239848735006
+   }
+  ]
+ },
+ {
+  "name": "7x64 162gr G1, 200 m Fleck, Wind schräg von links vorn",
+  "profile": {
+   "sightHeightCm": 5,
+   "zeroRangeM": 200,
+   "twistMm": 220,
+   "twistRight": true,
+   "weightG": 10.5,
+   "diameterMm": 7.21,
+   "lengthMm": 32,
+   "bc": 0.45,
+   "dragModel": "G1",
+   "v0": 830,
+   "v0TempC": 15,
+   "powderSens": 0,
+   "zeroTempC": 10,
+   "zeroPressureHpa": 980
+  },
+  "conditions": {
+   "tempC": 25,
+   "pressureHpa": 960,
+   "humidity": 70,
+   "windSpeed": 3,
+   "windFromDeg": 300,
+   "lookAngleDeg": 0
+  },
+  "rows": [
+   {
+    "distance": 100,
+    "elevationMrad": -0.5948834036844097,
+    "windageMrad": -0.1504992251635251,
+    "velocity": 768.4060571729655,
+    "timeS": 0.1252225929770745
+   },
+   {
+    "distance": 200,
+    "elevationMrad": -0.012383317676336467,
+    "windageMrad": -0.30814499672059575,
+    "velocity": 709.4758051157329,
+    "timeS": 0.26066290010934634
+   },
+   {
+    "distance": 300,
+    "elevationMrad": 0.8330511734113324,
+    "windageMrad": -0.47838433432644967,
+    "velocity": 653.1013373551664,
+    "timeS": 0.40757361013226784
+   },
+   {
+    "distance": 400,
+    "elevationMrad": 1.83239217647552,
+    "windageMrad": -0.6636872172386112,
+    "velocity": 599.3606114691343,
+    "timeS": 0.567417215913148
+   },
+   {
+    "distance": 500,
+    "elevationMrad": 2.979915805170652,
+    "windageMrad": -0.8662334097340185,
+    "velocity": 548.4689558812997,
+    "timeS": 0.7418544840901009
+   },
+   {
+    "distance": 600,
+    "elevationMrad": 4.2903488117054245,
+    "windageMrad": -1.088052757156177,
+    "velocity": 500.78454190687705,
+    "timeS": 0.9327135920690557
+   },
+   {
+    "distance": 800,
+    "elevationMrad": 7.499637569428853,
+    "windageMrad": -1.595254135272857,
+    "velocity": 417.17257579906044,
+    "timeS": 1.371132370884356
+   },
+   {
+    "distance": 1000,
+    "elevationMrad": 11.699590144492143,
+    "windageMrad": -2.1841275653538226,
+    "velocity": 354.0920202332396,
+    "timeS": 1.893834496113092
+   }
+  ]
+ },
+ {
+  "name": "308 Win G7, Bergabschuss 25°",
+  "profile": {
+   "sightHeightCm": 4.5,
+   "zeroRangeM": 100,
+   "twistMm": 279.4,
+   "twistRight": true,
+   "weightG": 10.886,
+   "diameterMm": 7.823,
+   "lengthMm": 31.2,
+   "bc": 0.223,
+   "dragModel": "G7",
+   "v0": 790,
+   "v0TempC": 15,
+   "powderSens": 0,
+   "zeroTempC": 15,
+   "zeroPressureHpa": 1013.25
+  },
+  "conditions": {
+   "tempC": 15,
+   "pressureHpa": 1013.25,
+   "humidity": 0,
+   "windSpeed": 0,
+   "windFromDeg": 0,
+   "lookAngleDeg": -25
+  },
+  "rows": [
+   {
+    "distance": 100,
+    "elevationMrad": -0.12031850112537157,
+    "windageMrad": -0.027234667844933114,
+    "velocity": 724.2588319928599,
+    "timeS": 0.1321785731186047
+   },
+   {
+    "distance": 200,
+    "elevationMrad": 0.5254324753938278,
+    "windageMrad": -0.05262995205024268,
+    "velocity": 661.574155055827,
+    "timeS": 0.27665059205879805
+   },
+   {
+    "distance": 300,
+    "elevationMrad": 1.4192234537340198,
+    "windageMrad": -0.08039374207902128,
+    "velocity": 602.0213630720579,
+    "timeS": 0.4351088983940129
+   },
+   {
+    "distance": 400,
+    "elevationMrad": 2.4803298706803645,
+    "windageMrad": -0.11183315636209556,
+    "velocity": 545.1714401044364,
+    "timeS": 0.6096567563334215
+   },
+   {
+    "distance": 500,
+    "elevationMrad": 3.715767073058096,
+    "windageMrad": -0.14819040627767066,
+    "velocity": 490.71514719095444,
+    "timeS": 0.8029856323031662
+   },
+   {
+    "distance": 600,
+    "elevationMrad": 5.154705351253064,
+    "windageMrad": -0.1909454092108298,
+    "velocity": 438.6154917160017,
+    "timeS": 1.0185319118659124
+   },
+   {
+    "distance": 800,
+    "elevationMrad": 8.837881568660944,
+    "windageMrad": -0.3035601850234215,
+    "velocity": 343.96453582354644,
+    "timeS": 1.5341141516381833
+   },
+   {
+    "distance": 1000,
+    "elevationMrad": 13.971285381381815,
+    "windageMrad": -0.45542454798086496,
+    "velocity": 304.3974324741017,
+    "timeS": 2.160286888533032
+   }
+  ]
+ }
+]

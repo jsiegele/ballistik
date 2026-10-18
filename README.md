@@ -1,0 +1,89 @@
+# Ballistik – Web-App (PWA)
+
+Ballistikrechner für Jagd und Schießen. Workflow angelehnt an Strelok (Profile → Schuss → Tabelle/Absehen),
+Gestaltung, Code und Daten eigenständig. Läuft offline im Browser und lässt sich auf Android als App installieren.
+
+## Aufbau
+
+| Datei | Zweck |
+|---|---|
+| `core/ballistics.js` | Rechenkern: 3DOF-Punktmasse, RK4, G1/G7, Miller-Stabilität, Litz-Drallabweichung, Truing |
+| `core/drag-tables.js` | Standard-Widerstandstabellen G1/G7 (US Army BRL, gemeinfreie Messdaten) |
+| `app.js` | Zustand, Speicherung (localStorage), Verdrahtung |
+| `profiles.js` | Profilformular (Waffe, Geschoss, V0, Einschussbedingungen, Optik) |
+| `views.js` | Ergebnis, Tabelle, generisches Absehen |
+| `sw.js`, `manifest.webmanifest` | Offline-Betrieb und Installation |
+| `test/` | Unit-Tests gegen py_ballisticcalc-Referenzwerte |
+| `tools/make_reference.py` | erzeugt `test/reference.json` |
+
+Keine Abhängigkeiten, kein Build-Schritt.
+
+## Starten
+
+```sh
+python3 -m http.server 8765      # dann http://localhost:8765
+npm test                         # Rechenkern-Tests (Node ≥ 20)
+```
+
+Auf dem Handy installieren: Service Worker und „Zum Startbildschirm hinzufügen“ brauchen HTTPS,
+z. B. GitHub Pages oder Netlify. Über `http://<LAN-IP>` läuft die App, aber nicht offline/installierbar.
+Die Winkelmessung per Kamera braucht ebenfalls HTTPS (Kamera + Lagesensor). Zum Testen im WLAN ohne Hosting:
+in Chrome auf Android `chrome://flags/#unsafely-treat-insecure-origin-as-secure` öffnen,
+`http://<Mac-IP>:8765` eintragen, aktivieren, Chrome neu starten.
+Nach Dateiänderungen `CACHE` in `sw.js` hochzählen.
+
+## Android-App (APK, offline)
+
+Capacitor 8 packt die Web-Dateien in eine native App (`android/`); alles liegt lokal in der APK, kein Netz nötig.
+Voraussetzungen (per Homebrew): `openjdk@21`, `android-commandlinetools`, SDK in `~/Library/Android/sdk`
+(platform-tools, platforms;android-36, build-tools;36.0.0).
+
+```sh
+export JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home ANDROID_HOME=$HOME/Library/Android/sdk
+npm install
+npm run build:apk     # → android/app/build/outputs/apk/debug/app-debug.apk
+~/Library/Android/sdk/platform-tools/adb install -r android/app/build/outputs/apk/debug/app-debug.apk
+```
+
+Nach Änderungen an den Web-Dateien einfach `npm run build:apk` erneut. Die Kamera-Berechtigung steht in
+`android/app/src/main/AndroidManifest.xml`. Die App-Icons in `android/app/src/main/res/mipmap-*` stammen aus `icon-512.png`.
+
+## Winkelmessung per Kamera
+
+Button „Kamera“ beim Schusswinkel: Rückkamera mit Fadenkreuz, Winkel kommt aus dem Lagesensor
+(`deviceorientation`, β/γ → Neigung der Kamera-Achse, hoch- und querformat-unabhängig, leicht geglättet).
+Fadenkreuz aufs Ziel, „Übernehmen“ setzt den gerundeten Winkel.
+
+## Genauigkeit
+
+Abweichung zu py_ballisticcalc 3.1.1 bis 1000 m: ≤ 0,5 % bzw. ≤ 0,03 mrad (Höhe, Seite, Geschwindigkeit).
+Zwei bewusste Unterschiede bei Schusswinkel (in den Tests dokumentiert):
+- Visierhöhe rechtwinklig zur Visierlinie statt senkrecht (≈ 0,04 mrad bei 25° auf 100 m).
+- Seitenwinkel bezogen auf Schräg- statt Horizontalentfernung.
+
+Vereinfachungen: konstanter Wind über die ganze Bahn, kein Coriolis, Windage-Nullung ignoriert Drallabweichung
+auf Einschussentfernung. Werte sind Näherungen und müssen am Schießstand verifiziert werden.
+
+## Jagd-Funktionen (Ideen aus py-ballisticcalc, eigene Umsetzung)
+
+- **Treffbereich / GEE** (Tabelle): für eine Zielzone (Standard 8 cm = ±4 cm) bis wohin man ohne Korrektur trifft,
+  mit aktuellem Einschuss und mit günstigster Einschießentfernung (Scheitel = obere Zonengrenze). Flache Bahn, kein Wind.
+- **Absehen in der 2. Bildebene** (Profil → Optik): Haltepunkt in Strichen für die eingestellte Vergrößerung,
+  Strichwert = Nennwert × Teilungs-Vergrößerung / eingestellte Vergrößerung. Klicks am Turm sind davon unabhängig.
+- **Pulvertemperatur** getrennt von der Lufttemperatur (Atmosphäre, leer = Lufttemperatur) und
+  **Sensitivität aus zwei V0-Messungen** (Abgleich).
+- **Mindestenergie** (Profil → Jagd): Energie darunter wird im Schuss-Bildschirm und in der Tabelle rot markiert.
+  Den gesetzlichen Wert für Wildart und Land/Bundesland selbst eintragen.
+
+## Konventionen
+
+- Windrichtung: Uhr (12 = von vorn, 3 = von rechts) oder Grad (0 = von vorn, 90 = von rechts).
+- Schusswinkel: positiv bergauf, negativ bergab. Entfernung = Schrägentfernung (Entfernungsmesser-Wert).
+- Korrekturen positiv = nach oben / rechts verstellen. Haltepunkt im Absehen = Punkt, der ins Ziel gelegt wird.
+- Luftdruck = Stationsdruck (nicht QNH); alternativ Höhe ü. NN (ICAO-Standardatmosphäre).
+- Pulvertemperatur = Lufttemperatur.
+
+## Lizenz
+
+Der Rechenkern ist eine eigene Implementierung (kein portierter LGPL-Code); py_ballisticcalc (LGPL-3.0) wird nur
+außerhalb der App zur Erzeugung der Testreferenz verwendet.
