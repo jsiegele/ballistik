@@ -1,4 +1,5 @@
 Lizenztexte zur Ballistik-App
+Copyright (C) 2026 Johann Siegele
 
 
 BALLISTIK-APP: GNU General Public License 3.0

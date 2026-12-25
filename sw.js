@@ -1,5 +1,5 @@
 // Die App startet immer vom Gerät, auch bei schwachem Netz. Neue Dateien kommen nur an, wenn CACHE erhöht wird.
-const CACHE = 'ballistik-v14';
+const CACHE = 'ballistik-v15';
 const FILES = [
   './', 'index.html', 'style.css', 'views.css', 'app.js', 'store.js', 'ui.js', 'share.js', 'weather.js', 'loads.js', 'rifles.js', 'angle-camera.js',
   'core/ballistics.js', 'core/drag-tables.js', 'core/hit-probability.js', 'core/target.js', 'core/confirm.js', 'core/bullet.js',

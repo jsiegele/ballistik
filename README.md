@@ -75,7 +75,7 @@ npm run build:apk     # → android/app/build/outputs/apk/debug/app-debug.apk
 Nach Änderungen an den Web-Dateien einfach `npm run build:apk` erneut. Die Kamera-Berechtigung steht in
 `android/app/src/main/AndroidManifest.xml`. Die App-Icons in `android/app/src/main/res/mipmap-*` stammen aus `icon-512.png`.
 
-Die APKs unter [Releases](https://github.com/jsiegele/ballistik/releases) sind Testversionen: mit einem Debug-Schlüssel signiert und
+Die APKs unter [Releases](https://github.com/jsiegele/ballistik/releases) (ab 2.8, älteren fehlten die Lizenztexte) sind Testversionen: mit einem Debug-Schlüssel signiert und
 noch nicht auf einem echten Handy geprüft. Nicht ohne eigenes Kontrollschießen verwenden.
 
 ## Winkelmessung per Kamera
@@ -134,7 +134,15 @@ Der Rechenkern ist selbst geschrieben, baut aber auf der Arbeit anderer auf:
 Munitions- und Waffendaten stammen von den Herstellern und der C.I.P., die Quelle steht bei jedem Eintrag in `loads.js` und `rifles.js`.
 Die Genannten haben mit dieser App nichts zu tun und haben sie nicht geprüft. Alle Lizenztexte: `licenses.txt`, in der App unter Einstellungen.
 
+## Datenschutz
+
+Profile, Schießbuch und Einstellungen bleiben am Gerät, es gibt kein Konto, keine Werbung und keine Auswertung. Nur „Wetter am Standort
+holen“ sendet den auf etwa 1 km gerundeten Standort an Open-Meteo, dabei ist auch die IP-Adresse sichtbar. Beim Laden und Aktualisieren
+der Web-App sieht GitHub (Pages) die IP-Adresse.
+
 ## Lizenz
+
+Copyright (C) 2026 Johann Siegele
 
 Open Source unter der GNU General Public License 3.0 (`LICENSE`): nutzen, ändern und weitergeben ist erlaubt, wer weitergibt,
 muss den Quelltext unter derselben Lizenz mitliefern. Ohne Gewährleistung. Die Schrift Barlow steht unter der SIL Open Font

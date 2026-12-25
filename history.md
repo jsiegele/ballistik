@@ -4,13 +4,17 @@ Was wann geändert wurde, warum, und was noch offen ist. Bedienung und Technik s
 
 ## Aktueller Stand (25.12.2026)
 
-- Version **2.8** auf `main`.
+- Version **2.8.1** auf `main`.
 - Open Source unter GPL-3.0.
 - Web-App fürs iPhone: https://jsiegele.github.io/ballistik-app/ (öffentliches Repo `ballistik-app`, nur die fertigen Dateien).
 - Releases mit APK: https://github.com/jsiegele/ballistik/releases
-- 57 Tests bestehen. Die Bedienung ist nur im Browser geprüft, eine vollständige Prüfung am Handy steht aus.
+- 58 Tests bestehen. Die Bedienung ist nur im Browser geprüft, eine vollständige Prüfung am Handy steht aus.
 
 ## Versionen
+
+### 2.8.1 (25.12.2026)
+- Urheberangabe und Datenschutzhinweis in App und README.
+- APKs 2.0 bis 2.7 aus den Releases entfernt, weil ihnen die Lizenztexte fehlten.
 
 ### 2.8 (25.12.2026)
 - „Über diese App“ in den Einstellungen: Version, Quellcode, Quellen des Rechenkerns und alle Lizenztexte, auch offline.
@@ -92,6 +96,7 @@ Der Luftdruck macht viel aus: Bei der .338 ergeben 1013 statt 850 hPa auf 500 m 
 
 ## Offen
 
+- [ ] Offenlegung (Name und Wohnort) für die Web-App klären.
 - [ ] Vor einem kommerziellen Produkt: Open-Meteo klären, der kostenlose Zugang gilt nur für nichtkommerzielle Nutzung.
 - [ ] Am Handy prüfen: Regler, langes Drücken, Kamera, Kompass, Standort, Teilen, Profile nach dem Update.
 - [ ] Profile am Stand bestätigen, am besten auf 300 m oder weiter.
