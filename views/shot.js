@@ -1,16 +1,16 @@
 // Schuss-Bildschirm: Lösung mit Turmskalen, Entfernung, Wind, Winkel und Luft.
 import { toMrad, pressureFromAltitude, altitudeFromPressure } from '../core/ballistics.js';
-import { state, activeProfile, changed } from '../store.js';
+import { state, activeProfile, changed, solverConditions } from '../store.js';
 import { $, fmt, angleText, windText, clockText, compassText, toast } from '../ui.js';
 import { openAngleCamera } from '../angle-camera.js';
 import { renderCheckStatus } from './check.js';
-import { renderSimple } from './simple.js';
+import { assumptionText } from './simple.js';
 import { stabilityIsKnown } from './rifles.js';
 import { fetchWeather, weatherErrorText } from '../weather.js';
 
 const TRANSONIC_MACH = 1.2;
-const SLIDER_MAX_SIMPLE = 400;
-const SLIDER_MAX = 1000; // m; wer weiter schießt, tippt die Entfernung ein, die Skala wächst dann mit
+const SLIDER_MAX = 1500; // m; wer weiter schießt, tippt die Entfernung ein, die Skala wächst dann mit
+const STEP_MIN = { distance: 10, windSpeed: 0, lookAngleDeg: -80 };
 const TURRET_WINDOW = 14; // sichtbare Klicks links und rechts der Marke
 
 // Zeichen der Natur je Windstärke (Beaufort), Obergrenze in m/s.
@@ -41,7 +41,7 @@ function correctionHtml({ axis, title, clicks, mrad, words, cmText, perRev }) {
   const profile = activeProfile();
   const n = Math.round(clicks);
   const word = n === 0 ? 'passt' : words[n > 0 ? 0 : 1];
-  return `<div class="correction ${axis}">
+  return `<div class="correction ${axis}${axis === 'windage' ? ' expert' : ''}">
     <h2>${title}</h2>
     <div class="clicks${Math.abs(n) > 99 ? ' long' : ''}"><b>${Math.abs(n)}</b><span>${Math.abs(n) === 1 ? 'Klick' : 'Klicks'}<br><strong>${word}</strong></span></div>
     ${turret(n, profile.clickValue)}
@@ -72,7 +72,8 @@ function renderSolution({ row, stability }) {
       ${correctionHtml({ axis: 'windage', title: 'Seite', clicks: row.windageClicks, mrad: row.windageMrad, words: ['rechts', 'links'],
         cmText: `trifft ${fmt(Math.abs(row.sideCm))} cm ${side(row.sideCm)}`, perRev: 0 })}
     </div>
-    <dl class="impact">
+    <p class="hint simple">${assumptionText(solverConditions())}</p>
+    <dl class="impact expert">
       <div><dt>Energie</dt><dd>${fmt(row.energyJ, 0)} J</dd></div>
       <div><dt>Tempo</dt><dd>${fmt(row.velocity, 0)} m/s</dd></div>
       <div><dt>Mach</dt><dd>${fmt(row.mach, 2)}</dd></div>
@@ -120,7 +121,7 @@ function renderWeather() {
 
 // Muss vor dem Eintragen der Werte laufen, sonst kappt der Browser den Regler am alten Maximum.
 export function fitDistanceSlider() {
-  const max = Math.max(state.settings.simple ? SLIDER_MAX_SIMPLE : SLIDER_MAX, state.conditions.distance);
+  const max = Math.max(SLIDER_MAX, state.conditions.distance);
   $('distance-slider').max = max;
   $('slider-max').textContent = `${fmt(max, 0)} m`;
 }
@@ -132,10 +133,6 @@ export function renderShot(result) {
   $('pressure-label').textContent = c.pressureMode === 'altitude' ? 'Seehöhe in m' : 'Luftdruck in hPa';
   $('air-summary').textContent = `${fmt(c.tempC, 0)} °C, ${fmt(result.pressureHpa, 0)} hPa, ${fmt(c.humidity, 0)} %`;
   renderCheckStatus();
-  if (state.settings.simple) {
-    renderSimple(result, activeProfile());
-    return;
-  }
   renderSolution(result);
   renderWindDial();
   renderWindHint(result);
@@ -216,7 +213,7 @@ export function initShot() {
   for (const button of document.querySelectorAll('[data-step]')) {
     button.addEventListener('click', () => {
       const { step: key, by } = button.dataset;
-      state.conditions[key] = Math.max(key === 'distance' ? 10 : 0, state.conditions[key] + Number(by));
+      state.conditions[key] = Math.max(STEP_MIN[key], state.conditions[key] + Number(by));
       if (key === 'distance') $('distance-undo').hidden = true;
       changed();
     });

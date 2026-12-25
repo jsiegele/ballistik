@@ -25,8 +25,10 @@
 
     <section id="view-shot" class="view">
       <button id="example-hint" type="button" class="notice" hidden>Du rechnest mit einem Beispiel. Tippe hier und richte deine Waffe in fünf Schritten ein.</button>
-      <div id="solution" class="solution expert" aria-live="polite"></div>
-      <div id="simple-advice" class="simple solution card" aria-live="polite"></div>
+      <div class="result">
+        <div id="solution" aria-live="polite"></div>
+        <div id="calculate" class="card"><p id="calculate-note" role="status"></p><button id="calculate-run" type="button">Berechnen</button></div>
+      </div>
       <div class="shot-inputs">
         <button id="check-status" type="button" class="notice" hidden></button>
         <div class="card distance">
@@ -36,22 +38,19 @@
             <div class="big-field"><input id="c-distance" data-bind="conditions.distance" type="number" inputmode="decimal" min="1" max="3000" step="any"><span>m</span></div>
             <button type="button" data-step="distance" data-by="10" aria-label="10 m mehr">+</button>
           </div>
-          <input id="distance-slider" data-bind="conditions.distance" type="range" min="10" step="5" aria-label="Entfernung einstellen">
-          <div class="slider-ends hint"><span>10 m</span><span id="slider-max"></span></div>
+          <input id="distance-slider" data-bind="conditions.distance" type="range" min="0" step="10" aria-label="Entfernung einstellen">
+          <div class="slider-ends hint"><span>0 m</span><span id="slider-max"></span></div>
           <button id="distance-undo" type="button" class="notice changed" hidden></button>
         </div>
 
         <div class="card simple">
-          <h2>Wind</h2>
-          <div id="simple-wind" class="wind-choice"></div>
-          <div id="simple-side" class="segments"><button type="button" data-from="270">von links</button><button type="button" data-from="90">von rechts</button></div>
-        </div>
-
-        <div class="card simple">
-          <div class="field-head"><h2>Gelände</h2><span id="simple-angle-text" class="hint"></span></div>
-          <div id="simple-angle" class="wind-choice"></div>
+          <div class="field-head"><label for="simple-angle">Schusswinkel</label><span class="hint">bergab −</span></div>
+          <div class="stepper">
+            <button type="button" data-step="lookAngleDeg" data-by="-1" aria-label="1 Grad weniger">−</button>
+            <div class="big-field"><input id="simple-angle" data-bind="conditions.lookAngleDeg" type="number" min="-80" max="80" step="any"><span>°</span></div>
+            <button type="button" data-step="lookAngleDeg" data-by="1" aria-label="1 Grad mehr">+</button>
+          </div>
           <button type="button" data-measure-angle>Mit der Kamera messen</button>
-          <p class="hint">Bergauf und bergab wirken gleich. Entfernung so eingeben, wie der Entfernungsmesser sie anzeigt.</p>
         </div>
 
         <div class="card wind expert">
@@ -75,11 +74,11 @@
           <button type="button" data-measure-angle>Winkel und Richtung mit der Kamera messen</button>
         </div>
 
-        <div class="card">
+        <div class="card expert">
           <div class="field-head"><h2>Luft</h2><span id="air-summary" class="hint"></span></div>
           <button id="load-weather" type="button">Wetter am Standort holen</button>
-          <div id="weather-result" class="expert"></div>
-          <div class="grid expert">
+          <div id="weather-result"></div>
+          <div class="grid">
             <label>Temperatur <span>°C</span><input data-bind="conditions.tempC" type="number" min="-50" max="60" step="any"></label>
             <label>Luftfeuchte <span>%</span><input data-bind="conditions.humidity" type="number" inputmode="decimal" min="0" max="100" step="any"></label>
             <label>Druck aus
@@ -89,11 +88,7 @@
             <label>Breitengrad <span>° für Coriolis</span><input data-bind="conditions.latitudeDeg" data-nullable type="number" min="-90" max="90" step="any" placeholder="aus"></label>
           </div>
         </div>
-        <div class="card simple">
-          <label>Weiter schieße ich nicht <span>m</span><input data-bind="settings.maxShotM" type="number" inputmode="decimal" min="30" max="500" step="any"></label>
-          <p class="hint">Darüber zeigt die App „Zu weit“. Gerechnet wird mit Wind genau von der Seite.</p>
-          <button type="button" data-simple-on="false">Alle Funktionen anzeigen</button>
-        </div>
+        <button type="button" class="simple show-all" data-simple-on="false">Alle Funktionen anzeigen</button>
       </div>
       <p class="disclaimer">Alle Werte sind Näherungen eines Rechenmodells. Prüfe sie vor der Jagd am Schießstand auf den tatsächlichen Entfernungen.</p>
     </section>
@@ -208,15 +203,15 @@
     <section id="view-profiles" class="view" hidden>
       <div id="profile-list" class="profile-list"></div>
       <div class="buttons">
-        <button id="p-setup" type="button" class="primary">Neue Waffe Schritt für Schritt einrichten</button>
+        <button id="p-setup" type="button" data-leaves-form class="primary">Neue Waffe Schritt für Schritt einrichten</button>
       </div>
       <div class="buttons">
-        <button id="p-library" type="button">Aus Munitionsliste</button>
-        <button id="p-new" type="button">Leeres Profil</button>
+        <button id="p-library" type="button" data-leaves-form>Aus Munitionsliste</button>
+        <button id="p-new" type="button" data-leaves-form>Leeres Profil</button>
       </div>
       <div id="backup-hint" class="card" hidden>
         <p id="backup-text"></p>
-        <button id="backup-now" type="button">Jetzt alles sichern</button>
+        <button id="backup-now" type="button" data-leaves-form>Jetzt alles sichern</button>
       </div>
       <div id="check-card" class="card">
         <div class="field-head"><h2>Am Stand prüfen</h2><span id="check-state" class="hint"></span></div>
@@ -225,20 +220,21 @@
           <label>Geschossen auf <span>m</span><input id="check-distance" type="number" inputmode="decimal" min="10" max="2000" step="any"></label>
           <label>Treffer liegen dort <span>cm hoch</span><input id="check-height" type="number" step="any"></label>
         </div>
-        <button id="check-run" type="button">Vergleichen</button>
+        <button id="check-run" type="button" data-leaves-form>Vergleichen</button>
         <div id="check-result"></div>
         <p class="hint">Tief wird negativ eingetragen. Änderst du später Waffen- oder Munitionswerte, musst du neu prüfen. Den Klickwert prüfst du gesondert, indem du zehn Klicks drehst und nachschießt.</p>
       </div>
       <form id="profile-form"></form>
       <div class="buttons">
-        <button id="p-export" type="button">Dieses Profil exportieren</button>
-        <button id="p-import" type="button">Profil aus Datei laden</button>
+        <button id="p-export" type="button" data-leaves-form>Dieses Profil exportieren</button>
+        <button id="p-import" type="button" data-leaves-form>Profil aus Datei laden</button>
       </div>
       <input id="p-import-file" type="file" hidden>
       <div class="buttons">
-        <button id="p-copy" type="button">Profil kopieren</button>
+        <button id="p-copy" type="button" data-leaves-form>Profil kopieren</button>
         <button id="p-delete" type="button" class="danger">Profil löschen</button>
       </div>
+      <div id="save-bar" class="card"><p id="save-note" role="status"></p><button id="p-discard" type="button">Verwerfen</button><button id="p-save" type="button" class="primary">Speichern</button></div>
     </section>
   </main>
 
@@ -254,10 +250,10 @@
     <div class="field-head"><h2>Einstellungen</h2><button type="button" class="icon-button" data-close aria-label="Schließen">✕</button></div>
     <button type="button" class="expert" data-simple-on="true">Zur einfachen Ansicht</button>
     <button type="button" class="simple" data-simple-on="false">Alle Funktionen anzeigen</button>
-    <p class="hint expert">Zeigt nur, wohin du halten musst, zum Beispiel „14 cm höher halten“.</p>
+    <p class="hint expert">Nur Höhe, Entfernung und Schusswinkel, ohne Wind.</p>
     <label>Darstellung<select data-bind="settings.theme"><option value="auto">Wie das Gerät</option><option value="day">Tag</option><option value="night">Nacht</option><option value="red">Rotlicht</option></select></label>
     <label>Wind in<select data-bind="settings.windUnit"><option value="ms">m/s</option><option value="kmh">km/h</option></select></label>
-    <label>Waffen- und Geschossdaten in<select data-bind="settings.loadUnits"><option value="metric">Gramm, mm, m/s</option><option value="imperial">Grain, Zoll, fps</option></select></label>
+    <label>Waffen- und Geschossdaten in<select data-bind="settings.loadUnits"><option value="metric">mm, m/s</option><option value="imperial">Zoll, fps</option></select></label>
     <label class="check"><input data-bind="settings.keepAwake" type="checkbox"> Bildschirm eingeschaltet lassen</label>
     <h3>Sicherung</h3>
     <p class="hint">Alle Profile, das Schießbuch und die Einstellungen in einer Datei. Einspielen ersetzt den aktuellen Stand. Einzelne Profile lädst du unter „Profile“ dazu.</p>

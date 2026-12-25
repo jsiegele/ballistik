@@ -40,7 +40,7 @@ function defaultState() {
     log: [],
     saved: {}, // Profil-ID -> Stand bei der letzten Sicherung
     remindedOn: '',
-    settings: { theme: 'auto', windUnit: 'ms', loadUnits: 'metric', keepAwake: true, simple: false, maxShotM: 200 },
+    settings: { theme: 'auto', windUnit: 'ms', loadUnits: 'metric', weightUnit: 'g', keepAwake: true, simple: false },
   };
 }
 
@@ -52,6 +52,8 @@ export function upgradeState(saved) {
   for (const key of ['conditions', 'table', 'errors', 'truing', 'reticle', 'sens', 'target', 'settings']) {
     merged[key] = { ...fresh[key], ...saved[key] };
   }
+  // Bis 2.4 schaltete „Grain, Zoll, fps“ auch das Gewicht um.
+  if (!saved.settings?.weightUnit && merged.settings.loadUnits === 'imperial') merged.settings.weightUnit = 'gr';
   merged.profiles = saved.profiles.map((p) => ({ ...profileDefaults, ...p }));
   // Version 1 speicherte die Windrichtung wahlweise als Uhrzeit.
   const { windDir, windDirUnit, ...conditions } = merged.conditions;
@@ -118,11 +120,19 @@ export function markSaved(profiles) {
   changed();
 }
 
+// In der einfachen Ansicht sind Wind und Luft ausgeblendet. Statt unbemerkt alter Werte gilt die Luft vom Einschießen.
+function simpleConditions() {
+  const { distance, lookAngleDeg } = state.conditions;
+  const { zeroTempC, zeroPressureHpa } = activeProfile();
+  return { distance, lookAngleDeg, tempC: zeroTempC, pressureHpa: zeroPressureHpa, humidity: 50, windSpeed: 0, windFromDeg: 90, powderTempC: null, azimuthDeg: null, latitudeDeg: null };
+}
+
 export function unsavedProfiles() {
   return state.profiles.filter((p) => !p.isExample && state.saved[p.id] !== JSON.stringify(p));
 }
 
 export function solverConditions() {
+  if (state.settings.simple) return simpleConditions();
   const { pressureMode, pressureValue, ...rest } = state.conditions;
   return { ...rest, pressureHpa: pressureMode === 'altitude' ? pressureFromAltitude(pressureValue) : pressureValue };
 }

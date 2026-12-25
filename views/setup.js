@@ -6,6 +6,7 @@ import { state, addProfile } from '../store.js';
 import { $, esc, fmt, toast } from '../ui.js';
 import { profileFromLoad, openProfiles } from './profiles.js';
 import { rifleChoices, twistText } from './rifles.js';
+import { bindWeight, readWeightG, weightFieldHtml, weightIsPlausible } from './weight.js';
 import { minCheckDistance } from '../core/confirm.js';
 
 const PREVIEW_DISTANCES = [50, 100, 150, 200, 250, 300];
@@ -39,14 +40,16 @@ const STEPS = [
     html: () => `<p>Die Werte stehen auf der Packung oder auf der Website des Herstellers.</p><div class="grid">
       ${field('s-caliber', 'Kaliber', '', `type="text" list="calibers" value="${esc(draft?.caliber ?? '')}" required`)}
       ${numberField('s-diameter', 'Geschoss-Ø', 'mm', 4, 15, draft?.diameterMm)}
-      ${numberField('s-weight', 'Gewicht', 'g', 0.5, 80, draft?.weightG)}
+      ${weightFieldHtml('s-weight', draft?.weightG)}
       ${numberField('s-v0', 'V0', 'm/s', 150, 1500, draft?.v0)}
       ${numberField('s-bc', 'BC', '', 0.03, 1.5, draft?.bc)}
       <label>BC-Modell<select id="s-model"><option>G1</option><option>G7</option></select></label></div>
       <p class="hint">Steht nur „BC“ ohne Modell da, ist fast immer G1 gemeint.</p>`,
+    bind: () => bindWeight('s-weight', () => $('s-diameter').valueAsNumber, () => {}),
+    isValid: () => weightIsPlausible('s-weight', $('s-diameter').valueAsNumber),
     read: () => {
       const caliber = $('s-caliber').value.trim();
-      draft = profileFromLoad({ caliber, name: 'eigene Patrone', diameterMm: $('s-diameter').valueAsNumber, weightG: $('s-weight').valueAsNumber,
+      draft = profileFromLoad({ caliber, name: 'eigene Patrone', diameterMm: $('s-diameter').valueAsNumber, weightG: readWeightG('s-weight'),
         v0: $('s-v0').valueAsNumber, bc: $('s-bc').valueAsNumber, dragModel: $('s-model').value, lengthMm: null, leadFree: false }, {});
     },
   },
@@ -137,7 +140,7 @@ function renderStep(manual = false) {
   $('setup-back').textContent = step === 0 && !manual ? 'Abbrechen' : 'Zurück';
   $('setup-back').dataset.manual = hasList && manual ? '1' : '';
   $('setup').scrollTop = 0;
-  if (!asList) return;
+  if (!asList) { current.bind?.(); return; }
   const fill = () => { $('setup-list').innerHTML = listButtons(current.list($('setup-search').value)) || '<p class="hint">Nichts gefunden.</p>'; };
   fill();
   $('setup-search').addEventListener('input', fill);
@@ -172,6 +175,7 @@ export function initSetup() {
   $('setup-form').addEventListener('submit', (e) => {
     e.preventDefault(); // der Browser hat Pflichtfelder und Grenzen hier schon geprüft
     if (STEPS[step].list && $('setup-list')) return;
+    if (STEPS[step].isValid && !STEPS[step].isValid()) return; // Meldung steht am Feld
     STEPS[step].read();
     if (step === STEPS.length - 1) { finish(); return; }
     step += 1;

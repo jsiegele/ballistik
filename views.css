@@ -44,23 +44,23 @@ dd { margin: 0; font-size: 19px; font-weight: 600; font-variant-numeric: tabular
 #wind-dial .arrow path { fill: none; stroke: var(--windage); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
 #wind-dial .calm path { opacity: 0; }
 
+/* display: contents, damit der Knopf beim Scrollen über die ganze Seite haften kann */
+.result { display: contents; }
+#calculate, #save-bar { display: flex; align-items: center; gap: 10px; }
+:is(#calculate, #save-bar) p { flex: 1; margin: 0; font-size: 16px; line-height: 1.25; color: var(--muted); }
+:is(#calculate, #save-bar) button { flex: none; margin: 0; width: auto; }
+:is(#calculate, #save-bar).pending { border: 2px solid var(--elevation); }
+:is(#calculate, #save-bar).pending p { color: var(--text); font-weight: 600; }
+#calculate.pending { position: sticky; top: calc(68px + var(--top)); z-index: 4; }
+#calculate.pending button { min-height: 60px; font-size: 21px; padding-inline: 22px; }
+
 /* Einfache Ansicht */
-#simple-advice { padding: 18px 16px; margin-bottom: 12px; }
-#simple-advice strong { display: block; font-size: clamp(38px, 11.5vw, 60px); line-height: 1.08; letter-spacing: -.01em; }
-#simple-advice strong + strong { margin-top: 10px; }
-#simple-advice p { font-size: 19px; margin: 12px 0 0; }
-#simple-advice .advice-toggle { display: block; width: calc(100% + 16px); margin: -8px; padding: 8px; border: 0; text-align: left; }
-#simple-advice .advice-toggle span { display: block; margin-top: 8px; font-size: 16px; color: var(--windage); }
-#simple-advice .assumed { font-size: 16px; color: var(--muted); margin-top: 4px; }
-#simple-advice.bad { background: var(--bad-bg); color: var(--bad); }
-.wind-choice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
-.wind-choice button { min-height: 68px; text-align: left; line-height: 1.2; }
-.wind-choice :is(strong, span) { display: block; pointer-events: none; }
-.wind-choice strong { font-size: 20px; }
-.wind-choice span { font-weight: 500; font-size: 15px; color: var(--muted); }
-.wind-choice button[aria-pressed=true] { background: var(--action); color: var(--on-action); }
-.wind-choice button[aria-pressed=true] span { color: inherit; }
-#simple-side { background: var(--field); margin: 8px 0 0; }
+:root[data-simple] .corrections { grid-template-columns: 1fr; }
+:root[data-simple] .correction .clicks b { font-size: 96px; }
+:root[data-simple] .correction .clicks strong { font-size: 28px; }
+:root[data-simple] .details { font-size: 22px; }
+#solution > .hint { margin: 8px 4px 12px; }
+.show-all { width: 100%; }
 
 /* Flugbahn */
 .segments { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--panel); border-radius: 12px; padding: 4px; margin-bottom: 12px; }
@@ -134,11 +134,16 @@ td.low { color: var(--bad); font-weight: 700; }
 .profile-list span, :is(.pick-list, #library-list, #rifle-list) span { color: var(--muted); font-weight: 500; }
 fieldset legend { float: left; width: 100%; font-size: 18px; font-weight: 600; padding: 0; margin-bottom: 10px; }
 fieldset .grid { clear: both; }
+.weight-field { grid-column: 1 / -1; }
+.weight-field > div { display: grid; grid-template-columns: minmax(0, 1fr) 110px; gap: 8px; margin-top: 4px; }
+.weight-field .notice { margin: 8px 0 0; }
+#save-bar { position: sticky; bottom: calc(72px + var(--bottom)); z-index: 4; box-shadow: 0 0 0 4px var(--bg); }
+body:has(#view-profiles:not([hidden])) #toast { bottom: calc(164px + var(--bottom)); }
 
 @media (min-width: 860px) {
   #view-shot { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); gap: 0 16px; align-items: start; }
   #view-shot > .notice, #view-shot > .disclaimer { grid-column: 1 / -1; }
-  .solution { position: sticky; top: calc(72px + var(--top)); }
+  .result { display: block; position: sticky; top: calc(72px + var(--top)); }
   .clicks b { font-size: 96px; }
   #view-reticle, #view-range, #view-profiles { max-width: 680px; margin: 0 auto; }
 }

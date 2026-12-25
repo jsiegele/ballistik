@@ -15,8 +15,9 @@ Gestaltung, Code und Daten eigenständig. Läuft offline im Browser und lässt s
 - **Einrichten** in fünf Schritten; Einschuss, Visierhöhe und Klickwert sind dabei bewusst nicht vorausgefüllt.
 - **Am Stand prüfen**: vergleicht Treffer hinter der Einschussentfernung mit der Rechnung. Die Bestätigung verfällt, sobald sich ballistische Werte ändern (`core/confirm.js`).
 - **Sicherungs-Erinnerung**, wenn Profile seit der letzten Änderung nicht exportiert wurden.
-- **Einfache Ansicht** (Einstellungen): nur Entfernung, Wind und Geländeneigung, Antwort in Worten („14 cm höher halten“, „Fleck halten“ bis ±4 cm, „Zu weit“). Antippen der Antwort zeigt stattdessen die Klicks am Turm.
-- **Einstellungen**: Tag/Nacht/Rotlicht, m/s oder km/h, metrisch oder Grain/Zoll/fps, Sicherung als Datei.
+- **Einfache Ansicht** (Einstellungen): nur Höhe, Entfernung (0 bis 1500 m) und Schusswinkel. Gerechnet wird ohne Wind und mit der Luft vom Einschießen aus dem Profil, das steht beim Ergebnis.
+- **Berechnen und Speichern**: Ändert sich ein Wert, verschwindet das alte Ergebnis bis zum nächsten „Berechnen“. Profiländerungen gelten erst nach „Speichern“. Das Geschossgewicht geht in Gramm oder Grain.
+- **Einstellungen**: Tag/Nacht/Rotlicht, m/s oder km/h, mm und m/s oder Zoll und fps, Sicherung als Datei.
 
 ## Aufbau
 

@@ -7,6 +7,8 @@ import { initPath, renderPath } from './views/path.js';
 import { initReticle, renderReticle } from './views/reticle.js';
 import { initRange, renderRange, renderLog } from './views/range.js';
 import { initProfiles, renderProfiles, openProfiles } from './views/profiles.js';
+import { mayLeaveForm } from './views/profile-form.js';
+import { initCalculate, renderCalculate, showNoResult } from './views/calculate.js';
 import { initSimple } from './views/simple.js';
 import { initBackup, remindBackup } from './views/backup.js';
 import { initCheck } from './views/check.js';
@@ -24,6 +26,7 @@ function currentView() {
 function shotResult() {
   const profile = activeProfile(), conditions = solverConditions();
   const { distance } = state.conditions;
+  if (distance === 0) throw new Error('Stell zuerst die Entfernung ein.');
   const [row] = solve(profile, conditions, [distance]);
   const [windier] = solve(profile, { ...conditions, windSpeed: conditions.windSpeed + 1 }, [distance]);
   const v0 = muzzleVelocity(profile, conditions.powderTempC ?? conditions.tempC);
@@ -36,23 +39,32 @@ function shotResult() {
 }
 
 function render() {
-  const profile = activeProfile();
+  const profile = activeProfile(), view = currentView();
   applySettings();
   fitDistanceSlider();
   syncInputs();
   $('head-name').textContent = profile.name;
   $('head-detail').textContent = `Einschuss ${fmt(profile.zeroRangeM, 0)} m${profile.zeroHeightCm ? `, ${fmt(profile.zeroHeightCm)} cm hoch` : ''}`;
   $('error').hidden = true;
+  renderCalculate();
   try {
-    VIEWS[currentView()](shotResult());
+    if (view === 'profiles') renderProfiles(); // auch wenn das Profil nicht rechenbar ist, sonst ließe es sich nicht korrigieren
+    const result = shotResult();
+    if (view !== 'profiles') VIEWS[view](result);
   } catch (error) {
     $('error').hidden = false;
     $('error').textContent = error.message;
+    showNoResult();
   }
 }
 
+let shownView = null;
+
 function navigate() {
   const view = currentView();
+  if (view === shownView) return; // auch nach dem Zurückspringen unten: das Formular bleibt, wie es war
+  if (shownView === 'profiles' && !mayLeaveForm()) { location.hash = 'profiles'; return; }
+  shownView = view;
   for (const section of document.querySelectorAll('.view')) section.hidden = section.id !== `view-${view}`;
   for (const link of document.querySelectorAll('nav a')) {
     if (link.hash === `#${view}`) link.setAttribute('aria-current', 'page');
@@ -66,6 +78,7 @@ function navigate() {
 
 bindInputs();
 initShot();
+initCalculate();
 initPath();
 initReticle();
 initRange();

@@ -1,6 +1,5 @@
 // Waffenliste: setzt die Dralllänge nach Modell und Kaliber, sonst gilt der Richtwert des Kalibers.
 import { RIFLES, CALIBER_TWISTS } from '../rifles.js';
-import { activeProfile, changed } from '../store.js';
 import { $, esc, fmt, toast } from '../ui.js';
 
 const UNUSUAL_TWIST = 0.12; // ab dieser Abweichung vom Richtwert weist die App darauf hin
@@ -35,14 +34,13 @@ export function stabilityIsKnown(profile) {
   return !profile.lengthEstimated && profile.twistSource !== 'caliber';
 }
 
-export function renderTwistNote() {
-  const { text, offerUsual } = twistNote(activeProfile());
+export function renderTwistNote(profile) {
+  const { text, offerUsual } = twistNote(profile);
   $('twist-note').textContent = text;
   $('twist-usual').hidden = !offerUsual;
 }
 
-function renderRifles() {
-  const { caliber } = activeProfile();
+function renderRifles(caliber) {
   const choices = rifleChoices(caliber, $('rifle-search').value);
   $('rifle-hint').textContent = CALIBER_TWISTS[caliber]
     ? `Waffen in ${caliber}. Für ein anderes Kaliber lege zuerst ein eigenes Profil an.`
@@ -52,28 +50,25 @@ function renderRifles() {
     || '<p class="hint">Nicht in der Liste. Lies den Drall am Lauf oder im Datenblatt ab und trag ihn ein.</p>';
 }
 
-export function initRifles(refreshForm) {
+// Arbeitet auf dem Entwurf des Profilformulars, gespeichert wird erst dort.
+export function initRifles(getDraft, editDraft) {
   $('calibers').innerHTML = Object.keys(CALIBER_TWISTS).map((caliber) => `<option value="${esc(caliber)}">`).join('');
-  $('rifle-search').addEventListener('input', renderRifles);
+  $('rifle-search').addEventListener('input', () => renderRifles(getDraft().caliber));
   $('profile-form').addEventListener('click', (e) => {
     if (e.target.id === 'pick-rifle') {
       $('rifle-search').value = '';
-      renderRifles();
+      renderRifles(getDraft().caliber);
       $('rifles').showModal();
     } else if (e.target.id === 'twist-usual') {
-      Object.assign(activeProfile(), caliberTwist(activeProfile().caliber));
-      changed();
-      refreshForm();
+      editDraft(caliberTwist(getDraft().caliber));
     }
   });
   $('rifle-list').addEventListener('click', (e) => {
     const button = e.target.closest('button');
     if (!button) return;
     const { rifle, caliber, twist, left } = button.dataset;
-    Object.assign(activeProfile(), { rifle, caliber, twistMm: Number(twist), twistRight: !left, twistSource: 'rifle', isExample: false });
-    changed();
+    editDraft({ rifle, caliber, twistMm: Number(twist), twistRight: !left, twistSource: 'rifle' });
     $('rifles').close();
-    refreshForm();
-    toast('Drall übernommen. Visierhöhe, Einschuss und Klickwert bitte selbst eintragen.');
+    toast('Drall übernommen. Visierhöhe, Einschuss und Klickwert bitte selbst eintragen und dann speichern.');
   });
 }
