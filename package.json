@@ -1,12 +1,12 @@
 {
   "name": "ballistik",
-  "version": "2.7.0",
+  "version": "2.8.0",
   "private": true,
   "license": "GPL-3.0-only",
   "type": "module",
   "scripts": {
     "test": "node --test test/*.test.mjs",
-    "build:web": "rm -rf dist && mkdir dist && cp -R index.html *.css app.js store.js ui.js share.js weather.js loads.js rifles.js angle-camera.js sw.js manifest.webmanifest icon* core views fonts dist/",
+    "build:web": "rm -rf dist && mkdir dist && cp -R index.html *.css app.js store.js ui.js share.js weather.js loads.js rifles.js angle-camera.js sw.js manifest.webmanifest licenses.txt icon* core views fonts dist/",
     "publish:web": "npm test && npm run build:web && sh tools/publish-web.sh",
     "build:apk": "npm run build:web && npx cap sync android && cd android && ./gradlew assembleDebug"
   },

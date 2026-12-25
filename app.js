@@ -14,6 +14,7 @@ import { initBackup, remindBackup } from './views/backup.js';
 import { initCheck } from './views/check.js';
 import { initSetup } from './views/setup.js';
 import { initSettings, applySettings } from './views/settings.js';
+import { initAbout } from './views/about.js';
 
 const VIEWS = { shot: renderShot, path: renderPath, reticle: renderReticle, range: renderRange, profiles: renderProfiles };
 
@@ -82,6 +83,7 @@ initReticle();
 initRange();
 initProfiles();
 initSettings();
+initAbout();
 initSimple();
 initBackup();
 initCheck();

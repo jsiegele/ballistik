@@ -4,7 +4,7 @@ Was wann geändert wurde, warum, und was noch offen ist. Bedienung und Technik s
 
 ## Aktueller Stand (25.12.2026)
 
-- Version **2.7** auf `main`.
+- Version **2.8** auf `main`.
 - Open Source unter GPL-3.0.
 - Web-App fürs iPhone: https://jsiegele.github.io/ballistik-app/ (öffentliches Repo `ballistik-app`, nur die fertigen Dateien).
 - Releases mit APK: https://github.com/jsiegele/ballistik/releases
@@ -12,11 +12,15 @@ Was wann geändert wurde, warum, und was noch offen ist. Bedienung und Technik s
 
 ## Versionen
 
+### 2.8 (25.12.2026)
+- „Über diese App“ in den Einstellungen: Version, Quellcode, Quellen des Rechenkerns und alle Lizenztexte, auch offline.
+- README mit Abschnitt „Quellen und Dank“. Das Repo ist jetzt öffentlich und Open Source unter GPL-3.0.
+
 ### Web-App fürs iPhone (25.12.2026)
 - Über GitHub Pages veröffentlicht, auf den Home-Bildschirm installierbar und danach ohne Empfang nutzbar.
 - Behoben: Bei schwachem Netz blieb die Web-App beim Start hängen. Sie startet jetzt immer vom Gerät, Updates gelten ab dem nächsten Start.
 - Anzeige „Offline bereit“ in den Einstellungen, Teilen-Dialog beim Sichern und Exportieren am iPhone, eigenes Symbol.
-- Die Android-APK 2.7 enthält diese Änderungen noch nicht, sie braucht sie auch nicht.
+- Die Android-APK enthält diese Änderungen seit 2.8.
 
 ### 2.7 (25.12.2026)
 - Profilauswahl über die Kopfzeile: auswählen, OK. „Neues Profil hinzufügen“ legt eines an und öffnet es zum Bearbeiten.
@@ -88,6 +92,7 @@ Der Luftdruck macht viel aus: Bei der .338 ergeben 1013 statt 850 hPa auf 500 m 
 
 ## Offen
 
+- [ ] Vor einem kommerziellen Produkt: Open-Meteo klären, der kostenlose Zugang gilt nur für nichtkommerzielle Nutzung.
 - [ ] Am Handy prüfen: Regler, langes Drücken, Kamera, Kompass, Standort, Teilen, Profile nach dem Update.
 - [ ] Profile am Stand bestätigen, am besten auf 300 m oder weiter.
 - [ ] Beim .338-Vergleichsfall den BC 0,775 mit der Packung vergleichen, er wirkt hoch. Die Geschosslänge ist geschätzt.

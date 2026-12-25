@@ -115,7 +115,7 @@ function renderWeather() {
   if (!weather) return;
   const time = new Date(weather.time).toLocaleString('de-AT', { weekday: 'short', hour: '2-digit', minute: '2-digit' });
   $('weather-result').innerHTML = `<p class="hint">Stand ${time}. Wind ${windText(weather.windSpeed)} aus ${compassText(weather.windFromCompassDeg)}, Böen ${windText(weather.gustSpeed)}.
-    Gilt für 10 m Höhe im freien Gelände, im Wald ist es meist weniger.</p>
+    Gilt für 10 m Höhe im freien Gelände, im Wald ist es meist weniger. Quelle: Open-Meteo.</p>
     <button id="use-weather-wind" type="button">${conditions.azimuthDeg === null ? 'Für den Wind zuerst die Schussrichtung angeben' : 'Diesen Wind übernehmen'}</button>`;
   $('use-weather-wind').disabled = conditions.azimuthDeg === null;
   $('use-weather-wind').addEventListener('click', () => {

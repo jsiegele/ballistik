@@ -18,6 +18,12 @@ test('Offline-Cache enthält alle Programmdateien', () => {
   for (const file of files) assert.ok(worker.includes(`'${file}'`), `${file} fehlt in sw.js`);
 });
 
+test('Über diese App nennt die aktuelle Version, Lizenztexte sind offline dabei', () => {
+  const { version } = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
+  assert.ok(readFileSync(new URL('index.html', root), 'utf8').includes(`Version ${version.replace(/\.0$/, '')}.`));
+  assert.ok(readFileSync(new URL('sw.js', root), 'utf8').includes("'licenses.txt'"));
+});
+
 test('Stand aus Version 1: Windrichtung als Uhrzeit wird übernommen', () => {
   const old = { profiles: [{ id: 'a', name: 'Alt', v0: 800 }], activeId: 'a', conditions: { windDir: 12, windDirUnit: 'clock' }, truing: { measured: '' } };
   const state = upgradeState(old);

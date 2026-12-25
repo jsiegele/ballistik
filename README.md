@@ -119,6 +119,21 @@ auf Einschussentfernung. Werte sind Näherungen und müssen am Schießstand veri
 - Luftdruck = Stationsdruck (nicht QNH); alternativ Höhe ü. NN (ICAO-Standardatmosphäre).
 - Pulvertemperatur = Lufttemperatur, solange nichts eingetragen ist.
 
+## Quellen und Dank
+
+Der Rechenkern ist selbst geschrieben, baut aber auf der Arbeit anderer auf:
+
+- [py_ballisticcalc](https://github.com/o-murphy/py-ballisticcalc) (LGPL-3.0): Referenzwerte für die Tests und Ideen für die Jagd-Funktionen. Kein Code übernommen, nicht Teil der App.
+- Bryan Litz, *Applied Ballistics*: Näherungen für Drallabweichung und aerodynamischen Sprung.
+- Don Miller: Formel für die Geschossstabilität.
+- US Army Ballistic Research Laboratory (BRL): Widerstandstabellen G1 und G7.
+- [Open-Meteo](https://open-meteo.com/): Wetterdaten, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Der kostenlose Zugang gilt nur für nichtkommerzielle Nutzung.
+- [Capacitor](https://capacitorjs.com/) (MIT), AndroidX, Kotlin und Apache Cordova (Apache-2.0) in der Android-App.
+- [Barlow](https://github.com/jpt/barlow) (SIL Open Font License).
+
+Munitions- und Waffendaten stammen von den Herstellern und der C.I.P., die Quelle steht bei jedem Eintrag in `loads.js` und `rifles.js`.
+Die Genannten haben mit dieser App nichts zu tun und haben sie nicht geprüft. Alle Lizenztexte: `licenses.txt`, in der App unter Einstellungen.
+
 ## Lizenz
 
 Open Source unter der GNU General Public License 3.0 (`LICENSE`): nutzen, ändern und weitergeben ist erlaubt, wer weitergibt,
