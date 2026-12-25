@@ -74,6 +74,7 @@ label > input, label > select { margin-top: 4px; }
 label > span { color: var(--muted); font-size: 15px; }
 label .plain { font-weight: inherit; }
 label .plain-text { color: inherit; font-size: inherit; }
+.grid > .wide { grid-column: 1 / -1; }
 label.check { display: flex; align-items: center; gap: 10px; min-height: 48px; }
 label.check input { width: 24px; height: 24px; min-height: 0; margin: 0; flex: none; accent-color: var(--action); }
 

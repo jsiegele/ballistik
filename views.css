@@ -1,11 +1,13 @@
 /* Einzelne Bereiche. */
 
 /* Schuss */
+#solution { display: flow-root; } /* Abstände zählen zur Höhe, die beim Ziehen gleich bleiben muss */
 .corrections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .correction { background: var(--panel); border-radius: 14px; padding: 12px 0 10px; overflow: hidden; }
 .correction > :not(.turret) { padding-inline: 14px; }
 .correction h2 { font-size: 16px; color: var(--muted); }
 .clicks { display: flex; align-items: center; gap: 8px; font-size: 16px; line-height: 1.15; color: var(--muted); }
+.clicks { min-height: clamp(54px, 17.1vw, 80px); } /* gleich hoch, auch wenn dreistellige Klicks kleiner stehen */
 .clicks b { font-size: clamp(56px, 18vw, 84px); line-height: .95; font-weight: 700; letter-spacing: -.02em; color: var(--text); font-variant-numeric: tabular-nums; }
 .clicks.long b { font-size: clamp(38px, 12vw, 72px); }
 .clicks strong { font-size: 20px; color: var(--text); }
@@ -14,9 +16,12 @@
 .turret text { fill: var(--text); font-size: 14px; font-weight: 600; text-anchor: middle; }
 .elevation .mark { fill: var(--elevation); }
 .windage .mark { fill: var(--windage); }
-.details { font-size: 17px; font-weight: 600; }
+.details { font-size: 17px; font-weight: 600; white-space: nowrap; }
 .impact { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; margin: 8px 0 12px; background: var(--panel); border-radius: 14px; padding: 10px 14px; }
 .impact div { display: grid; }
+.basis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 10px; margin: 8px 0 12px; background: var(--panel); border-radius: 14px; padding: 10px 14px; }
+.basis :is(dt, dd) { font-size: 14px; line-height: 1.2; white-space: nowrap; }
+.basis dd { font-size: 16px; }
 dt { color: var(--muted); font-size: 15px; }
 dd { margin: 0; font-size: 19px; font-weight: 600; font-variant-numeric: tabular-nums; }
 
@@ -44,22 +49,17 @@ dd { margin: 0; font-size: 19px; font-weight: 600; font-variant-numeric: tabular
 #wind-dial .arrow path { fill: none; stroke: var(--windage); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
 #wind-dial .calm path { opacity: 0; }
 
-/* display: contents, damit der Knopf beim Scrollen über die ganze Seite haften kann */
-.result { display: contents; }
-#calculate, #save-bar { display: flex; align-items: center; gap: 10px; }
-:is(#calculate, #save-bar) p { flex: 1; margin: 0; font-size: 16px; line-height: 1.25; color: var(--muted); }
-:is(#calculate, #save-bar) button { flex: none; margin: 0; width: auto; }
-:is(#calculate, #save-bar).pending { border: 2px solid var(--elevation); }
-:is(#calculate, #save-bar).pending p { color: var(--text); font-weight: 600; }
-#calculate.pending { position: sticky; top: calc(68px + var(--top)); z-index: 4; }
-#calculate.pending button { min-height: 60px; font-size: 21px; padding-inline: 22px; }
-
+#save-bar { display: flex; align-items: center; gap: 10px; }
+#save-bar p { flex: 1; margin: 0; font-size: 16px; line-height: 1.25; color: var(--muted); }
+#save-bar button { flex: none; margin: 0; width: auto; }
+#save-bar { border: 2px solid transparent; position: sticky; bottom: calc(72px + var(--bottom)); z-index: 4; box-shadow: 0 0 0 4px var(--bg); }
+#save-bar.pending { border-color: var(--elevation); }
+#save-bar.pending p { color: var(--text); font-weight: 600; }
 /* Einfache Ansicht */
 :root[data-simple] .corrections { grid-template-columns: 1fr; }
 :root[data-simple] .correction .clicks b { font-size: 96px; }
 :root[data-simple] .correction .clicks strong { font-size: 28px; }
 :root[data-simple] .details { font-size: 22px; }
-#solution > .hint { margin: 8px 4px 12px; }
 .show-all { width: 100%; }
 
 /* Flugbahn */
@@ -137,13 +137,12 @@ fieldset .grid { clear: both; }
 .weight-field { grid-column: 1 / -1; }
 .weight-field > div { display: grid; grid-template-columns: minmax(0, 1fr) 110px; gap: 8px; margin-top: 4px; }
 .weight-field .notice { margin: 8px 0 0; }
-#save-bar { position: sticky; bottom: calc(72px + var(--bottom)); z-index: 4; box-shadow: 0 0 0 4px var(--bg); }
 body:has(#view-profiles:not([hidden])) #toast { bottom: calc(164px + var(--bottom)); }
 
 @media (min-width: 860px) {
   #view-shot { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); gap: 0 16px; align-items: start; }
   #view-shot > .notice, #view-shot > .disclaimer { grid-column: 1 / -1; }
-  .result { display: block; position: sticky; top: calc(72px + var(--top)); }
+  #solution { position: sticky; top: calc(72px + var(--top)); }
   .clicks b { font-size: 96px; }
   #view-reticle, #view-range, #view-profiles { max-width: 680px; margin: 0 auto; }
 }

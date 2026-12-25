@@ -8,7 +8,6 @@ import { initReticle, renderReticle } from './views/reticle.js';
 import { initRange, renderRange, renderLog } from './views/range.js';
 import { initProfiles, renderProfiles, openProfiles } from './views/profiles.js';
 import { mayLeaveForm } from './views/profile-form.js';
-import { initCalculate, renderCalculate, showNoResult } from './views/calculate.js';
 import { initSimple } from './views/simple.js';
 import { initBackup, remindBackup } from './views/backup.js';
 import { initCheck } from './views/check.js';
@@ -26,13 +25,13 @@ function currentView() {
 function shotResult() {
   const profile = activeProfile(), conditions = solverConditions();
   const { distance } = state.conditions;
-  if (distance === 0) throw new Error('Stell zuerst die Entfernung ein.');
+  if (distance === 0 && currentView() !== 'shot') throw new Error('Stell zuerst die Entfernung ein.');
   const [row] = solve(profile, conditions, [distance]);
   const [windier] = solve(profile, { ...conditions, windSpeed: conditions.windSpeed + 1 }, [distance]);
   const v0 = muzzleVelocity(profile, conditions.powderTempC ?? conditions.tempC);
   return {
     row,
-    windPerMs: row.reached && windier.reached ? windier.windageMrad - row.windageMrad : 0,
+    windPerMs: distance > 0 && row.reached && windier.reached ? windier.windageMrad - row.windageMrad : 0,
     stability: stabilityFactor(profile, v0, conditions.tempC, conditions.pressureHpa),
     pressureHpa: conditions.pressureHpa,
   };
@@ -46,7 +45,6 @@ function render() {
   $('head-name').textContent = profile.name;
   $('head-detail').textContent = `Einschuss ${fmt(profile.zeroRangeM, 0)} m${profile.zeroHeightCm ? `, ${fmt(profile.zeroHeightCm)} cm hoch` : ''}`;
   $('error').hidden = true;
-  renderCalculate();
   try {
     if (view === 'profiles') renderProfiles(); // auch wenn das Profil nicht rechenbar ist, sonst ließe es sich nicht korrigieren
     const result = shotResult();
@@ -54,7 +52,7 @@ function render() {
   } catch (error) {
     $('error').hidden = false;
     $('error').textContent = error.message;
-    showNoResult();
+    $('solution').innerHTML = ''; // kein älteres Ergebnis stehen lassen
   }
 }
 
@@ -78,7 +76,6 @@ function navigate() {
 
 bindInputs();
 initShot();
-initCalculate();
 initPath();
 initReticle();
 initRange();

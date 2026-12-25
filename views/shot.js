@@ -1,10 +1,10 @@
 // Schuss-Bildschirm: Lösung mit Turmskalen, Entfernung, Wind, Winkel und Luft.
-import { toMrad, pressureFromAltitude, altitudeFromPressure } from '../core/ballistics.js';
+import { toMrad, altitudeFromPressure } from '../core/ballistics.js';
 import { state, activeProfile, changed, solverConditions } from '../store.js';
 import { $, fmt, angleText, windText, clockText, compassText, toast } from '../ui.js';
 import { openAngleCamera } from '../angle-camera.js';
 import { renderCheckStatus } from './check.js';
-import { assumptionText } from './simple.js';
+import { basisHtml } from './basis.js';
 import { stabilityIsKnown } from './rifles.js';
 import { fetchWeather, weatherErrorText } from '../weather.js';
 
@@ -33,7 +33,7 @@ function turret(clicks, clickValue) {
 }
 
 function revolutionText(clicks, perRev) {
-  if (!perRev || Math.abs(clicks) < perRev) return '';
+  if (!perRev) return '';
   return `<div>${Math.floor(Math.abs(clicks) / perRev)} Umdr. + ${Math.abs(clicks) % perRev} Klicks</div>`;
 }
 
@@ -52,34 +52,40 @@ function correctionHtml({ axis, title, clicks, mrad, words, cmText, perRev }) {
 function warnings(row, profile, stability) {
   const list = [];
   if (profile.minEnergyJ > 0 && row.energyJ < profile.minEnergyJ) list.push(`Energie unter deiner Mindestenergie von ${fmt(profile.minEnergyJ, 0)} J.`);
-  if (!profile.clickKnown) list.push('Der Klickwert deines Glases ist nicht eingetragen. Die Klicks oben gelten für 1 cm auf 100 m.');
+  if (!profile.clickKnown) list.push('Der Klickwert deines Glases ist nicht eingetragen. Die Klicks gelten für 1 cm auf 100 m.');
   if (row.mach < TRANSONIC_MACH) list.push('Geschoss ist hier nahe oder unter Schallgeschwindigkeit. Die Rechnung wird ungenau.');
   if (stability < 1.3 && stabilityIsKnown(profile)) list.push(`Geschoss knapp stabilisiert (Sg ${fmt(stability, 2)}). Drall und Geschosslänge prüfen.`);
   return list.map((text) => `<p class="notice bad">${text}</p>`).join('');
 }
 
+// Alles hier steht über dem Entfernungsregler und muss beim Ziehen gleich hoch bleiben, sonst rutscht er unter
+// dem Finger weg. Warnungen stehen deshalb unter der Entfernung.
 function renderSolution({ row, stability }) {
-  const profile = activeProfile();
-  if (!row.reached) {
-    $('solution').innerHTML = `<p class="notice bad">Das Geschoss erreicht ${fmt(row.distance, 0)} m nicht.</p>`;
+  const profile = activeProfile(), solution = $('solution');
+  $('shot-warnings').innerHTML = '';
+  if (!row.reached || row.distance === 0) {
+    solution.style.minHeight = `${solution.offsetHeight}px`;
+    solution.innerHTML = `<p class="notice bad">${row.distance === 0 ? 'Stell die Entfernung ein.' : `Das Geschoss erreicht ${fmt(row.distance, 0)} m nicht.`}</p>`;
     return;
   }
+  solution.style.minHeight = '';
+  const cmValue = (cm) => fmt(Math.abs(cm), Math.abs(cm) < 100 ? 1 : 0);
   const side = (cm) => (cm >= 0 ? 'rechts' : 'links');
-  $('solution').innerHTML = `
+  solution.innerHTML = `
     <div class="corrections">
       ${correctionHtml({ axis: 'elevation', title: 'Höhe', clicks: row.elevationClicks, mrad: row.elevationMrad, words: ['hoch', 'tief'],
-        cmText: `trifft ${fmt(Math.abs(row.dropCm))} cm ${row.dropCm >= 0 ? 'hoch' : 'tief'}`, perRev: profile.clicksPerRev })}
+        cmText: `trifft ${cmValue(row.dropCm)} cm ${row.dropCm >= 0 ? 'hoch' : 'tief'}`, perRev: profile.clicksPerRev })}
       ${correctionHtml({ axis: 'windage', title: 'Seite', clicks: row.windageClicks, mrad: row.windageMrad, words: ['rechts', 'links'],
-        cmText: `trifft ${fmt(Math.abs(row.sideCm))} cm ${side(row.sideCm)}`, perRev: 0 })}
+        cmText: `trifft ${cmValue(row.sideCm)} cm ${side(row.sideCm)}`, perRev: 0 })}
     </div>
-    <p class="hint simple">${assumptionText(solverConditions())}</p>
     <dl class="impact expert">
       <div><dt>Energie</dt><dd>${fmt(row.energyJ, 0)} J</dd></div>
       <div><dt>Tempo</dt><dd>${fmt(row.velocity, 0)} m/s</dd></div>
       <div><dt>Mach</dt><dd>${fmt(row.mach, 2)}</dd></div>
       <div><dt>Flugzeit</dt><dd>${fmt(row.timeS, 2)} s</dd></div>
     </dl>
-    ${warnings(row, profile, stability)}`;
+    ${basisHtml(profile, solverConditions())}`;
+  $('shot-warnings').innerHTML = warnings(row, profile, stability);
 }
 
 function renderWindDial() {
@@ -130,6 +136,7 @@ export function renderShot(result) {
   const c = state.conditions;
   $('example-hint').hidden = !activeProfile().isExample;
   $('pressure-mode').value = c.pressureMode;
+  $('pressure-value').hidden = c.pressureMode === 'profile';
   $('pressure-label').textContent = c.pressureMode === 'altitude' ? 'Seehöhe in m' : 'Luftdruck in hPa';
   $('air-summary').textContent = `${fmt(c.tempC, 0)} °C, ${fmt(result.pressureHpa, 0)} hPa, ${fmt(c.humidity, 0)} %`;
   renderCheckStatus();
@@ -201,9 +208,9 @@ async function loadWeather() {
 
 // Beim Umschalten den Wert umrechnen, sonst würden aus 1013 hPa plötzlich 1013 m Seehöhe.
 function switchPressureMode() {
-  const c = state.conditions;
+  const c = state.conditions, { pressureHpa } = solverConditions();
   c.pressureMode = $('pressure-mode').value;
-  c.pressureValue = Math.round(c.pressureMode === 'altitude' ? altitudeFromPressure(c.pressureValue) : pressureFromAltitude(c.pressureValue));
+  c.pressureValue = Math.round(c.pressureMode === 'altitude' ? altitudeFromPressure(pressureHpa) : pressureHpa);
   changed();
 }
 

@@ -25,12 +25,8 @@
 
     <section id="view-shot" class="view">
       <button id="example-hint" type="button" class="notice" hidden>Du rechnest mit einem Beispiel. Tippe hier und richte deine Waffe in fünf Schritten ein.</button>
-      <div class="result">
-        <div id="solution" aria-live="polite"></div>
-        <div id="calculate" class="card"><p id="calculate-note" role="status"></p><button id="calculate-run" type="button">Berechnen</button></div>
-      </div>
+      <div id="solution" aria-live="polite"></div>
       <div class="shot-inputs">
-        <button id="check-status" type="button" class="notice" hidden></button>
         <div class="card distance">
           <div class="field-head"><label for="c-distance">Entfernung</label><span class="hint">schräg gemessen</span></div>
           <div class="stepper">
@@ -42,6 +38,8 @@
           <div class="slider-ends hint"><span>0 m</span><span id="slider-max"></span></div>
           <button id="distance-undo" type="button" class="notice changed" hidden></button>
         </div>
+        <div id="shot-warnings"></div>
+        <button id="check-status" type="button" class="notice" hidden></button>
 
         <div class="card simple">
           <div class="field-head"><label for="simple-angle">Schusswinkel</label><span class="hint">bergab −</span></div>
@@ -81,9 +79,9 @@
           <div class="grid">
             <label>Temperatur <span>°C</span><input data-bind="conditions.tempC" type="number" min="-50" max="60" step="any"></label>
             <label>Luftfeuchte <span>%</span><input data-bind="conditions.humidity" type="number" inputmode="decimal" min="0" max="100" step="any"></label>
-            <label>Druck aus
-              <select id="pressure-mode"><option value="pressure">Luftdruck am Ort</option><option value="altitude">Seehöhe</option></select></label>
-            <label><b id="pressure-label" class="plain"></b><input data-bind="conditions.pressureValue" type="number" step="any"></label>
+            <label class="wide">Luftdruck
+              <select id="pressure-mode"><option value="profile">Wie beim Einschießen (Profil)</option><option value="pressure">Selbst eingeben oder vom Wetter</option><option value="altitude">Aus der Seehöhe</option></select></label>
+            <label id="pressure-value" class="wide"><b id="pressure-label" class="plain"></b><input data-bind="conditions.pressureValue" type="number" step="any"></label>
             <label>Pulvertemperatur <span>°C</span><input data-bind="conditions.powderTempC" data-nullable type="number" min="-50" max="70" step="any" placeholder="wie Luft"></label>
             <label>Breitengrad <span>° für Coriolis</span><input data-bind="conditions.latitudeDeg" data-nullable type="number" min="-90" max="90" step="any" placeholder="aus"></label>
           </div>

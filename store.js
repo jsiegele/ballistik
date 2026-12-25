@@ -23,10 +23,11 @@ export function newProfile() {
 function defaultState() {
   const profile = { ...newProfile(), name: 'Beispiel .308', caliber: '.308 Win', isExample: true };
   return {
+    dataVersion: 2,
     profiles: [profile], activeId: profile.id,
     conditions: {
       distance: 200, windSpeed: 0, windFromDeg: 90, lookAngleDeg: 0,
-      tempC: 15, humidity: 50, pressureMode: 'pressure', pressureValue: 1013,
+      tempC: 15, humidity: 50, pressureMode: 'profile', pressureValue: 1013, // 'profile' = wie beim Einschießen, sonst gilt pressureValue
       powderTempC: null, // null = wie Lufttemperatur
       azimuthDeg: null, latitudeDeg: null,
     },
@@ -59,6 +60,8 @@ export function upgradeState(saved) {
   const { windDir, windDirUnit, ...conditions } = merged.conditions;
   if (windDir !== undefined) conditions.windFromDeg = (windDirUnit === 'clock' ? windDir * 30 : windDir) % 360;
   merged.conditions = conditions;
+  // Bis 2.5 war 1013 hPa voreingestellt, auch wenn das Profil anderswo eingeschossen wurde.
+  if (!saved.dataVersion && conditions.pressureMode === 'pressure') conditions.pressureMode = 'profile';
   // Version 1 speicherte ein leeres Messfeld als ''.
   if (merged.truing.measured === '') merged.truing.measured = null;
   for (const key of Object.keys(merged.sens)) if (merged.sens[key] === '') merged.sens[key] = null;
@@ -134,5 +137,6 @@ export function unsavedProfiles() {
 export function solverConditions() {
   if (state.settings.simple) return simpleConditions();
   const { pressureMode, pressureValue, ...rest } = state.conditions;
-  return { ...rest, pressureHpa: pressureMode === 'altitude' ? pressureFromAltitude(pressureValue) : pressureValue };
+  const pressureHpa = { profile: activeProfile().zeroPressureHpa, pressure: pressureValue, altitude: pressureFromAltitude(pressureValue) }[pressureMode];
+  return { ...rest, pressureHpa };
 }
