@@ -93,4 +93,9 @@ window.addEventListener('resize', render);
 document.fonts.ready.then(() => { navigate(); remindBackup(); });
 
 // In der Android-App liegen alle Dateien lokal; der Service Worker ist nur für die Browser-Version.
-if ('serviceWorker' in navigator && !window.Capacitor) navigator.serviceWorker.register('sw.js');
+if ('serviceWorker' in navigator && !window.Capacitor) {
+  $('offline-state').textContent = 'Noch nicht offline bereit. Lass die App kurz mit Internet offen.';
+  navigator.serviceWorker.register('sw.js');
+  navigator.serviceWorker.ready.then(() => { $('offline-state').textContent = 'Offline bereit: Die App läuft auch ohne Empfang.'; });
+  navigator.storage?.persist?.(); // bittet den Browser, Profile und App bei Platzmangel nicht zu löschen
+}

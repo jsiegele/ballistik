@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#0f1512">
   <title>Ballistik</title>
   <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-apple.png">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="views.css">
@@ -253,6 +254,7 @@
     <label>Wind in<select data-bind="settings.windUnit"><option value="ms">m/s</option><option value="kmh">km/h</option></select></label>
     <label>Waffen- und Geschossdaten in<select data-bind="settings.loadUnits"><option value="metric">mm, m/s</option><option value="imperial">Zoll, fps</option></select></label>
     <label class="check"><input data-bind="settings.keepAwake" type="checkbox"> Bildschirm eingeschaltet lassen</label>
+    <p id="offline-state" class="hint">Offline bereit: Die App läuft auch ohne Empfang.</p>
     <h3>Sicherung</h3>
     <p class="hint">Alle Profile, das Schießbuch und die Einstellungen in einer Datei. Einspielen ersetzt den aktuellen Stand. Einzelne Profile lädst du unter „Profile“ dazu.</p>
     <div class="buttons">

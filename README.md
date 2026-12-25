@@ -46,12 +46,18 @@ python3 -m http.server 8765      # dann http://localhost:8765
 npm test                         # Rechenkern-Tests (Node ≥ 20)
 ```
 
-Auf dem Handy installieren: Service Worker und „Zum Startbildschirm hinzufügen“ brauchen HTTPS,
-z. B. GitHub Pages oder Netlify. Über `http://<LAN-IP>` läuft die App, aber nicht offline/installierbar.
+## Web-App (iPhone, offline)
+
+https://jsiegele.github.io/ballistik-app/ in Safari öffnen, dann Teilen → „Zum Home-Bildschirm“. Danach nur noch über das Symbol
+starten, denn Safari und das Symbol speichern getrennt. Ob alles am Gerät liegt, steht in den Einstellungen („Offline bereit“).
+
+Veröffentlichen: `CACHE` in `sw.js` hochzählen (sonst kommt das Update nicht an), dann `npm run publish:web`. Das Skript legt den Inhalt
+von `dist/` in das öffentliche Repo `jsiegele/ballistik-app` (GitHub Pages).
+
+Über `http://<LAN-IP>` läuft die App, aber nicht offline/installierbar.
 Die Winkelmessung per Kamera braucht ebenfalls HTTPS (Kamera + Lagesensor). Zum Testen im WLAN ohne Hosting:
 in Chrome auf Android `chrome://flags/#unsafely-treat-insecure-origin-as-secure` öffnen,
 `http://<Mac-IP>:8765` eintragen, aktivieren, Chrome neu starten.
-Nach Dateiänderungen `CACHE` in `sw.js` hochzählen.
 
 ## Android-App (APK, offline)
 

@@ -4,11 +4,18 @@ Was wann geändert wurde, warum, und was noch offen ist. Bedienung und Technik s
 
 ## Aktueller Stand (25.12.2026)
 
-- Version **2.7**, Branch `modern-app`, Commit `1460493`. `main` steht noch auf Version 1.
+- Version **2.7**, Branch `modern-app`. `main` steht noch auf Version 1.
+- Web-App fürs iPhone: https://jsiegele.github.io/ballistik-app/ (öffentliches Repo `ballistik-app`, nur die fertigen Dateien).
 - Releases mit APK: https://github.com/jsiegele/ballistik/releases
 - 57 Tests bestehen. Die Bedienung ist nur im Browser geprüft, eine vollständige Prüfung am Handy steht aus.
 
 ## Versionen
+
+### Web-App fürs iPhone (25.12.2026)
+- Über GitHub Pages veröffentlicht, auf den Home-Bildschirm installierbar und danach ohne Empfang nutzbar.
+- Behoben: Bei schwachem Netz blieb die Web-App beim Start hängen. Sie startet jetzt immer vom Gerät, Updates gelten ab dem nächsten Start.
+- Anzeige „Offline bereit“ in den Einstellungen, Teilen-Dialog beim Sichern und Exportieren am iPhone, eigenes Symbol.
+- Die Android-APK 2.7 enthält diese Änderungen noch nicht, sie braucht sie auch nicht.
 
 ### 2.7 (25.12.2026)
 - Profilauswahl über die Kopfzeile: auswählen, OK. „Neues Profil hinzufügen“ legt eines an und öffnet es zum Bearbeiten.
@@ -85,4 +92,5 @@ Der Luftdruck macht viel aus: Bei der .338 ergeben 1013 statt 850 hPa auf 500 m 
 - [ ] Beim .338-Vergleichsfall den BC 0,775 mit der Packung vergleichen, er wirkt hoch. Die Geschosslänge ist geschätzt.
 - [ ] Eigenen Signaturschlüssel anlegen und sichern. Die APK ist mit dem Debug-Schlüssel des Macs signiert. Geht er verloren, sind Updates nur noch nach Neuinstallation möglich.
 - [ ] `modern-app` in `main` übernehmen, sobald der Handy-Test passt.
-- [ ] iPhone: Die APK läuft nur auf Android. Dafür müsste die Web-App über HTTPS erreichbar sein.
+- [ ] Am iPhone prüfen: Installation, Start im Flugmodus, Regler, langes Drücken, Sichern. Bisher nur in Chrome am Mac getestet.
+- [ ] Himmelsrichtung über den Kompass geht am iPhone noch nicht, der Schusswinkel ist vorbereitet.
