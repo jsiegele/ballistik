@@ -3,9 +3,11 @@ import { toMrad, pressureFromAltitude, altitudeFromPressure } from '../core/ball
 import { state, activeProfile, changed } from '../store.js';
 import { $, fmt, angleText, windText, clockText, compassText, toast } from '../ui.js';
 import { openAngleCamera } from '../angle-camera.js';
+import { stabilityIsKnown } from './rifles.js';
 import { fetchWeather, weatherErrorText } from '../weather.js';
 
 const TRANSONIC_MACH = 1.2;
+const SLIDER_MAX = 1000; // m; wer weiter schießt, tippt die Entfernung ein, die Skala wächst dann mit
 const TURRET_WINDOW = 14; // sichtbare Klicks links und rechts der Marke
 
 // Zeichen der Natur je Windstärke (Beaufort), Obergrenze in m/s.
@@ -48,7 +50,7 @@ function warnings(row, profile, stability) {
   const list = [];
   if (profile.minEnergyJ > 0 && row.energyJ < profile.minEnergyJ) list.push(`Energie unter deiner Mindestenergie von ${fmt(profile.minEnergyJ, 0)} J.`);
   if (row.mach < TRANSONIC_MACH) list.push('Geschoss ist hier nahe oder unter Schallgeschwindigkeit. Die Rechnung wird ungenau.');
-  if (stability < 1.3) list.push(`Geschoss knapp stabilisiert (Sg ${fmt(stability, 2)}). Drall und Geschosslänge prüfen.`);
+  if (stability < 1.3 && stabilityIsKnown(profile)) list.push(`Geschoss knapp stabilisiert (Sg ${fmt(stability, 2)}). Drall und Geschosslänge prüfen.`);
   return list.map((text) => `<p class="notice bad">${text}</p>`).join('');
 }
 
@@ -83,7 +85,7 @@ function renderWindDial() {
     .map(([n, x, y]) => `<text x="${x}" y="${y}">${n}</text>`).join('');
   $('wind-dial').innerHTML = `<circle class="ring" r="100"/>${ticks}${numbers}
     <path class="shooter" d="M0 -20L9 12L0 6L-9 12z"/>
-    <g class="arrow${windSpeed > 0 ? '' : ' calm'}" transform="rotate(${windFromDeg})"><circle cy="-92" r="15"/><path d="M0 -84V-42M-9 -52L0 -38L9 -52"/></g>`;
+    <g class="arrow${windSpeed > 0 ? '' : ' calm'}" transform="rotate(${windFromDeg})"><circle class="grip" cy="-88" r="44"/><circle cy="-92" r="15"/><path d="M0 -84V-42M-9 -52L0 -38L9 -52"/></g>`;
   $('wind-dial').setAttribute('aria-valuenow', Math.round(windFromDeg));
   $('wind-dial').setAttribute('aria-valuetext', `von ${clockText(windFromDeg)}`);
   $('wind-from').textContent = `von ${clockText(windFromDeg)}`;
@@ -112,10 +114,16 @@ function renderWeather() {
   });
 }
 
+// Muss vor dem Eintragen der Werte laufen, sonst kappt der Browser den Regler am alten Maximum.
+export function fitDistanceSlider() {
+  const max = Math.max(SLIDER_MAX, state.conditions.distance);
+  $('distance-slider').max = max;
+  $('slider-max').textContent = `${fmt(max, 0)} m`;
+}
+
 export function renderShot(result) {
   const c = state.conditions;
   $('example-hint').hidden = !activeProfile().isExample;
-  $('distance-slider').max = Math.max(state.table.to, 100);
   $('pressure-mode').value = c.pressureMode;
   $('pressure-label').textContent = c.pressureMode === 'altitude' ? 'Seehöhe in m' : 'Luftdruck in hPa';
   $('air-summary').textContent = `${fmt(c.tempC, 0)} °C, ${fmt(result.pressureHpa, 0)} hPa, ${fmt(c.humidity, 0)} %`;
@@ -135,7 +143,10 @@ function setWindFromPointer(e) {
 
 function initWindDial() {
   const dial = $('wind-dial');
-  dial.addEventListener('pointerdown', (e) => { dial.setPointerCapture(e.pointerId); setWindFromPointer(e); });
+  // Nur am Pfeil greifen: eine Berührung daneben, etwa beim Scrollen, darf nichts verstellen.
+  dial.addEventListener('pointerdown', (e) => { if (e.target.closest('.arrow')) dial.setPointerCapture(e.pointerId); });
+  // touch-action wirkt nicht auf Teile eines SVG, daher das Scrollen am Pfeil hier unterbinden.
+  dial.addEventListener('touchstart', (e) => { if (e.target.closest('.arrow')) e.preventDefault(); }, { passive: false });
   dial.addEventListener('pointermove', (e) => { if (dial.hasPointerCapture(e.pointerId)) setWindFromPointer(e); });
   dial.addEventListener('keydown', (e) => {
     const by = { ArrowRight: 15, ArrowUp: 15, ArrowLeft: -15, ArrowDown: -15 }[e.key];
@@ -144,6 +155,22 @@ function initWindDial() {
     state.conditions.windFromDeg = (state.conditions.windFromDeg + by + 360) % 360;
     changed();
   });
+}
+
+// Zeigt nach dem Ziehen den alten Wert, bis er zurückgeholt oder die Entfernung anders geändert wird.
+function initDistanceSlider() {
+  const undo = $('distance-undo');
+  let before = null;
+  $('distance-slider').addEventListener('input', () => { undo.hidden = true; });
+  $('distance-slider').addEventListener('pointerdown', () => { before = state.conditions.distance; });
+  $('distance-slider').addEventListener('change', () => {
+    const { distance } = state.conditions;
+    if (before === null || before === distance) return;
+    undo.textContent = `Entfernung geändert: ${fmt(before, 0)} m → ${fmt(distance, 0)} m. Antippen zum Zurücksetzen.`;
+    undo.hidden = false;
+  });
+  undo.addEventListener('click', () => { state.conditions.distance = before; undo.hidden = true; changed(); });
+  $('c-distance').addEventListener('input', () => { undo.hidden = true; });
 }
 
 async function loadWeather() {
@@ -176,10 +203,12 @@ function switchPressureMode() {
 
 export function initShot() {
   initWindDial();
+  initDistanceSlider();
   for (const button of document.querySelectorAll('[data-step]')) {
     button.addEventListener('click', () => {
       const { step: key, by } = button.dataset;
       state.conditions[key] = Math.max(key === 'distance' ? 10 : 0, state.conditions[key] + Number(by));
+      if (key === 'distance') $('distance-undo').hidden = true;
       changed();
     });
   }

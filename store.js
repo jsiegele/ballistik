@@ -9,7 +9,8 @@ export function newProfile() {
     isExample: false,
     name: 'Neues Profil', caliber: '',
     sightHeightCm: 4.5, zeroRangeM: 100, zeroHeightCm: 0, twistMm: 279, twistRight: true,
-    weightG: 10.9, diameterMm: 7.82, lengthMm: 31.2, bc: 0.223, dragModel: 'G7',
+    rifle: '', twistSource: 'manual', // 'rifle' = Waffenliste, 'caliber' = Richtwert des Kalibers
+    weightG: 10.9, diameterMm: 7.82, lengthMm: 31.2, lengthEstimated: false, bc: 0.223, dragModel: 'G7',
     v0: 790, v0TempC: 15, powderSens: 0, v0Sd: 4,
     zeroTempC: 15, zeroPressureHpa: 1013,
     clickUnit: 'mrad', clickValue: 0.1, clicksPerRev: 0, reticleUnit: 'mrad',
@@ -90,6 +91,20 @@ export function addProfile(profile) {
   state.profiles.push(profile);
   state.activeId = profile.id;
   changed();
+}
+
+// Profile aus einer Datei (einzelnes Profil oder Gesamtsicherung). Die Datei kann von jemand anderem stammen:
+// nur bekannte Felder mit richtigem Typ übernehmen, die ID immer neu vergeben.
+export function profilesFromFile(text) {
+  const { profiles } = JSON.parse(text);
+  if (!Array.isArray(profiles) || profiles.length === 0) throw new Error('keine Profile');
+  return profiles.map((raw) => {
+    const profile = newProfile();
+    for (const key of Object.keys(profile)) {
+      if (key !== 'id' && typeof raw[key] === typeof profile[key]) profile[key] = raw[key];
+    }
+    return profile;
+  });
 }
 
 export function solverConditions() {

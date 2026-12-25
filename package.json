@@ -1,11 +1,11 @@
 {
   "name": "ballistik",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "type": "module",
   "scripts": {
     "test": "node --test test/*.test.mjs",
-    "build:web": "rm -rf dist && mkdir dist && cp -R index.html *.css app.js store.js ui.js share.js weather.js loads.js angle-camera.js sw.js manifest.webmanifest icon* core views fonts dist/",
+    "build:web": "rm -rf dist && mkdir dist && cp -R index.html *.css app.js store.js ui.js share.js weather.js loads.js rifles.js angle-camera.js sw.js manifest.webmanifest icon* core views fonts dist/",
     "build:apk": "npm run build:web && npx cap sync android && cd android && ./gradlew assembleDebug"
   },
   "dependencies": {

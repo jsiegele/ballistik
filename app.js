@@ -2,7 +2,7 @@
 import { solve, stabilityFactor, muzzleVelocity } from './core/ballistics.js';
 import { state, activeProfile, solverConditions, onChange } from './store.js';
 import { $, fmt, bindInputs, syncInputs } from './ui.js';
-import { initShot, renderShot } from './views/shot.js';
+import { initShot, renderShot, fitDistanceSlider } from './views/shot.js';
 import { initPath, renderPath } from './views/path.js';
 import { initReticle, renderReticle } from './views/reticle.js';
 import { initRange, renderRange, renderLog } from './views/range.js';
@@ -33,6 +33,7 @@ function shotResult() {
 function render() {
   const profile = activeProfile();
   applySettings();
+  fitDistanceSlider();
   syncInputs();
   $('head-name').textContent = profile.name;
   $('head-detail').textContent = `Einschuss ${fmt(profile.zeroRangeM, 0)} m${profile.zeroHeightCm ? `, ${fmt(profile.zeroHeightCm)} cm hoch` : ''}`;

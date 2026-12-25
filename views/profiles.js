@@ -1,9 +1,11 @@
 // Profile: Auswahl, Formular für Waffe, Munition und Optik, Übernahme aus der Munitionsliste.
 import { stabilityFactor } from '../core/ballistics.js';
 import { LOADS } from '../loads.js';
-import { state, activeProfile, addProfile, newProfile, changed, solverConditions } from '../store.js';
+import { state, activeProfile, addProfile, newProfile, profilesFromFile, changed, solverConditions } from '../store.js';
 import { $, esc, fmt, toast } from '../ui.js';
+import { shareFile } from '../share.js';
 import { RETICLE_STYLES } from './reticle.js';
+import { initRifles, renderTwistNote, caliberTwist, stabilityIsKnown } from './rifles.js';
 
 const CLICKS = [
   ['mrad|0.1', '0,1 mrad = 1 cm'], ['mrad|0.05', '0,05 mrad = 5 mm'], ['mrad|0.2', '0,2 mrad = 2 cm'],
@@ -20,7 +22,8 @@ const IMPERIAL = {
 const SECTIONS = [
   ['Waffe', [
     { key: 'name', label: 'Profilname', type: 'text' },
-    { key: 'caliber', label: 'Kaliber', type: 'text' },
+    { key: 'caliber', label: 'Kaliber', type: 'text', list: 'calibers' },
+    { key: 'rifle', label: 'Waffe', type: 'text' },
     { key: 'sightHeightCm', label: 'Visierhöhe', unit: 'cm', min: 0, max: 20 },
     { key: 'twistMm', label: 'Dralllänge', unit: 'mm', kind: 'length', min: 50, max: 1500 },
     { key: 'groupCm', label: 'Streukreis', unit: 'cm auf 100 m', min: 0.2, max: 50 },
@@ -62,7 +65,7 @@ function fieldHtml(field) {
   const id = `p-${field.key}`;
   if (field.type === 'check') return `<label class="check"><input id="${id}" type="checkbox"> ${field.label}</label>`;
   if (field.options) return `<label>${field.label}<select id="${id}">${field.options.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></label>`;
-  if (field.type === 'text') return `<label>${field.label}<input id="${id}" type="text"></label>`;
+  if (field.type === 'text') return `<label>${field.label}<input id="${id}" type="text"${field.list ? ` list="${field.list}"` : ''}></label>`;
   const { unit, factor } = conversion(field);
   // Android zeigt mit inputmode=decimal kein Minuszeichen.
   const keyboard = field.signed ? '' : 'inputmode="decimal"';
@@ -78,6 +81,8 @@ function writeField(profile, field, el) {
   else if (field.type === 'text' || field.options) profile[field.key] = el.value;
   else if (el.value !== '' && el.validity.valid) profile[field.key] = Number(el.value) / conversion(field).factor;
   else return;
+  if (field.key === 'twistMm' || field.key === 'twistRight' || (field.key === 'caliber' && profile.twistSource !== 'manual')) profile.twistSource = 'manual';
+  if (field.key === 'lengthMm') profile.lengthEstimated = false;
   profile.isExample = false;
   changed();
 }
@@ -99,6 +104,7 @@ function renderForm() {
   const profile = activeProfile();
   $('profile-form').innerHTML = SECTIONS.map(([title, fields]) => `<fieldset class="card"><legend>${title}</legend>
     <div class="grid">${fields.map(fieldHtml).join('')}</div>
+    ${title === 'Waffe' ? '<p id="twist-note" class="hint"></p><button type="button" id="twist-usual" hidden>Üblichen Drall übernehmen</button><button type="button" id="pick-rifle">Aus Waffenliste wählen</button>' : ''}
     ${title === 'Einschuss' ? '<button type="button" id="zero-now">Luftwerte vom Schuss-Bildschirm übernehmen</button>' : ''}
     ${title === 'Geschoss' ? '<p id="stability" class="hint"></p>' : ''}</fieldset>`).join('');
   for (const field of SECTIONS.flatMap(([, fields]) => fields)) {
@@ -126,9 +132,12 @@ export function renderProfiles() {
   const active = activeProfile();
   $('profile-list').innerHTML = state.profiles.map((p) => `<button type="button" data-id="${esc(p.id)}" aria-pressed="${p === active}">
     <strong>${esc(p.name)}</strong><span>${esc(p.caliber)} ${fmt(p.weightG)} g, ${fmt(p.v0, 0)} m/s, Einschuss ${fmt(p.zeroRangeM, 0)} m</span></button>`).join('');
+  renderTwistNote();
   const sg = stabilityFactor(active, active.v0, active.zeroTempC, active.zeroPressureHpa);
   const verdict = sg < 1 ? 'instabil' : sg < 1.3 ? 'knapp stabil' : 'stabil';
-  $('stability').textContent = `Stabilität Sg ${fmt(sg, 2)}: ${verdict}. Ab 1,5 ist reichlich Reserve.`;
+  $('stability').textContent = stabilityIsKnown(active)
+    ? `Stabilität Sg ${fmt(sg, 2)}: ${verdict}. Ab 1,5 ist reichlich Reserve.`
+    : `Stabilität grob geschätzt: Sg ${fmt(sg, 2)}. Verlässlich wird sie mit ${active.lengthEstimated ? 'gemessener Geschosslänge' : ''}${active.lengthEstimated && active.twistSource === 'caliber' ? ' und ' : ''}${active.twistSource === 'caliber' ? 'dem Drall deiner Waffe' : ''}.`;
 }
 
 // Hersteller nennen die Geschosslänge selten. Übliche Bleikerngeschosse sind etwa 1,43-mal so lang wie
@@ -139,42 +148,88 @@ export function estimateLengthMm({ weightG, diameterMm, leadFree }) {
   return Math.round(1.43 * weightG / (area * density) * 10) / 10;
 }
 
-function profileFromLoad(load) {
+// Eine weitere Laborierung für dieselbe Waffe: alles außer der Munition bleibt.
+function canKeepRifle() {
+  const { isExample, caliber } = activeProfile();
+  return !isExample && LOADS.some((load) => load.caliber === caliber);
+}
+const keepsRifle = () => canKeepRifle() && $('library-keep').checked;
+
+export function profileFromLoad(load, base) {
   return {
-    ...newProfile(),
+    ...newProfile(), ...caliberTwist(load.caliber), ...base,
+    id: crypto.randomUUID(), powderSens: 0, v0TempC: 15,
     name: `${load.caliber} ${load.name}`, caliber: load.caliber,
-    weightG: load.weightG, diameterMm: load.diameterMm, lengthMm: load.lengthMm ?? estimateLengthMm(load),
+    weightG: load.weightG, diameterMm: load.diameterMm, lengthMm: load.lengthMm ?? estimateLengthMm(load), lengthEstimated: load.lengthMm === null,
     bc: load.bc, dragModel: load.dragModel, v0: load.v0,
   };
 }
 
 function renderLibrary() {
   const words = $('library-search').value.toLowerCase().split(/\s+/);
+  const { caliber } = activeProfile();
   const found = LOADS.filter((load) => {
+    if (keepsRifle() && load.caliber !== caliber) return false;
     const text = `${load.caliber} ${load.maker} ${load.name}`.toLowerCase();
     return words.every((word) => text.includes(word));
   });
   $('library-list').innerHTML = found.map((load) => `<button type="button" data-index="${LOADS.indexOf(load)}">
     <strong>${esc(load.caliber)} ${esc(load.name)}</strong>
     <span>${esc(load.maker)}, ${fmt(load.weightG)} g, BC ${fmt(load.bc, 3)} ${load.dragModel}, ${fmt(load.v0, 0)} m/s${load.leadFree ? ', bleifrei' : ''}</span></button>`).join('')
-    || '<p class="hint">Nichts gefunden. Lege ein leeres Profil an und trage die Werte von der Packung ein.</p>';
+    || `<p class="hint">Nichts gefunden${keepsRifle() ? ` in ${esc(caliber)}. Für ein anderes Kaliber entferne den Haken oben` : ''}. Sonst lege ein leeres Profil an und trage die Werte von der Packung ein.</p>`;
 }
 
 function initLibrary() {
-  $('p-library').addEventListener('click', () => { renderLibrary(); $('library').showModal(); });
+  $('p-library').addEventListener('click', () => {
+    $('library-search').value = '';
+    $('library-keep-wrap').hidden = !canKeepRifle();
+    $('library-keep-text').textContent = `Waffe und Glas von „${activeProfile().name}“ übernehmen`;
+    renderLibrary();
+    $('library').showModal();
+  });
+  $('library-keep').addEventListener('input', renderLibrary);
   $('library-search').addEventListener('input', renderLibrary);
   $('library-list').addEventListener('click', (e) => {
     const button = e.target.closest('button');
     if (!button) return;
-    addProfile(profileFromLoad(LOADS[button.dataset.index]));
+    const kept = keepsRifle();
+    addProfile(profileFromLoad(LOADS[button.dataset.index], kept ? activeProfile() : {}));
     $('library').close();
     openProfiles();
-    toast('Profil angelegt. Ergänze Drall, Visierhöhe, Einschuss und Klickwert.');
+    toast(kept ? 'Profil angelegt. Prüfe den Einschuss, jede Munition trifft anders.' : 'Profil angelegt. Wähle jetzt deine Waffe und ergänze Visierhöhe, Einschuss und Klickwert.');
   });
 }
 
+export function exportName(name) {
+  return `ballistik-${name.replace(/[^\p{L}\p{N}.,-]+/gu, '-').replace(/^-|-$/g, '') || 'profil'}.json`;
+}
+
+async function importProfiles(file) {
+  let profiles;
+  try {
+    profiles = profilesFromFile(await file.text());
+  } catch {
+    toast('In dieser Datei ist kein Ballistik-Profil.');
+    return;
+  }
+  for (const profile of profiles) addProfile(profile);
+  openProfiles();
+  toast(profiles.length === 1 ? `Profil „${profiles[0].name}“ geladen.` : `${profiles.length} Profile geladen.`);
+}
+
+function initTransfer() {
+  $('p-export').addEventListener('click', () => {
+    const profile = activeProfile();
+    shareFile(exportName(profile.name), new Blob([JSON.stringify({ profiles: [profile] }, null, 1)], { type: 'application/json' }));
+  });
+  $('p-import').addEventListener('click', () => $('p-import-file').click());
+  $('p-import-file').addEventListener('change', (e) => { if (e.target.files[0]) importProfiles(e.target.files[0]); e.target.value = ''; });
+}
+
 export function initProfiles() {
+  initTransfer();
   initLibrary();
+  initRifles(openProfiles);
   $('profile-form').addEventListener('submit', (e) => e.preventDefault());
   $('profile-list').addEventListener('click', (e) => {
     const button = e.target.closest('button');

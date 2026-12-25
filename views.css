@@ -31,7 +31,11 @@ dd { margin: 0; font-size: 19px; font-weight: 600; font-variant-numeric: tabular
 .wind .stepper { grid-template-columns: 48px minmax(0, 1fr) 48px; gap: 6px; }
 .wind .big-field input { font-size: 28px; }
 #wind-hint { margin-bottom: 0; }
-#wind-dial { width: 100%; touch-action: none; cursor: grab; border-radius: 50%; }
+#wind-dial { width: 100%; border-radius: 50%; }
+#wind-dial .arrow { cursor: grab; }
+#wind-dial .arrow .grip { fill: transparent; stroke: none; }
+.slider-ends { display: flex; justify-content: space-between; margin-top: 8px; }
+.notice.changed { background: var(--field); margin: 10px 0 0; border: 2px solid var(--elevation); }
 #wind-dial .ring { fill: var(--field); }
 #wind-dial line { stroke: var(--muted); stroke-width: 2; }
 #wind-dial text { fill: var(--muted); font-size: 20px; font-weight: 600; text-anchor: middle; }
@@ -103,13 +107,13 @@ td.low { color: var(--bad); font-weight: 700; }
 #log p { margin: 0 0 8px; }
 
 /* Profile */
-.profile-list, #library-list { display: grid; gap: 8px; margin-bottom: 12px; }
-.profile-list button, #library-list button { text-align: left; background: var(--panel); border-color: transparent; padding: 10px 14px; }
-#library-list button { background: var(--field); }
+.profile-list, #library-list, #rifle-list { display: grid; gap: 8px; margin-bottom: 12px; }
+.profile-list button, :is(#library-list, #rifle-list) button { text-align: left; background: var(--panel); border-color: transparent; padding: 10px 14px; }
+:is(#library-list, #rifle-list) button { background: var(--field); }
 .profile-list button[aria-pressed=true] { border: 2px solid var(--action); }
-.profile-list :is(strong, span), #library-list :is(strong, span) { display: block; }
-.profile-list strong, #library-list strong { font-size: 18px; }
-.profile-list span, #library-list span { color: var(--muted); font-weight: 500; }
+.profile-list :is(strong, span), :is(#library-list, #rifle-list) :is(strong, span) { display: block; }
+.profile-list strong, :is(#library-list, #rifle-list) strong { font-size: 18px; }
+.profile-list span, :is(#library-list, #rifle-list) span { color: var(--muted); font-weight: 500; }
 fieldset legend { float: left; width: 100%; font-size: 18px; font-weight: 600; padding: 0; margin-bottom: 10px; }
 fieldset .grid { clear: both; }
 

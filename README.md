@@ -11,6 +11,7 @@ Gestaltung, Code und Daten eigenständig. Läuft offline im Browser und lässt s
 - **Absehen**: vier generische Absehen, Haltepunkt, Vorhalt für bewegte Ziele, Entfernung schätzen.
 - **Stand**: Trefferbild antippen → Klick-Korrektur und Streukreis, Abgleich von V0 oder BC, Pulvertemperatur, Schießbuch.
 - **Profile**: Waffe, Munition, Optik; Munitionsliste mit Herstellerangaben (Quelle je Eintrag in `loads.js`).
+  Waffenliste (`rifles.js`) mit Drall je Modell, sonst C.I.P.-Richtwert des Kalibers. Einzelne Profile exportieren und dazuladen.
 - **Einstellungen**: Tag/Nacht/Rotlicht, m/s oder km/h, metrisch oder Grain/Zoll/fps, Sicherung als Datei.
 
 ## Aufbau

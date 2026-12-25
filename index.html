@@ -34,7 +34,9 @@
             <div class="big-field"><input id="c-distance" data-bind="conditions.distance" type="number" inputmode="decimal" min="1" max="3000" step="any"><span>m</span></div>
             <button type="button" data-step="distance" data-by="10" aria-label="10 m mehr">+</button>
           </div>
-          <input id="distance-slider" data-bind="conditions.distance" type="range" min="25" step="5" aria-label="Entfernung einstellen">
+          <input id="distance-slider" data-bind="conditions.distance" type="range" min="10" step="5" aria-label="Entfernung einstellen">
+          <div class="slider-ends hint"><span>10 m</span><span id="slider-max"></span></div>
+          <button id="distance-undo" type="button" class="notice changed" hidden></button>
         </div>
 
         <div class="card wind">
@@ -191,6 +193,11 @@
       </div>
       <form id="profile-form"></form>
       <div class="buttons">
+        <button id="p-export" type="button">Dieses Profil exportieren</button>
+        <button id="p-import" type="button">Profil aus Datei laden</button>
+      </div>
+      <input id="p-import-file" type="file" hidden>
+      <div class="buttons">
         <button id="p-copy" type="button">Profil kopieren</button>
         <button id="p-delete" type="button" class="danger">Profil löschen</button>
       </div>
@@ -212,12 +219,12 @@
     <label>Waffen- und Geschossdaten in<select data-bind="settings.loadUnits"><option value="metric">Gramm, mm, m/s</option><option value="imperial">Grain, Zoll, fps</option></select></label>
     <label class="check"><input data-bind="settings.keepAwake" type="checkbox"> Bildschirm eingeschaltet lassen</label>
     <h3>Sicherung</h3>
-    <p class="hint">Alle Profile, das Schießbuch und die Einstellungen in einer Datei. Einspielen ersetzt den aktuellen Stand.</p>
+    <p class="hint">Alle Profile, das Schießbuch und die Einstellungen in einer Datei. Einspielen ersetzt den aktuellen Stand. Einzelne Profile lädst du unter „Profile“ dazu.</p>
     <div class="buttons">
       <button id="backup-save" type="button">Sichern</button>
       <button id="backup-load" type="button">Einspielen</button>
     </div>
-    <input id="backup-file" type="file" accept="application/json,.json" hidden>
+    <input id="backup-file" type="file" hidden>
     <p class="hint">Alle Daten bleiben am Gerät. Nur „Wetter am Standort holen“ sendet den auf etwa 1 km gerundeten Standort an open-meteo.com.</p>
   </dialog>
 
@@ -225,9 +232,18 @@
     <div class="field-head"><h2>Munitionsliste</h2><button type="button" class="icon-button" data-close aria-label="Schließen">✕</button></div>
     <input id="library-search" type="search" placeholder="Kaliber, Hersteller oder Geschoss" aria-label="Munition suchen">
     <p class="hint">Herstellerangaben. Die V0 aus deinem Lauf weicht ab, also später messen oder abgleichen.</p>
+    <label id="library-keep-wrap" class="check"><input id="library-keep" type="checkbox" checked> <span id="library-keep-text" class="plain-text"></span></label>
     <div id="library-list"></div>
   </dialog>
 
+  <dialog id="rifles">
+    <div class="field-head"><h2>Waffenliste</h2><button type="button" class="icon-button" data-close aria-label="Schließen">✕</button></div>
+    <input id="rifle-search" type="search" placeholder="Hersteller oder Modell" aria-label="Waffe suchen">
+    <p id="rifle-hint" class="hint"></p>
+    <div id="rifle-list"></div>
+  </dialog>
+
+  <datalist id="calibers"></datalist>
   <div id="toast" role="status"></div>
   <script type="module" src="app.js"></script>
 </body>

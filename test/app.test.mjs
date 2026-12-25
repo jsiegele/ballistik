@@ -1,9 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { upgradeState } from '../store.js';
+import { upgradeState, newProfile, profilesFromFile } from '../store.js';
 import { LOADS } from '../loads.js';
 import { holdPoint } from '../views/reticle.js';
+import { profileFromLoad, exportName } from '../views/profiles.js';
+import { rifleChoices, twistNote, stabilityIsKnown } from '../views/rifles.js';
+import { RIFLES, CALIBER_TWISTS } from '../rifles.js';
 
 const root = new URL('../', import.meta.url);
 
@@ -36,4 +39,53 @@ test('Haltepunkt: 2. Bildebene bei halber Vergrößerung, Vorhalt nach rechts le
   const hold = holdPoint(row, profile, { mag: 5, dialed: false, targetSpeed: 2, targetDirection: 'right' });
   assert.equal(hold.y, 1);
   assert.ok(Math.abs(hold.x + 1.5) < 1e-9);
+});
+
+test('Drall: Munition aus der Liste bekommt den Richtwert ihres Kalibers', () => {
+  for (const load of LOADS) {
+    const profile = profileFromLoad(load, {});
+    assert.equal(profile.twistMm, CALIBER_TWISTS[load.caliber].twistMm, load.caliber);
+    assert.equal(profile.twistSource, 'caliber');
+    assert.equal(stabilityIsKnown(profile), false); // Richtwert: keine Stabilitätswarnung
+  }
+});
+
+test('Weitere Munition für dieselbe Waffe behält Waffe, Drall und Glas', () => {
+  const load = LOADS.find((l) => l.caliber === '.308 Win');
+  const base = { ...profileFromLoad(load, {}), rifle: 'Test X', twistMm: 254, twistSource: 'rifle', sightHeightCm: 6, clickValue: 0.05 };
+  const next = profileFromLoad(load, base);
+  assert.notEqual(next.id, base.id);
+  assert.deepEqual([next.rifle, next.twistMm, next.twistSource, next.sightHeightCm, next.clickValue], ['Test X', 254, 'rifle', 6, 0.05]);
+});
+
+test('Waffenliste: plausible Werte mit Quelle, nur passende Kaliber zur Auswahl', () => {
+  for (const rifle of RIFLES) {
+    assert.ok(rifle.source.startsWith('https://'), rifle.model);
+    for (const [caliber, mm] of Object.entries(rifle.twistMm)) assert.ok(CALIBER_TWISTS[caliber] && mm >= 150 && mm <= 500, `${rifle.model} ${caliber}`);
+  }
+  assert.ok(rifleChoices('.308 Win', '').every((c) => c.caliber === '.308 Win'));
+  assert.ok(rifleChoices('', '').length > rifleChoices('.308 Win', '').length);
+});
+
+test('Drall-Hinweis: alter Vorgabewert 279 mm fällt bei .223 auf, bei .308 nicht', () => {
+  const profile = { twistMm: 279, twistSource: 'manual' };
+  assert.equal(twistNote({ ...profile, caliber: '.223 Rem' }).offerUsual, CALIBER_TWISTS['.223 Rem'].twistMm < 245 ? true : undefined);
+  assert.equal(twistNote({ ...profile, caliber: '.308 Win' }).offerUsual, undefined);
+});
+
+test('Profil exportieren und wieder laden: Werte bleiben, ID ist neu, Unbekanntes fliegt raus', () => {
+  const original = { ...newProfile(), name: 'R8 / .308 „Bock“', v0: 812, bc: 0.231 };
+  const [loaded] = profilesFromFile(JSON.stringify({ profiles: [original] }));
+  assert.deepEqual({ ...loaded, id: '' }, { ...original, id: '' });
+  assert.notEqual(loaded.id, original.id);
+  const [broken] = profilesFromFile('{"profiles":[{"name":"X","v0":"<img>","fremd":1}]}');
+  assert.equal(broken.v0, newProfile().v0);
+  assert.equal('fremd' in broken, false);
+  assert.throws(() => profilesFromFile('{}'));
+  assert.equal(exportName(original.name), 'ballistik-R8-.308-Bock.json');
+});
+
+test('Stabilitätswarnung nur, wenn Länge und Drall wirklich bekannt sind', () => {
+  assert.equal(stabilityIsKnown({ lengthEstimated: false, twistSource: 'rifle' }), true);
+  assert.equal(stabilityIsKnown({ lengthEstimated: true, twistSource: 'rifle' }), false);
 });
