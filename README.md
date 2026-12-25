@@ -121,8 +121,9 @@ auf Einschussentfernung. Werte sind Näherungen und müssen am Schießstand veri
 
 ## Lizenz
 
-Der Quelltext ist einsehbar, steht aber unter keiner freien Lizenz: Alle Rechte vorbehalten. Die Schrift Barlow steht unter der
-SIL Open Font License (`fonts/OFL.txt`).
+Open Source unter der GNU General Public License 3.0 (`LICENSE`): nutzen, ändern und weitergeben ist erlaubt, wer weitergibt,
+muss den Quelltext unter derselben Lizenz mitliefern. Ohne Gewährleistung. Die Schrift Barlow steht unter der SIL Open Font
+License (`fonts/OFL.txt`).
 
 Der Rechenkern ist eine eigene Implementierung (kein portierter LGPL-Code); py_ballisticcalc (LGPL-3.0) wird nur
 außerhalb der App zur Erzeugung der Testreferenz verwendet.

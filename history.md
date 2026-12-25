@@ -5,7 +5,7 @@ Was wann geändert wurde, warum, und was noch offen ist. Bedienung und Technik s
 ## Aktueller Stand (25.12.2026)
 
 - Version **2.7** auf `main`.
-- Repo öffentlich, ohne freie Lizenz.
+- Open Source unter GPL-3.0.
 - Web-App fürs iPhone: https://jsiegele.github.io/ballistik-app/ (öffentliches Repo `ballistik-app`, nur die fertigen Dateien).
 - Releases mit APK: https://github.com/jsiegele/ballistik/releases
 - 57 Tests bestehen. Die Bedienung ist nur im Browser geprüft, eine vollständige Prüfung am Handy steht aus.
