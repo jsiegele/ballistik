@@ -5,6 +5,7 @@ import { upgradeState, newProfile, profilesFromFile } from '../store.js';
 import { LOADS } from '../loads.js';
 import { holdPoint } from '../views/reticle.js';
 import { profileFromLoad, exportName } from '../views/profiles.js';
+import { profileInfo } from '../views/profile-info.js';
 import { rifleChoices, twistNote, stabilityIsKnown } from '../views/rifles.js';
 import { RIFLES, CALIBER_TWISTS } from '../rifles.js';
 
@@ -88,4 +89,13 @@ test('Profil exportieren und wieder laden: Werte bleiben, ID ist neu, Unbekannte
 test('Stabilitätswarnung nur, wenn Länge und Drall wirklich bekannt sind', () => {
   assert.equal(stabilityIsKnown({ lengthEstimated: false, twistSource: 'rifle' }), true);
   assert.equal(stabilityIsKnown({ lengthEstimated: true, twistSource: 'rifle' }), false);
+});
+
+test('Profil-Info: Werte lesbar, Geschätztes und Fehlendes gekennzeichnet', () => {
+  const info = Object.fromEntries(profileInfo({ ...newProfile(), caliber: '.338 Lapua Mag', weightG: 18.4677, lengthEstimated: true, zeroRangeM: 200, zeroHeightCm: -2, zeroPressureHpa: 850, clickKnown: false }));
+  assert.equal(info.Geschossgewicht, '18,5 g (285 Grain)');
+  assert.match(info.Geschosslänge, /geschätzt/);
+  assert.equal(info['Eingeschossen auf'], '200 m, 2,0 cm tief');
+  assert.equal(info['1 Klick'], 'unbekannt');
+  assert.equal(info.Waffe, 'nicht eingetragen');
 });

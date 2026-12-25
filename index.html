@@ -12,7 +12,7 @@
 </head>
 <body>
   <header>
-    <button id="open-profiles" type="button" class="profile-button" aria-label="Profil wechseln">
+    <button id="open-profiles" type="button" class="profile-button" aria-label="Profil auswählen">
       <strong id="head-name"></strong><span id="head-detail"></span>
     </button>
     <button id="open-settings" type="button" class="icon-button" aria-label="Einstellungen">
@@ -261,6 +261,21 @@
     </div>
     <input id="backup-file" type="file" hidden>
     <p class="hint">Alle Daten bleiben am Gerät. Nur „Wetter am Standort holen“ sendet den auf etwa 1 km gerundeten Standort an open-meteo.com.</p>
+  </dialog>
+
+  <dialog id="picker">
+    <form id="picker-form">
+      <h2>Welches Profil?</h2>
+      <p class="hint">Länger drücken zeigt alle Werte.</p>
+      <div id="picker-list"></div>
+      <button id="picker-new" type="button">Nicht dabei? Neues Profil hinzufügen</button>
+      <div class="buttons"><button type="button" data-close>Abbrechen</button><button type="submit" class="primary">OK</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="profile-info">
+    <div class="field-head"><h2 id="info-title"></h2><button type="button" class="icon-button" data-close aria-label="Schließen">✕</button></div>
+    <dl id="info-body" class="preview"></dl>
   </dialog>
 
   <dialog id="library">

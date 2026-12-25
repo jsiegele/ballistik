@@ -101,6 +101,7 @@ input[type=range]::-moz-range-track { height: 2px; background: var(--muted); }
 .profile-button { flex: 1; min-width: 0; border: 0; text-align: left; padding: 2px 4px; line-height: 1.2; }
 .profile-button > * { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .profile-button strong { font-size: 20px; }
+.profile-button strong::after { content: " ▾"; color: var(--muted); }
 .profile-button span { color: var(--muted); font-size: 15px; font-weight: 500; }
 
 .notice { display: block; width: 100%; text-align: left; background: var(--panel); border: 0; border-radius: 10px; padding: 10px 14px; margin: 0 0 12px; font-size: 16px; }

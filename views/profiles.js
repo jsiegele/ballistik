@@ -18,10 +18,12 @@ export function openProfiles() {
   renderProfiles();
 }
 
+export const profileSummary = (p) => `${p.isExample ? '' : confirmedDistance(p) === null ? 'nicht geprüft, ' : 'geprüft, '}${p.caliber} ${weightText(p.weightG)}, ${fmt(p.v0, 0)} m/s, Einschuss ${fmt(p.zeroRangeM, 0)} m`;
+
 export function renderProfiles() {
   const active = activeProfile();
   $('profile-list').innerHTML = state.profiles.map((p) => `<button type="button" data-leaves-form data-id="${esc(p.id)}" aria-pressed="${p === active}">
-    <strong>${esc(p.name)}</strong><span>${p.isExample ? '' : confirmedDistance(p) === null ? 'nicht geprüft, ' : 'geprüft, '}${esc(p.caliber)} ${weightText(p.weightG)}, ${fmt(p.v0, 0)} m/s, Einschuss ${fmt(p.zeroRangeM, 0)} m</span></button>`).join('');
+    <strong>${esc(p.name)}</strong><span>${esc(profileSummary(p))}</span></button>`).join('');
   renderForm();
   renderCheck();
   renderBackupHint();
