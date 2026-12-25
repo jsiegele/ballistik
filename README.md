@@ -75,6 +75,9 @@ npm run build:apk     # → android/app/build/outputs/apk/debug/app-debug.apk
 Nach Änderungen an den Web-Dateien einfach `npm run build:apk` erneut. Die Kamera-Berechtigung steht in
 `android/app/src/main/AndroidManifest.xml`. Die App-Icons in `android/app/src/main/res/mipmap-*` stammen aus `icon-512.png`.
 
+Die APKs unter [Releases](https://github.com/jsiegele/ballistik/releases) sind Testversionen: mit einem Debug-Schlüssel signiert und
+noch nicht auf einem echten Handy geprüft. Nicht ohne eigenes Kontrollschießen verwenden.
+
 ## Winkelmessung per Kamera
 
 Button „Kamera“ beim Schusswinkel: Rückkamera mit Fadenkreuz, Winkel kommt aus dem Lagesensor
@@ -117,6 +120,9 @@ auf Einschussentfernung. Werte sind Näherungen und müssen am Schießstand veri
 - Pulvertemperatur = Lufttemperatur, solange nichts eingetragen ist.
 
 ## Lizenz
+
+Der Quelltext ist einsehbar, steht aber unter keiner freien Lizenz: Alle Rechte vorbehalten. Die Schrift Barlow steht unter der
+SIL Open Font License (`fonts/OFL.txt`).
 
 Der Rechenkern ist eine eigene Implementierung (kein portierter LGPL-Code); py_ballisticcalc (LGPL-3.0) wird nur
 außerhalb der App zur Erzeugung der Testreferenz verwendet.
