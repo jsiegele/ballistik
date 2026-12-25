@@ -41,6 +41,7 @@ function defaultState() {
     log: [],
     saved: {}, // Profil-ID -> Stand bei der letzten Sicherung
     remindedOn: '',
+    termsAccepted: false, // Haftungsausschluss bestätigt
     settings: { theme: 'auto', windUnit: 'ms', loadUnits: 'metric', weightUnit: 'g', keepAwake: true, simple: false },
   };
 }

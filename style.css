@@ -126,3 +126,6 @@ dialog .field-head { align-items: center; }
 .credits a, .hint a { color: inherit; }
 summary { min-height: 48px; padding: 12px 0; cursor: pointer; }
 #license-text { max-height: 50vh; margin: 0; overflow: auto; font-size: 12px; white-space: pre-wrap; }
+#terms ul { padding-left: 20px; }
+#terms li { margin: 10px 0; }
+#terms h2 { outline: none; } /* nur Startpunkt zum Lesen, sonst springt der Browser zum Knopf ans Ende */

@@ -1,5 +1,17 @@
 # Ballistik – Web-App (PWA)
 
+> [!WARNING]
+> **Alle Angaben ohne Gewähr. Das Gewehr bringst du selbst mit.**
+>
+> **Haftungsausschluss: Benutzung auf eigene Gefahr.**
+>
+> - Alle Werte sind **Näherungen** eines Rechenmodells. Sie können falsch sein, auch durch Fehler im Programm oder falsche Eingaben.
+> - **Vor jedem Einsatz am Schießstand prüfen**, mit der eigenen Waffe und Munition und auf den tatsächlichen Entfernungen.
+> - Die App ersetzt weder Ausbildung noch Erfahrung. **Für jeden Schuss ist allein der Schütze verantwortlich**, auch für Kugelfang,
+>   sicheres Ansprechen, waidgerechte Entfernung und die geltenden Gesetze.
+> - Die Software wird kostenlos und **ohne jede Gewährleistung** bereitgestellt. Soweit gesetzlich zulässig, ist jede Haftung für Schäden
+>   ausgeschlossen, die aus der Benutzung entstehen. Es gelten die Abschnitte 15 bis 17 der [GPL-3.0](LICENSE).
+
 Ballistikrechner für Jagd und Schießen. Workflow angelehnt an Strelok (Profile → Schuss → Tabelle/Absehen),
 Gestaltung, Code und Daten eigenständig. Läuft offline im Browser und lässt sich auf Android als App installieren.
 

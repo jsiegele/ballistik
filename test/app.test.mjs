@@ -24,6 +24,12 @@ test('Über diese App nennt die aktuelle Version, Lizenztexte sind offline dabei
   assert.ok(readFileSync(new URL('sw.js', root), 'utf8').includes("'licenses.txt'"));
 });
 
+test('Haftungsausschluss: bestehende Nutzer sehen ihn einmal, bestätigt bleibt bestätigt', () => {
+  const profiles = [{ id: 'a', name: 'Alt' }];
+  assert.equal(upgradeState({ profiles }).termsAccepted, false);
+  assert.equal(upgradeState({ profiles, termsAccepted: true }).termsAccepted, true);
+});
+
 test('Stand aus Version 1: Windrichtung als Uhrzeit wird übernommen', () => {
   const old = { profiles: [{ id: 'a', name: 'Alt', v0: 800 }], activeId: 'a', conditions: { windDir: 12, windDirUnit: 'clock' }, truing: { measured: '' } };
   const state = upgradeState(old);

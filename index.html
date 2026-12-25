@@ -265,7 +265,8 @@
     <p class="hint">Profile, Schießbuch und Einstellungen bleiben am Gerät. Es gibt kein Konto, keine Werbung und keine Auswertung.</p>
     <p class="hint">„Wetter am Standort holen“ sendet den auf etwa 1 km gerundeten Standort an open-meteo.com. Dabei sieht Open-Meteo auch deine IP-Adresse. Bei der Web-App gilt das ebenso für GitHub, wenn sie geladen oder aktualisiert wird.</p>
     <h3>Über diese App</h3>
-    <p class="hint">Version 2.8.1. © 2026 Johann Siegele. Open Source unter der GPL-3.0, ohne Gewährleistung. <a href="https://github.com/jsiegele/ballistik" target="_blank" rel="noopener">Quellcode auf GitHub</a></p>
+    <p class="hint">Version 2.9. © 2026 Johann Siegele. Open Source unter der GPL-3.0, ohne Gewährleistung. <a href="https://github.com/jsiegele/ballistik" target="_blank" rel="noopener">Quellcode auf GitHub</a></p>
+    <button id="open-terms" type="button">Haftungsausschluss lesen</button>
     <p class="hint">Der Rechenkern ist selbst geschrieben und baut auf der Arbeit anderer auf. Danke an:</p>
     <ul class="hint credits">
       <li><a href="https://github.com/o-murphy/py-ballisticcalc" target="_blank" rel="noopener">py_ballisticcalc</a>: Vergleichswerte zum Prüfen, Ideen für die Jagd-Funktionen</li>
@@ -276,6 +277,18 @@
       <li>Capacitor, AndroidX und die Schrift Barlow</li>
     </ul>
     <details id="licenses"><summary>Lizenztexte anzeigen</summary><pre id="license-text"></pre></details>
+  </dialog>
+
+  <dialog id="terms" aria-labelledby="terms-title">
+    <h2 id="terms-title" tabindex="-1" autofocus>Alle Angaben ohne Gewähr. Das Gewehr bringst du selbst mit.</h2>
+    <p>Und jetzt im Ernst:</p>
+    <ul>
+      <li>Alle Werte sind <b>Näherungen</b>. Sie können falsch sein, auch durch Fehler im Programm oder falsche Eingaben.</li>
+      <li><b>Prüfe sie vor jedem Einsatz am Schießstand</b>, mit deiner Waffe und Munition und auf den tatsächlichen Entfernungen.</li>
+      <li><b>Für jeden Schuss bist allein du verantwortlich</b>, auch für Kugelfang, sicheres Ansprechen, waidgerechte Entfernung und die geltenden Gesetze.</li>
+      <li>Die App ist kostenlos und ohne Gewährleistung. Soweit gesetzlich zulässig, ist jede Haftung für Schäden aus der Benutzung ausgeschlossen.</li>
+    </ul>
+    <button id="terms-ok" type="button" class="primary">Verstanden</button>
   </dialog>
 
   <dialog id="picker">

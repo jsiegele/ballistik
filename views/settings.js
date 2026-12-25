@@ -29,7 +29,7 @@ export function applySettings() {
 export function initSettings() {
   $('open-settings').addEventListener('click', () => $('settings').showModal());
   for (const button of document.querySelectorAll('[data-close]')) button.addEventListener('click', () => button.closest('dialog').close());
-  for (const dialog of document.querySelectorAll('dialog')) dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+  for (const dialog of document.querySelectorAll('dialog:not(#terms)')) dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
   darkMedia.addEventListener('change', applySettings);
   document.addEventListener('visibilitychange', updateWakeLock);
 }
