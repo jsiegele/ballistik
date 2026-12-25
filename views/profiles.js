@@ -1,9 +1,12 @@
 // Profile: Auswahl, Formular für Waffe, Munition und Optik, Übernahme aus der Munitionsliste.
 import { stabilityFactor } from '../core/ballistics.js';
+import { confirmedDistance } from '../core/confirm.js';
 import { LOADS } from '../loads.js';
-import { state, activeProfile, addProfile, newProfile, profilesFromFile, changed, solverConditions } from '../store.js';
+import { state, activeProfile, addProfile, newProfile, profilesFromFile, markSaved, changed, solverConditions } from '../store.js';
 import { $, esc, fmt, toast } from '../ui.js';
 import { shareFile } from '../share.js';
+import { renderCheck, clearCheckResult } from './check.js';
+import { renderBackupHint } from './backup.js';
 import { RETICLE_STYLES } from './reticle.js';
 import { initRifles, renderTwistNote, caliberTwist, stabilityIsKnown } from './rifles.js';
 
@@ -77,6 +80,7 @@ function writeField(profile, field, el) {
     const [unit, value] = el.value.split('|');
     profile.clickUnit = unit;
     profile.clickValue = Number(value);
+    profile.clickKnown = true;
   } else if (field.type === 'check') profile[field.key] = el.checked;
   else if (field.type === 'text' || field.options) profile[field.key] = el.value;
   else if (el.value !== '' && el.validity.valid) profile[field.key] = Number(el.value) / conversion(field).factor;
@@ -123,6 +127,7 @@ function renderForm() {
 
 // Baut Liste und Formular neu auf; nur beim Öffnen oder Profilwechsel, damit beim Tippen der Fokus bleibt.
 export function openProfiles() {
+  clearCheckResult();
   renderForm();
   renderProfiles();
 }
@@ -131,8 +136,10 @@ export function renderProfiles() {
   if (formUnits !== state.settings.loadUnits) renderForm();
   const active = activeProfile();
   $('profile-list').innerHTML = state.profiles.map((p) => `<button type="button" data-id="${esc(p.id)}" aria-pressed="${p === active}">
-    <strong>${esc(p.name)}</strong><span>${esc(p.caliber)} ${fmt(p.weightG)} g, ${fmt(p.v0, 0)} m/s, Einschuss ${fmt(p.zeroRangeM, 0)} m</span></button>`).join('');
+    <strong>${esc(p.name)}</strong><span>${p.isExample ? '' : confirmedDistance(p) === null ? 'nicht geprüft, ' : 'geprüft, '}${esc(p.caliber)} ${fmt(p.weightG)} g, ${fmt(p.v0, 0)} m/s, Einschuss ${fmt(p.zeroRangeM, 0)} m</span></button>`).join('');
   renderTwistNote();
+  renderCheck();
+  renderBackupHint();
   const sg = stabilityFactor(active, active.v0, active.zeroTempC, active.zeroPressureHpa);
   const verdict = sg < 1 ? 'instabil' : sg < 1.3 ? 'knapp stabil' : 'stabil';
   $('stability').textContent = stabilityIsKnown(active)
@@ -158,7 +165,7 @@ const keepsRifle = () => canKeepRifle() && $('library-keep').checked;
 export function profileFromLoad(load, base) {
   return {
     ...newProfile(), ...caliberTwist(load.caliber), ...base,
-    id: crypto.randomUUID(), powderSens: 0, v0TempC: 15,
+    id: crypto.randomUUID(), checked: null, isExample: false, powderSens: 0, v0TempC: 15,
     name: `${load.caliber} ${load.name}`, caliber: load.caliber,
     weightG: load.weightG, diameterMm: load.diameterMm, lengthMm: load.lengthMm ?? estimateLengthMm(load), lengthEstimated: load.lengthMm === null,
     bc: load.bc, dragModel: load.dragModel, v0: load.v0,
@@ -213,14 +220,16 @@ async function importProfiles(file) {
     return;
   }
   for (const profile of profiles) addProfile(profile);
+  markSaved(profiles);
   openProfiles();
   toast(profiles.length === 1 ? `Profil „${profiles[0].name}“ geladen.` : `${profiles.length} Profile geladen.`);
 }
 
 function initTransfer() {
-  $('p-export').addEventListener('click', () => {
+  $('p-export').addEventListener('click', async () => {
     const profile = activeProfile();
-    shareFile(exportName(profile.name), new Blob([JSON.stringify({ profiles: [profile] }, null, 1)], { type: 'application/json' }));
+    const done = await shareFile(exportName(profile.name), new Blob([JSON.stringify({ profiles: [profile] }, null, 1)], { type: 'application/json' }));
+    if (done) markSaved([profile]);
   });
   $('p-import').addEventListener('click', () => $('p-import-file').click());
   $('p-import-file').addEventListener('change', (e) => { if (e.target.files[0]) importProfiles(e.target.files[0]); e.target.value = ''; });

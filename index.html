@@ -24,10 +24,11 @@
     <div id="error" class="notice bad" role="alert" hidden></div>
 
     <section id="view-shot" class="view">
-      <button id="example-hint" type="button" class="notice" hidden>Du rechnest mit einem Beispielprofil. Tippe hier und richte deine Waffe ein.</button>
+      <button id="example-hint" type="button" class="notice" hidden>Du rechnest mit einem Beispiel. Tippe hier und richte deine Waffe in fünf Schritten ein.</button>
       <div id="solution" class="solution expert" aria-live="polite"></div>
       <div id="simple-advice" class="simple solution card" aria-live="polite"></div>
       <div class="shot-inputs">
+        <button id="check-status" type="button" class="notice" hidden></button>
         <div class="card distance">
           <div class="field-head"><label for="c-distance">Entfernung</label><span class="hint">schräg gemessen</span></div>
           <div class="stepper">
@@ -207,8 +208,26 @@
     <section id="view-profiles" class="view" hidden>
       <div id="profile-list" class="profile-list"></div>
       <div class="buttons">
-        <button id="p-library" type="button" class="primary">Aus Munitionsliste</button>
+        <button id="p-setup" type="button" class="primary">Neue Waffe Schritt für Schritt einrichten</button>
+      </div>
+      <div class="buttons">
+        <button id="p-library" type="button">Aus Munitionsliste</button>
         <button id="p-new" type="button">Leeres Profil</button>
+      </div>
+      <div id="backup-hint" class="card" hidden>
+        <p id="backup-text"></p>
+        <button id="backup-now" type="button">Jetzt alles sichern</button>
+      </div>
+      <div id="check-card" class="card">
+        <div class="field-head"><h2>Am Stand prüfen</h2><span id="check-state" class="hint"></span></div>
+        <p id="check-hint" class="hint"></p>
+        <div class="grid">
+          <label>Geschossen auf <span>m</span><input id="check-distance" type="number" inputmode="decimal" min="10" max="2000" step="any"></label>
+          <label>Treffer liegen dort <span>cm hoch</span><input id="check-height" type="number" step="any"></label>
+        </div>
+        <button id="check-run" type="button">Vergleichen</button>
+        <div id="check-result"></div>
+        <p class="hint">Tief wird negativ eingetragen. Änderst du später Waffen- oder Munitionswerte, musst du neu prüfen. Den Klickwert prüfst du gesondert, indem du zehn Klicks drehst und nachschießt.</p>
       </div>
       <form id="profile-form"></form>
       <div class="buttons">
@@ -256,6 +275,15 @@
     <p class="hint">Herstellerangaben. Die V0 aus deinem Lauf weicht ab, also später messen oder abgleichen.</p>
     <label id="library-keep-wrap" class="check"><input id="library-keep" type="checkbox" checked> <span id="library-keep-text" class="plain-text"></span></label>
     <div id="library-list"></div>
+  </dialog>
+
+  <dialog id="setup">
+    <form id="setup-form">
+      <p id="setup-progress" class="hint"></p>
+      <h2 id="setup-title"></h2>
+      <div id="setup-body"></div>
+      <div class="buttons"><button id="setup-back" type="button"></button><button id="setup-next" type="submit" class="primary"></button></div>
+    </form>
   </dialog>
 
   <dialog id="rifles">

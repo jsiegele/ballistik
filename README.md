@@ -12,6 +12,9 @@ Gestaltung, Code und Daten eigenständig. Läuft offline im Browser und lässt s
 - **Stand**: Trefferbild antippen → Klick-Korrektur und Streukreis, Abgleich von V0 oder BC, Pulvertemperatur, Schießbuch.
 - **Profile**: Waffe, Munition, Optik; Munitionsliste mit Herstellerangaben (Quelle je Eintrag in `loads.js`).
   Waffenliste (`rifles.js`) mit Drall je Modell, sonst C.I.P.-Richtwert des Kalibers. Einzelne Profile exportieren und dazuladen.
+- **Einrichten** in fünf Schritten; Einschuss, Visierhöhe und Klickwert sind dabei bewusst nicht vorausgefüllt.
+- **Am Stand prüfen**: vergleicht Treffer hinter der Einschussentfernung mit der Rechnung. Die Bestätigung verfällt, sobald sich ballistische Werte ändern (`core/confirm.js`).
+- **Sicherungs-Erinnerung**, wenn Profile seit der letzten Änderung nicht exportiert wurden.
 - **Einfache Ansicht** (Einstellungen): nur Entfernung, Wind und Geländeneigung, Antwort in Worten („14 cm höher halten“, „Fleck halten“ bis ±4 cm, „Zu weit“). Antippen der Antwort zeigt stattdessen die Klicks am Turm.
 - **Einstellungen**: Tag/Nacht/Rotlicht, m/s oder km/h, metrisch oder Grain/Zoll/fps, Sicherung als Datei.
 

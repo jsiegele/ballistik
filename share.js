@@ -1,3 +1,4 @@
+// Liefert true, wenn die Datei ausgegeben wurde, false beim Abbrechen.
 // Datei ausgeben: in der Android-App über den Teilen-Dialog, im Browser als Download.
 
 function toBase64(blob) {
@@ -13,12 +14,12 @@ export async function shareFile(filename, blob) {
     const { Filesystem, Share } = window.Capacitor.Plugins;
     const { uri } = await Filesystem.writeFile({ path: filename, data: await toBase64(blob), directory: 'CACHE' });
     // Abbrechen im Teilen-Dialog wird als Fehler gemeldet, ist aber keiner.
-    await Share.share({ files: [uri] }).catch(() => {});
-    return;
+    return Share.share({ files: [uri] }).then(() => true, () => false);
   }
   const link = document.createElement('a');
   link.href = URL.createObjectURL(blob);
   link.download = filename;
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+  return true;
 }

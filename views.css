@@ -125,13 +125,13 @@ td.low { color: var(--bad); font-weight: 700; }
 #log p { margin: 0 0 8px; }
 
 /* Profile */
-.profile-list, #library-list, #rifle-list { display: grid; gap: 8px; margin-bottom: 12px; }
-.profile-list button, :is(#library-list, #rifle-list) button { text-align: left; background: var(--panel); border-color: transparent; padding: 10px 14px; }
-:is(#library-list, #rifle-list) button { background: var(--field); }
+.profile-list, .pick-list, #library-list, #rifle-list { display: grid; gap: 8px; margin-bottom: 12px; }
+.profile-list button, :is(.pick-list, #library-list, #rifle-list) button { text-align: left; background: var(--panel); border-color: transparent; padding: 10px 14px; }
+:is(.pick-list, #library-list, #rifle-list) button { background: var(--field); }
 .profile-list button[aria-pressed=true] { border: 2px solid var(--action); }
-.profile-list :is(strong, span), :is(#library-list, #rifle-list) :is(strong, span) { display: block; }
-.profile-list strong, :is(#library-list, #rifle-list) strong { font-size: 18px; }
-.profile-list span, :is(#library-list, #rifle-list) span { color: var(--muted); font-weight: 500; }
+.profile-list :is(strong, span), :is(.pick-list, #library-list, #rifle-list) :is(strong, span) { display: block; }
+.profile-list strong, :is(.pick-list, #library-list, #rifle-list) strong { font-size: 18px; }
+.profile-list span, :is(.pick-list, #library-list, #rifle-list) span { color: var(--muted); font-weight: 500; }
 fieldset legend { float: left; width: 100%; font-size: 18px; font-weight: 600; padding: 0; margin-bottom: 10px; }
 fieldset .grid { clear: both; }
 
@@ -142,6 +142,14 @@ fieldset .grid { clear: both; }
   .clicks b { font-size: 96px; }
   #view-reticle, #view-range, #view-profiles { max-width: 680px; margin: 0 auto; }
 }
+
+/* Geführtes Einrichten */
+#setup-title { font-size: 26px; line-height: 1.2; margin-bottom: 14px; }
+#setup-body > label { margin: 12px 0; }
+#setup-body > button { width: 100%; margin: 8px 0 12px; }
+#setup-progress { margin: 0 0 4px; }
+.preview { margin: 8px 0; }
+.preview div { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid var(--line); }
 
 /* Kamera */
 .angle-camera { position: fixed; inset: 0; z-index: 30; background: #000; color: #fff; }

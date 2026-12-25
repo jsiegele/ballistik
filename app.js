@@ -8,6 +8,9 @@ import { initReticle, renderReticle } from './views/reticle.js';
 import { initRange, renderRange, renderLog } from './views/range.js';
 import { initProfiles, renderProfiles, openProfiles } from './views/profiles.js';
 import { initSimple } from './views/simple.js';
+import { initBackup, remindBackup } from './views/backup.js';
+import { initCheck } from './views/check.js';
+import { initSetup } from './views/setup.js';
 import { initSettings, applySettings } from './views/settings.js';
 
 const VIEWS = { shot: renderShot, path: renderPath, reticle: renderReticle, range: renderRange, profiles: renderProfiles };
@@ -69,11 +72,14 @@ initRange();
 initProfiles();
 initSettings();
 initSimple();
+initBackup();
+initCheck();
+initSetup();
 $('open-profiles').addEventListener('click', () => { location.hash = 'profiles'; });
 onChange(render);
 window.addEventListener('hashchange', navigate);
 window.addEventListener('resize', render);
-document.fonts.ready.then(navigate);
+document.fonts.ready.then(() => { navigate(); remindBackup(); });
 
 // In der Android-App liegen alle Dateien lokal; der Service Worker ist nur für die Browser-Version.
 if ('serviceWorker' in navigator && !window.Capacitor) navigator.serviceWorker.register('sw.js');

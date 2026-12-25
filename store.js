@@ -13,9 +13,10 @@ export function newProfile() {
     weightG: 10.9, diameterMm: 7.82, lengthMm: 31.2, lengthEstimated: false, bc: 0.223, dragModel: 'G7',
     v0: 790, v0TempC: 15, powderSens: 0, v0Sd: 4,
     zeroTempC: 15, zeroPressureHpa: 1013,
-    clickUnit: 'mrad', clickValue: 0.1, clicksPerRev: 0, reticleUnit: 'mrad',
+    clickUnit: 'mrad', clickValue: 0.1, clickKnown: true, clicksPerRev: 0, reticleUnit: 'mrad',
     reticleStyle: 'hash', focalPlane: 'FFP', reticleMag: 10,
     groupCm: 3, minEnergyJ: 0,
+    checked: null, // am Stand bestätigt: { key, distance, time }, siehe core/confirm.js
   };
 }
 
@@ -37,6 +38,8 @@ function defaultState() {
     sens: { v1: null, t1: null, v2: null, t2: null },
     target: { distance: 100, sizeCm: 20, dialed: false, hits: [] },
     log: [],
+    saved: {}, // Profil-ID -> Stand bei der letzten Sicherung
+    remindedOn: '',
     settings: { theme: 'auto', windUnit: 'ms', loadUnits: 'metric', keepAwake: true, simple: false, maxShotM: 200 },
   };
 }
@@ -101,10 +104,22 @@ export function profilesFromFile(text) {
   return profiles.map((raw) => {
     const profile = newProfile();
     for (const key of Object.keys(profile)) {
-      if (key !== 'id' && typeof raw[key] === typeof profile[key]) profile[key] = raw[key];
+      if (key !== 'id' && key !== 'checked' && typeof raw[key] === typeof profile[key]) profile[key] = raw[key];
     }
+    const { checked } = raw;
+    if (typeof checked?.key === 'string' && Number.isFinite(checked.distance)) profile.checked = { key: checked.key, distance: checked.distance, time: Number(checked.time) || 0 };
     return profile;
   });
+}
+
+// Merkt sich, welcher Stand der Profile in einer Datei liegt, damit die App an fehlende Sicherungen erinnern kann.
+export function markSaved(profiles) {
+  for (const profile of profiles) state.saved[profile.id] = JSON.stringify(profile);
+  changed();
+}
+
+export function unsavedProfiles() {
+  return state.profiles.filter((p) => !p.isExample && state.saved[p.id] !== JSON.stringify(p));
 }
 
 export function solverConditions() {

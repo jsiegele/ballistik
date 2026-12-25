@@ -3,6 +3,7 @@ import { toMrad, pressureFromAltitude, altitudeFromPressure } from '../core/ball
 import { state, activeProfile, changed } from '../store.js';
 import { $, fmt, angleText, windText, clockText, compassText, toast } from '../ui.js';
 import { openAngleCamera } from '../angle-camera.js';
+import { renderCheckStatus } from './check.js';
 import { renderSimple } from './simple.js';
 import { stabilityIsKnown } from './rifles.js';
 import { fetchWeather, weatherErrorText } from '../weather.js';
@@ -51,6 +52,7 @@ function correctionHtml({ axis, title, clicks, mrad, words, cmText, perRev }) {
 function warnings(row, profile, stability) {
   const list = [];
   if (profile.minEnergyJ > 0 && row.energyJ < profile.minEnergyJ) list.push(`Energie unter deiner Mindestenergie von ${fmt(profile.minEnergyJ, 0)} J.`);
+  if (!profile.clickKnown) list.push('Der Klickwert deines Glases ist nicht eingetragen. Die Klicks oben gelten für 1 cm auf 100 m.');
   if (row.mach < TRANSONIC_MACH) list.push('Geschoss ist hier nahe oder unter Schallgeschwindigkeit. Die Rechnung wird ungenau.');
   if (stability < 1.3 && stabilityIsKnown(profile)) list.push(`Geschoss knapp stabilisiert (Sg ${fmt(stability, 2)}). Drall und Geschosslänge prüfen.`);
   return list.map((text) => `<p class="notice bad">${text}</p>`).join('');
@@ -129,6 +131,7 @@ export function renderShot(result) {
   $('pressure-mode').value = c.pressureMode;
   $('pressure-label').textContent = c.pressureMode === 'altitude' ? 'Seehöhe in m' : 'Luftdruck in hPa';
   $('air-summary').textContent = `${fmt(c.tempC, 0)} °C, ${fmt(result.pressureHpa, 0)} hPa, ${fmt(c.humidity, 0)} %`;
+  renderCheckStatus();
   if (state.settings.simple) {
     renderSimple(result, activeProfile());
     return;
@@ -226,5 +229,4 @@ export function initShot() {
   for (const button of document.querySelectorAll('[data-measure-angle]')) button.addEventListener('click', () => openAngleCamera(takeAngle));
   $('load-weather').addEventListener('click', loadWeather);
   $('pressure-mode').addEventListener('change', switchPressureMode);
-  $('example-hint').addEventListener('click', () => { location.hash = 'profiles'; });
 }

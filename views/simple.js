@@ -61,10 +61,10 @@ function renderSlope(angle) {
 
 let showClicks = false; // nach dem Öffnen der App immer zuerst das Vorhalten zeigen
 
-function adviceHtml(advice, row) {
-  const { lines, detail } = showClicks && !advice.tooFar ? clickAdvice(row) : advice;
+function adviceHtml(advice, row, clickKnown) {
+  const { lines, detail } = showClicks && clickKnown && !advice.tooFar ? clickAdvice(row) : advice;
   const big = lines.map((line) => `<strong>${line}</strong>`).join('');
-  if (advice.tooFar) return `${big}<p>${detail}</p>`;
+  if (advice.tooFar || !clickKnown) return `${big}<p>${detail}</p>`;
   return `<button type="button" class="advice-toggle">${big}<span>${showClicks ? 'Antippen: zurück zum Vorhalten in cm' : 'Antippen: Klicks am Turm anzeigen'}</span></button><p>${detail}</p>`;
 }
 
@@ -72,7 +72,7 @@ export function renderSimple({ row }, profile) {
   const { conditions, settings } = state;
   const advice = simpleAdvice(row, profile, settings.maxShotM);
   $('simple-advice').classList.toggle('bad', advice.tooFar);
-  $('simple-advice').innerHTML = adviceHtml(advice, row) + (advice.tooFar ? '' : `<p class="assumed">${assumptionText(conditions)}</p>`);
+  $('simple-advice').innerHTML = adviceHtml(advice, row, profile.clickKnown) + (advice.tooFar ? '' : `<p class="assumed">${assumptionText(conditions)}</p>`);
   for (const button of $('simple-wind').children) button.setAttribute('aria-pressed', Number(button.dataset.wind) === conditions.windSpeed);
   for (const button of $('simple-side').children) button.setAttribute('aria-pressed', Number(button.dataset.from) === conditions.windFromDeg);
   renderSlope(conditions.lookAngleDeg);

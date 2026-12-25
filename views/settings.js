@@ -1,7 +1,6 @@
-// Einstellungen: Darstellung, Bildschirm wach halten, Sicherung.
-import { state, replaceState } from '../store.js';
-import { $, toast } from '../ui.js';
-import { shareFile } from '../share.js';
+// Einstellungen: Darstellung, Bildschirm wach halten.
+import { state } from '../store.js';
+import { $ } from '../ui.js';
 
 let wakeLock = null;
 
@@ -27,28 +26,10 @@ export function applySettings() {
   updateWakeLock();
 }
 
-async function loadBackup(file) {
-  try {
-    const saved = JSON.parse(await file.text());
-    if (!saved.profiles?.length) throw new Error('keine Profile');
-    if (!confirm(`Sicherung mit ${saved.profiles.length} Profilen einspielen? Der aktuelle Stand wird ersetzt.`)) return;
-    replaceState(saved);
-    location.reload();
-  } catch {
-    toast('Diese Datei ist keine Ballistik-Sicherung.');
-  }
-}
-
 export function initSettings() {
   $('open-settings').addEventListener('click', () => $('settings').showModal());
   for (const button of document.querySelectorAll('[data-close]')) button.addEventListener('click', () => button.closest('dialog').close());
   for (const dialog of document.querySelectorAll('dialog')) dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
-  $('backup-save').addEventListener('click', () => {
-    const date = new Date().toISOString().slice(0, 10);
-    shareFile(`ballistik-sicherung-${date}.json`, new Blob([JSON.stringify(state, null, 1)], { type: 'application/json' }));
-  });
-  $('backup-load').addEventListener('click', () => $('backup-file').click());
-  $('backup-file').addEventListener('change', (e) => { if (e.target.files[0]) loadBackup(e.target.files[0]); e.target.value = ''; });
   darkMedia.addEventListener('change', applySettings);
   document.addEventListener('visibilitychange', updateWakeLock);
 }
