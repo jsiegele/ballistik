@@ -1,0 +1,134 @@
+/* Einzelne Bereiche. */
+
+/* Schuss */
+.corrections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.correction { background: var(--panel); border-radius: 14px; padding: 12px 0 10px; overflow: hidden; }
+.correction > :not(.turret) { padding-inline: 14px; }
+.correction h2 { font-size: 16px; color: var(--muted); }
+.clicks { display: flex; align-items: center; gap: 8px; font-size: 16px; line-height: 1.15; color: var(--muted); }
+.clicks b { font-size: clamp(56px, 18vw, 84px); line-height: .95; font-weight: 700; letter-spacing: -.02em; color: var(--text); font-variant-numeric: tabular-nums; }
+.clicks.long b { font-size: clamp(38px, 12vw, 72px); }
+.clicks strong { font-size: 20px; color: var(--text); }
+.turret { display: block; width: 100%; margin: 8px 0 6px; background: var(--field); }
+.turret line { stroke: var(--text); stroke-width: 1.5; }
+.turret text { fill: var(--text); font-size: 14px; font-weight: 600; text-anchor: middle; }
+.elevation .mark { fill: var(--elevation); }
+.windage .mark { fill: var(--windage); }
+.details { font-size: 17px; font-weight: 600; }
+.impact { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; margin: 8px 0 12px; background: var(--panel); border-radius: 14px; padding: 10px 14px; }
+.impact div { display: grid; }
+dt { color: var(--muted); font-size: 15px; }
+dd { margin: 0; font-size: 19px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.stepper { display: grid; grid-template-columns: 56px minmax(0, 1fr) 56px; gap: 8px; margin-top: 6px; }
+.stepper button { font-size: 28px; padding: 0; height: 60px; line-height: 1; }
+.big-field { display: flex; align-items: baseline; justify-content: center; background: var(--field); border-radius: 10px; height: 60px; padding: 0 8px; }
+.big-field input { background: none; text-align: right; font-size: 38px; font-weight: 700; padding: 0; height: 60px; width: 2.6em; field-sizing: content; min-width: 1em; max-width: 4em; }
+.big-field:focus-within { outline: 3px solid var(--windage); }
+.big-field input:focus-visible { outline: none; }
+.big-field span { color: var(--muted); padding-left: 6px; }
+.card.wind { display: grid; grid-template-columns: minmax(110px, 38%) minmax(0, 1fr); gap: 14px; align-items: center; }
+.wind .stepper { grid-template-columns: 48px minmax(0, 1fr) 48px; gap: 6px; }
+.wind .big-field input { font-size: 28px; }
+#wind-hint { margin-bottom: 0; }
+#wind-dial { width: 100%; touch-action: none; cursor: grab; border-radius: 50%; }
+#wind-dial .ring { fill: var(--field); }
+#wind-dial line { stroke: var(--muted); stroke-width: 2; }
+#wind-dial text { fill: var(--muted); font-size: 20px; font-weight: 600; text-anchor: middle; }
+#wind-dial .shooter { fill: var(--text); }
+#wind-dial .arrow circle { fill: var(--windage); stroke: var(--panel); stroke-width: 3; }
+#wind-dial .arrow path { fill: none; stroke: var(--windage); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+#wind-dial .calm path { opacity: 0; }
+
+/* Flugbahn */
+.segments { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--panel); border-radius: 12px; padding: 4px; margin-bottom: 12px; }
+.segments button { border: 0; padding: 8px 4px; }
+.segments button[aria-pressed=true] { background: var(--action); color: var(--on-action); }
+#chart { display: block; width: 100%; height: 240px; touch-action: pan-y; }
+#chart text { fill: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+#chart .grid-line { stroke: var(--line); }
+#chart .limit { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 6 4; }
+#chart .zone-band { fill: var(--text); opacity: .1; }
+#chart .line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+#chart .line.elevation { stroke: var(--elevation); }
+#chart .line.windage { stroke: var(--windage); }
+#chart .cursor-line { stroke: var(--muted); }
+#chart .dot { stroke: var(--panel); stroke-width: 2; }
+#chart .dot.elevation { fill: var(--elevation); }
+#chart .dot.windage { fill: var(--windage); }
+.chart-readout { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; color: var(--muted); margin-bottom: 6px; }
+.chart-readout b { font-size: 26px; color: var(--text); font-variant-numeric: tabular-nums; }
+.reach dl { margin: 6px 0; }
+.reach dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.reach dt { font-size: 16px; }
+.reach dd { text-align: right; }
+
+.table-hint { margin: 0 4px 6px; }
+@media (min-width: 720px) { .table-hint { display: none; } }
+.table-wrap { overflow-x: auto; background: var(--panel); border-radius: 14px; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 17px; }
+th, td { padding: 9px 8px; text-align: right; white-space: nowrap; }
+thead th { color: var(--muted); font-weight: 500; font-size: 15px; padding-block: 6px; }
+thead tr:first-child th { text-align: center; color: var(--text); font-weight: 600; }
+thead .elevation { box-shadow: inset 0 3px var(--elevation); }
+thead .windage { box-shadow: inset 0 3px var(--windage); }
+tbody tr:nth-child(odd) :is(td, th) { background: var(--field); }
+th:first-child { position: sticky; left: 0; background: var(--panel); font-weight: 700; padding-left: 14px; }
+td.strong { font-weight: 700; font-size: 19px; }
+td.low { color: var(--bad); font-weight: 700; }
+
+/* Absehen: bleibt auch nachts hell wie der Blick durchs Glas, nur im Rotlicht dunkel. */
+#reticle svg { display: block; width: 100%; max-width: 520px; margin: 0 auto 12px; aspect-ratio: 1; border-radius: 50%; background: #dfe6dc; }
+#reticle .lines { stroke: #0d1310; fill: #0d1310; }
+#reticle .lines text { stroke: none; font-weight: 600; }
+#reticle .target-zone { fill: #8a9a80; }
+#reticle .hold { fill: #c2410c; }
+[data-theme=red] #reticle svg { background: #140000; border: 1px solid var(--line); }
+[data-theme=red] #reticle .lines { stroke: var(--text); fill: var(--text); }
+[data-theme=red] #reticle .target-zone { fill: #4d0c0c; }
+[data-theme=red] #reticle .hold { fill: #ff8a80; }
+
+/* Stand */
+#target { display: block; width: 100%; max-width: 520px; margin: 12px auto; touch-action: none; background: var(--field); border-radius: 10px; cursor: crosshair; }
+#target .grid * { stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+#target .ring { fill: none; stroke: var(--muted); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+#target .hit { fill: var(--text); }
+#target text { fill: var(--panel); text-anchor: middle; font-weight: 700; pointer-events: none; }
+#target .desired { fill: none; stroke: var(--windage); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+#target .center { fill: none; stroke: var(--elevation); stroke-width: 3; vector-effect: non-scaling-stroke; }
+.result-line { font-size: 21px; }
+.align-end { width: 100%; }
+#log article { border-top: 1px solid var(--line); padding: 8px 0 12px; }
+#log article .field-head { align-items: center; }
+#log p { margin: 0 0 8px; }
+
+/* Profile */
+.profile-list, #library-list { display: grid; gap: 8px; margin-bottom: 12px; }
+.profile-list button, #library-list button { text-align: left; background: var(--panel); border-color: transparent; padding: 10px 14px; }
+#library-list button { background: var(--field); }
+.profile-list button[aria-pressed=true] { border: 2px solid var(--action); }
+.profile-list :is(strong, span), #library-list :is(strong, span) { display: block; }
+.profile-list strong, #library-list strong { font-size: 18px; }
+.profile-list span, #library-list span { color: var(--muted); font-weight: 500; }
+fieldset legend { float: left; width: 100%; font-size: 18px; font-weight: 600; padding: 0; margin-bottom: 10px; }
+fieldset .grid { clear: both; }
+
+@media (min-width: 860px) {
+  #view-shot { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); gap: 0 16px; align-items: start; }
+  #view-shot > .notice, #view-shot > .disclaimer { grid-column: 1 / -1; }
+  .solution { position: sticky; top: calc(72px + var(--top)); }
+  .clicks b { font-size: 96px; }
+  #view-reticle, #view-range, #view-profiles { max-width: 680px; margin: 0 auto; }
+}
+
+/* Kamera */
+.angle-camera { position: fixed; inset: 0; z-index: 30; background: #000; color: #fff; }
+.angle-camera video { width: 100%; height: 100%; object-fit: cover; }
+.angle-camera svg { position: absolute; left: 50%; top: 50%; width: 70vmin; transform: translate(-50%, -50%); }
+.angle-camera svg * { stroke: #ff5a36; stroke-width: .6; }
+.angle-top { position: absolute; top: calc(16px + var(--top)); left: 16px; right: 16px; text-align: center; text-shadow: 0 0 4px #000; }
+.angle-top [data-status]:not(:empty) { margin-top: 8px; background: rgb(0 0 0 / .55); border-radius: 8px; padding: 6px 10px; }
+.angle-readout { font-size: 56px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.angle-buttons { position: absolute; left: 16px; right: 16px; bottom: calc(16px + var(--bottom)); display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.angle-buttons button { font-size: 20px; min-height: 60px; background: #232d28; color: #fff; border: 0; }
+.angle-buttons [data-action=take] { background: #fff; color: #000; }

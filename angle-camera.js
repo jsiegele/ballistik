@@ -1,10 +1,19 @@
-// Winkelmessung über die Rückkamera: Fadenkreuz aufs Ziel, Neigung kommt vom Lagesensor.
+// Winkel und Schussrichtung über die Rückkamera: Fadenkreuz aufs Ziel, Werte kommen vom Lagesensor/Kompass.
 
 // Höhenwinkel der Kamera-Achse (−z des Geräts) aus den W3C-Eulerwinkeln β/γ.
 // Unabhängig davon, ob das Handy hoch oder quer gehalten wird.
 export function cameraElevationDeg(betaDeg, gammaDeg) {
   const rad = Math.PI / 180;
   return Math.asin(-Math.cos(betaDeg * rad) * Math.cos(gammaDeg * rad)) / rad;
+}
+
+// Himmelsrichtung der Kamera-Achse (0 = Nord, 90 = Ost); α muss auf Nord bezogen sein (deviceorientationabsolute).
+export function cameraAzimuthDeg(alphaDeg, betaDeg, gammaDeg) {
+  const rad = Math.PI / 180;
+  const a = alphaDeg * rad, b = betaDeg * rad, g = gammaDeg * rad;
+  const east = -(Math.cos(a) * Math.sin(g) + Math.sin(a) * Math.sin(b) * Math.cos(g));
+  const north = -(Math.sin(a) * Math.sin(g) - Math.cos(a) * Math.sin(b) * Math.cos(g));
+  return (Math.atan2(east, north) / rad + 360) % 360;
 }
 
 const SMOOTHING = 0.15; // Tiefpass gegen Handzittern
@@ -25,6 +34,7 @@ export async function openAngleCamera(onTake) {
     </svg>
     <div class="angle-top">
       <div class="angle-readout">–,–°</div>
+      <div data-status="compass"></div>
       <div data-status="sensor">Warte auf Lagesensor …</div>
       <div data-status="camera">Kamera wird gestartet …</div>
     </div>
@@ -39,6 +49,7 @@ export async function openAngleCamera(onTake) {
   const cameraStatus = overlay.querySelector('[data-status=camera]');
   const takeButton = overlay.querySelector('[data-action=take]');
   let angle = null;
+  let azimuth = null; // bleibt null, wenn das Gerät keinen Kompass hat
   let stream = null;
   let closed = false;
 
@@ -51,6 +62,12 @@ export async function openAngleCamera(onTake) {
     takeButton.disabled = false;
   };
   window.addEventListener('deviceorientation', onOrientation);
+  const onAbsolute = (e) => {
+    if (e.alpha === null) return;
+    azimuth = cameraAzimuthDeg(e.alpha, e.beta, e.gamma);
+    overlay.querySelector('[data-status=compass]').textContent = `Richtung ${Math.round(azimuth)}°`;
+  };
+  window.addEventListener('deviceorientationabsolute', onAbsolute);
   // iOS (und neuere Chromes) wollen eine Freigabe. Nicht darauf warten: das Promise löst nicht überall auf,
   // und der Aufruf muss vor dem ersten await stehen, damit er als Nutzergeste zählt.
   DeviceOrientationEvent.requestPermission?.().then((result) => {
@@ -67,12 +84,13 @@ export async function openAngleCamera(onTake) {
     closed = true;
     clearTimeout(sensorTimeout);
     window.removeEventListener('deviceorientation', onOrientation);
+    window.removeEventListener('deviceorientationabsolute', onAbsolute);
     stream?.getTracks().forEach((t) => t.stop());
     overlay.remove();
   };
   overlay.querySelector('[data-action=cancel]').addEventListener('click', close);
   takeButton.addEventListener('click', () => {
-    onTake(Math.round(angle));
+    onTake(Math.round(angle), azimuth === null ? null : Math.round(azimuth) % 360);
     close();
   });
 

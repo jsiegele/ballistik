@@ -3,20 +3,33 @@
 Ballistikrechner für Jagd und Schießen. Workflow angelehnt an Strelok (Profile → Schuss → Tabelle/Absehen),
 Gestaltung, Code und Daten eigenständig. Läuft offline im Browser und lässt sich auf Android als App installieren.
 
+## Bereiche
+
+- **Schuss**: Klicks für Höhe und Seite mit Turmskala, Entfernung, Windrose zum Ziehen, Winkel und Schussrichtung per Kamera,
+  Luftwerte von Hand oder per Knopfdruck vom Standort (Open-Meteo).
+- **Flugbahn**: Diagramm (Bahn, Abdrift, Energie, Trefferquote), Reichweiten und GEE, Tabelle, Schusskarte als Bild, CSV.
+- **Absehen**: vier generische Absehen, Haltepunkt, Vorhalt für bewegte Ziele, Entfernung schätzen.
+- **Stand**: Trefferbild antippen → Klick-Korrektur und Streukreis, Abgleich von V0 oder BC, Pulvertemperatur, Schießbuch.
+- **Profile**: Waffe, Munition, Optik; Munitionsliste mit Herstellerangaben (Quelle je Eintrag in `loads.js`).
+- **Einstellungen**: Tag/Nacht/Rotlicht, m/s oder km/h, metrisch oder Grain/Zoll/fps, Sicherung als Datei.
+
 ## Aufbau
 
 | Datei | Zweck |
 |---|---|
-| `core/ballistics.js` | Rechenkern: 3DOF-Punktmasse, RK4, G1/G7, Miller-Stabilität, Litz-Drallabweichung, Truing |
+| `core/ballistics.js` | Rechenkern: 3DOF-Punktmasse, RK4, G1/G7, Stabilität, Drallabweichung, aerodynamischer Sprung, Coriolis, Abgleich, GEE |
+| `core/hit-probability.js` | Trefferwahrscheinlichkeit aus Streuung und Unsicherheiten |
+| `core/target.js` | Auswertung des Trefferbilds |
 | `core/drag-tables.js` | Standard-Widerstandstabellen G1/G7 (US Army BRL, gemeinfreie Messdaten) |
-| `app.js` | Zustand, Speicherung (localStorage), Verdrahtung |
-| `profiles.js` | Profilformular (Waffe, Geschoss, V0, Einschussbedingungen, Optik) |
-| `views.js` | Ergebnis, Tabelle, generisches Absehen |
+| `store.js` | Zustand, Speicherung (localStorage), Übernahme alter Stände |
+| `ui.js` | Zahlenformat, Einheiten, Bindung der Eingabefelder (`data-bind`) |
+| `views/` | je Bereich eine Datei, dazu Diagramm und Schusskarte |
+| `weather.js`, `share.js`, `angle-camera.js` | Wetterabruf, Teilen/Download, Kamera-Messung |
+| `loads.js` | Munitionsliste |
 | `sw.js`, `manifest.webmanifest` | Offline-Betrieb und Installation |
-| `test/` | Unit-Tests gegen py_ballisticcalc-Referenzwerte |
-| `tools/make_reference.py` | erzeugt `test/reference.json` |
+| `test/`, `tools/make_reference.py` | Unit-Tests und Erzeugung der Referenzwerte (py_ballisticcalc) |
 
-Keine Abhängigkeiten, kein Build-Schritt.
+Im Browser keine Abhängigkeiten und kein Build-Schritt. Die APK nutzt Capacitor mit den Plugins Share und Filesystem.
 
 ## Starten
 
@@ -52,16 +65,21 @@ Nach Änderungen an den Web-Dateien einfach `npm run build:apk` erneut. Die Kame
 
 Button „Kamera“ beim Schusswinkel: Rückkamera mit Fadenkreuz, Winkel kommt aus dem Lagesensor
 (`deviceorientation`, β/γ → Neigung der Kamera-Achse, hoch- und querformat-unabhängig, leicht geglättet).
-Fadenkreuz aufs Ziel, „Übernehmen“ setzt den gerundeten Winkel.
+Fadenkreuz aufs Ziel, „Übernehmen“ setzt den gerundeten Winkel und, falls ein Kompass vorhanden ist, die (magnetische) Schussrichtung.
 
 ## Genauigkeit
 
 Abweichung zu py_ballisticcalc 3.1.1 bis 1000 m: ≤ 0,5 % bzw. ≤ 0,03 mrad (Höhe, Seite, Geschwindigkeit).
-Zwei bewusste Unterschiede bei Schusswinkel (in den Tests dokumentiert):
+Bewusste Unterschiede (in den Tests dokumentiert), die ersten beiden nur bei Schusswinkel:
 - Visierhöhe rechtwinklig zur Visierlinie statt senkrecht (≈ 0,04 mrad bei 25° auf 100 m).
 - Seitenwinkel bezogen auf Schräg- statt Horizontalentfernung.
 
-Vereinfachungen: konstanter Wind über die ganze Bahn, kein Coriolis, Windage-Nullung ignoriert Drallabweichung
+- Aerodynamischer Sprung bei Seitenwind (Litz-Näherung), den py_ballisticcalc dort nicht rechnet.
+
+Coriolis wird gerechnet, sobald Breitengrad und Schussrichtung bekannt sind. Trefferwahrscheinlichkeit: Fehler linearisiert und
+normalverteilt; ±-Angaben gelten als 95-%-Bereich. Fehlende Geschosslängen der Munitionsliste sind aus Masse und Kaliber geschätzt.
+
+Vereinfachungen: konstanter Wind über die ganze Bahn, Windage-Nullung ignoriert Drallabweichung
 auf Einschussentfernung. Werte sind Näherungen und müssen am Schießstand verifiziert werden.
 
 ## Jagd-Funktionen (Ideen aus py-ballisticcalc, eigene Umsetzung)
@@ -81,7 +99,7 @@ auf Einschussentfernung. Werte sind Näherungen und müssen am Schießstand veri
 - Schusswinkel: positiv bergauf, negativ bergab. Entfernung = Schrägentfernung (Entfernungsmesser-Wert).
 - Korrekturen positiv = nach oben / rechts verstellen. Haltepunkt im Absehen = Punkt, der ins Ziel gelegt wird.
 - Luftdruck = Stationsdruck (nicht QNH); alternativ Höhe ü. NN (ICAO-Standardatmosphäre).
-- Pulvertemperatur = Lufttemperatur.
+- Pulvertemperatur = Lufttemperatur, solange nichts eingetragen ist.
 
 ## Lizenz
 

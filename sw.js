@@ -1,8 +1,11 @@
 // Offline-Cache für die App-Hülle. Version erhöhen, wenn sich Dateien ändern.
-const CACHE = 'ballistik-v4';
+const CACHE = 'ballistik-v5';
 const FILES = [
-  './', 'index.html', 'style.css', 'app.js', 'profiles.js', 'views.js', 'angle-camera.js',
-  'core/ballistics.js', 'core/drag-tables.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png',
+  './', 'index.html', 'style.css', 'views.css', 'app.js', 'store.js', 'ui.js', 'share.js', 'weather.js', 'loads.js', 'angle-camera.js',
+  'core/ballistics.js', 'core/drag-tables.js', 'core/hit-probability.js', 'core/target.js',
+  'views/shot.js', 'views/path.js', 'views/chart.js', 'views/range-card.js', 'views/reticle.js', 'views/range.js', 'views/profiles.js', 'views/settings.js',
+  'fonts/barlow-500.woff2', 'fonts/barlow-600.woff2', 'fonts/barlow-700.woff2',
+  'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png',
 ];
 
 self.addEventListener('install', (e) => {
@@ -18,6 +21,7 @@ self.addEventListener('activate', (e) => {
 
 // Netz zuerst (immer aktuell), Cache nur als Rückfall offline.
 self.addEventListener('fetch', (e) => {
+  if (new URL(e.request.url).origin !== location.origin) return; // Wetterdaten nie aus dem Cache
   e.respondWith(
     fetch(e.request)
       .then((res) => {

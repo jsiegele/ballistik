@@ -5,11 +5,16 @@ import { G1, G7 } from './drag-tables.js';
 const GRAVITY = 9.80665;
 const LB_PER_IN2_TO_KG_PER_M2 = 703.0696;
 const MOA_IN_MRAD = 0.2908882;
-const DT = 0.0005; // Integrationsschritt in s
+const EARTH_ROTATION = 7.2921e-5; // rad/s
+const DT = 0.001; // Integrationsschritt in s
 const MAX_TIME = 10;
 
 export function pressureFromAltitude(altitudeM) {
   return 1013.25 * Math.pow(1 - 0.0065 * altitudeM / 288.15, 5.255876);
+}
+
+export function altitudeFromPressure(pressureHpa) {
+  return (1 - Math.pow(pressureHpa / 1013.25, 1 / 5.255876)) * 288.15 / 0.0065;
 }
 
 export function airDensity(tempC, pressureHpa, humidityPct) {
@@ -59,11 +64,30 @@ function spinDrift(sg, timeS, twistRight) {
   return (twistRight ? 1 : -1) * inches * 0.0254;
 }
 
+// Litz-Näherung für den aerodynamischen Sprung: Seitenwind kippt den Abgangswinkel nach oben oder unten.
+// Bei Rechtsdrall hebt Wind von rechts den Treffpunkt.
+export function aerodynamicJumpMrad(profile, sg, windSpeed, windFromDeg) {
+  const crossMph = windSpeed * Math.sin(windFromDeg * Math.PI / 180) * 2.236936;
+  const moaPerMph = 0.01 * sg - 0.0024 * profile.lengthMm / profile.diameterMm + 0.032;
+  return (profile.twistRight ? 1 : -1) * crossMph * moaPerMph * MOA_IN_MRAD;
+}
+
+// Erdrotation im Schützensystem (x = Schussrichtung, y = oben, z = rechts).
+function earthRotation(latitudeDeg, azimuthDeg) {
+  const lat = latitudeDeg * Math.PI / 180, az = azimuthDeg * Math.PI / 180;
+  return [
+    EARTH_ROTATION * Math.cos(lat) * Math.cos(az),
+    EARTH_ROTATION * Math.sin(lat),
+    -EARTH_ROTATION * Math.cos(lat) * Math.sin(az),
+  ];
+}
+
 // Fliegt die Bahn und liefert Stützpunkte relativ zur Visierlinie (s = Schrägentfernung).
-function fly({ profile, v0, barrelAngle, lookAngle, density, tempC, wind, maxRange }) {
+function fly({ profile, v0, barrelAngle, lookAngle, density, tempC, wind, maxRange, rotation = [0, 0, 0] }) {
   const table = profile.dragModel === 'G7' ? G7 : G1;
   const k = density * Math.PI / (8 * profile.bc * LB_PER_IN2_TO_KG_PER_M2);
   const h = profile.sightHeightCm / 100;
+  const [ox, oy, oz] = rotation;
   const cosL = Math.cos(lookAngle), sinL = Math.sin(lookAngle);
 
   // Bei Berg-/Talschüssen ändern sich Luftdichte und Schallgeschwindigkeit entlang der Bahn (ICAO-Gradient).
@@ -72,7 +96,11 @@ function fly({ profile, v0, barrelAngle, lookAngle, density, tempC, wind, maxRan
     const speed = Math.hypot(rx, ry, rz);
     const sound = speedOfSound(tempC - 0.0065 * y);
     const f = k * Math.exp(-y / 10400) * dragCoefficient(table, speed / sound) * speed;
-    return [-f * rx, -f * ry - GRAVITY, -f * rz];
+    return [
+      -f * rx - 2 * (oy * vz - oz * vy),
+      -f * ry - GRAVITY - 2 * (oz * vx - ox * vz),
+      -f * rz - 2 * (ox * vy - oy * vx),
+    ];
   };
 
   let state = [h * sinL, -h * cosL, 0, v0 * Math.cos(barrelAngle), v0 * Math.sin(barrelAngle), 0];
@@ -108,7 +136,8 @@ function sampleAt(samples, distance) {
   return { height: mix('height'), side: mix('side'), v: mix('v'), t: mix('t') };
 }
 
-// Laufwinkel relativ zur Visierlinie, bei dem die Bahn die Visierlinie auf Einschussentfernung schneidet.
+// Laufwinkel relativ zur Visierlinie, bei dem die Bahn auf Einschussentfernung um zeroHeightCm
+// über der Visierlinie liegt (0 = Fleckschuss, 4 = klassisch „4 cm hoch auf 100 m“).
 export function zeroAngle(profile) {
   const v0 = muzzleVelocity(profile, profile.zeroTempC);
   const base = {
@@ -116,11 +145,14 @@ export function zeroAngle(profile) {
     density: airDensity(profile.zeroTempC, profile.zeroPressureHpa, 0),
     tempC: profile.zeroTempC,
   };
+  const target = (profile.zeroHeightCm || 0) / 100;
   let angle = 0;
   for (let i = 0; i < 20; i++) {
     const hit = sampleAt(fly({ ...base, barrelAngle: angle }), profile.zeroRangeM);
-    if (Math.abs(hit.height) < 1e-5) break;
-    angle -= hit.height / profile.zeroRangeM;
+    if (!hit) throw new Error('Mit diesen Profildaten erreicht das Geschoss die Einschussentfernung nicht.');
+    const miss = hit.height - target;
+    if (Math.abs(miss) < 1e-5) break;
+    angle -= miss / profile.zeroRangeM;
   }
   return angle;
 }
@@ -134,20 +166,25 @@ export function fromMrad(mrad, unit) {
 }
 
 // conditions: tempC, powderTempC (optional, sonst = tempC), pressureHpa, humidity,
-// windSpeed (m/s), windFromDeg (0 = von vorn, 90 = von rechts), lookAngleDeg
+// windSpeed (m/s), windFromDeg (0 = von vorn, 90 = von rechts), lookAngleDeg,
+// latitudeDeg + azimuthDeg (optional, für Coriolis), v0Delta (optional, Abweichung eines einzelnen Schusses)
 export function solve(profile, conditions, distances) {
-  const v0 = muzzleVelocity(profile, conditions.powderTempC ?? conditions.tempC);
+  const v0 = muzzleVelocity(profile, conditions.powderTempC ?? conditions.tempC) + (conditions.v0Delta || 0);
   const lookAngle = conditions.lookAngleDeg * Math.PI / 180;
   const windFrom = conditions.windFromDeg * Math.PI / 180;
   const wind = [-conditions.windSpeed * Math.cos(windFrom), 0, -conditions.windSpeed * Math.sin(windFrom)];
+  const knowsDirection = conditions.latitudeDeg != null && conditions.azimuthDeg != null;
   const samples = fly({
     profile, v0, lookAngle, wind,
+    rotation: knowsDirection ? earthRotation(conditions.latitudeDeg, conditions.azimuthDeg) : undefined,
     barrelAngle: lookAngle + zeroAngle(profile),
     density: airDensity(conditions.tempC, conditions.pressureHpa, conditions.humidity),
     tempC: conditions.tempC,
     maxRange: Math.max(...distances) + 1,
   });
   const sg = stabilityFactor(profile, v0, conditions.tempC, conditions.pressureHpa);
+  const jumpMrad = aerodynamicJumpMrad(profile, sg, conditions.windSpeed, conditions.windFromDeg);
+  const sound = speedOfSound(conditions.tempC);
   const massKg = profile.weightG / 1000;
   const clickMrad = toMrad(profile.clickValue, profile.clickUnit);
 
@@ -155,31 +192,36 @@ export function solve(profile, conditions, distances) {
     const hit = distance > 0 ? sampleAt(samples, distance) : null;
     if (!hit) return { distance, reached: distance === 0 };
     const side = hit.side + spinDrift(sg, hit.t, profile.twistRight);
-    const elevationMrad = -hit.height / distance * 1000;
+    const height = hit.height + jumpMrad * distance / 1000;
+    const elevationMrad = -height / distance * 1000;
     const windageMrad = -side / distance * 1000;
     return {
       distance, reached: true,
-      dropCm: hit.height * 100,
+      dropCm: height * 100,
       sideCm: side * 100,
       elevationMrad, windageMrad,
       elevationClicks: elevationMrad / clickMrad,
       windageClicks: windageMrad / clickMrad,
       velocity: hit.v,
+      mach: hit.v / sound,
       energyJ: 0.5 * massKg * hit.v ** 2,
       timeS: hit.t,
     };
   });
 }
 
-// Sucht die V0 (bei Referenz-Pulvertemperatur), mit der die berechnete Höhenkorrektur
-// auf Distanz der am Schießstand ermittelten entspricht.
-export function trueV0(profile, conditions, distance, measuredElevationMrad) {
-  let low = profile.v0 * 0.6, high = profile.v0 * 1.4;
-  for (let i = 0; i < 40; i++) {
+// Passt V0 oder BC (key) so an, dass die berechnete Höhenkorrektur auf Distanz der am Schießstand
+// ermittelten entspricht. Liefert null, wenn das nur mit unplausiblen Werten (über ±30 %) ginge.
+export function trueParameter(profile, conditions, distance, measuredElevationMrad, key) {
+  const elevation = (value) => {
+    const [row] = solve({ ...profile, [key]: value }, conditions, [distance]);
+    return row.reached ? row.elevationMrad : Infinity;
+  };
+  let low = profile[key] * 0.7, high = profile[key] * 1.3;
+  if (elevation(low) < measuredElevationMrad || elevation(high) > measuredElevationMrad) return null;
+  for (let i = 0; i < 30; i++) {
     const mid = (low + high) / 2;
-    const [row] = solve({ ...profile, v0: mid }, conditions, [distance]);
-    const tooSlow = !row.reached || row.elevationMrad > measuredElevationMrad;
-    if (tooSlow) low = mid; else high = mid;
+    if (elevation(mid) > measuredElevationMrad) low = mid; else high = mid;
   }
   return (low + high) / 2;
 }

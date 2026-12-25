@@ -1,0 +1,98 @@
+// App-Zustand, Speicherung im Browser und Benachrichtigung bei Änderungen.
+import { pressureFromAltitude } from './core/ballistics.js';
+
+const STORAGE_KEY = 'ballistik-v1';
+
+export function newProfile() {
+  return {
+    id: crypto.randomUUID(),
+    isExample: false,
+    name: 'Neues Profil', caliber: '',
+    sightHeightCm: 4.5, zeroRangeM: 100, zeroHeightCm: 0, twistMm: 279, twistRight: true,
+    weightG: 10.9, diameterMm: 7.82, lengthMm: 31.2, bc: 0.223, dragModel: 'G7',
+    v0: 790, v0TempC: 15, powderSens: 0, v0Sd: 4,
+    zeroTempC: 15, zeroPressureHpa: 1013,
+    clickUnit: 'mrad', clickValue: 0.1, clicksPerRev: 0, reticleUnit: 'mrad',
+    reticleStyle: 'hash', focalPlane: 'FFP', reticleMag: 10,
+    groupCm: 3, minEnergyJ: 0,
+  };
+}
+
+function defaultState() {
+  const profile = { ...newProfile(), name: 'Beispiel .308', caliber: '.308 Win', isExample: true };
+  return {
+    profiles: [profile], activeId: profile.id,
+    conditions: {
+      distance: 200, windSpeed: 0, windFromDeg: 90, lookAngleDeg: 0,
+      tempC: 15, humidity: 50, pressureMode: 'pressure', pressureValue: 1013,
+      powderTempC: null, // null = wie Lufttemperatur
+      azimuthDeg: null, latitudeDeg: null,
+    },
+    weather: null,
+    table: { to: 500, step: 50, zoneCm: 10, metric: 'height' },
+    errors: { rangeM: 5, windMs: 1.5 },
+    truing: { distance: 300, measured: null, key: 'v0' },
+    reticle: { mag: 10, dialed: false, targetSpeed: 0, targetDirection: 'right', rangingCm: 75, rangingMarks: null },
+    sens: { v1: null, t1: null, v2: null, t2: null },
+    target: { distance: 100, sizeCm: 20, dialed: false, hits: [] },
+    log: [],
+    settings: { theme: 'auto', windUnit: 'ms', loadUnits: 'metric', keepAwake: true },
+  };
+}
+
+// Gespeicherte Stände (auch aus Version 1 und Sicherungen) um neu hinzugekommene Felder ergänzen.
+export function upgradeState(saved) {
+  const fresh = defaultState();
+  const { id, name, ...profileDefaults } = newProfile();
+  const merged = { ...fresh, ...saved };
+  for (const key of ['conditions', 'table', 'errors', 'truing', 'reticle', 'sens', 'target', 'settings']) {
+    merged[key] = { ...fresh[key], ...saved[key] };
+  }
+  merged.profiles = saved.profiles.map((p) => ({ ...profileDefaults, ...p }));
+  // Version 1 speicherte die Windrichtung wahlweise als Uhrzeit.
+  const { windDir, windDirUnit, ...conditions } = merged.conditions;
+  if (windDir !== undefined) conditions.windFromDeg = (windDirUnit === 'clock' ? windDir * 30 : windDir) % 360;
+  merged.conditions = conditions;
+  // Version 1 speicherte ein leeres Messfeld als ''.
+  if (merged.truing.measured === '') merged.truing.measured = null;
+  for (const key of Object.keys(merged.sens)) if (merged.sens[key] === '') merged.sens[key] = null;
+  return merged;
+}
+
+function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (saved?.profiles?.length) return upgradeState(saved);
+  } catch { /* leerer oder gesperrter Speicher: mit Standardwerten starten */ }
+  return defaultState();
+}
+
+export const state = globalThis.localStorage ? loadState() : defaultState();
+
+const listeners = [];
+export function onChange(listener) { listeners.push(listener); }
+
+export function changed() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch { /* nicht speicherbar, App läuft weiter */ }
+  for (const listener of listeners) listener();
+}
+
+export function replaceState(saved) {
+  Object.assign(state, upgradeState(saved));
+  changed();
+}
+
+export function activeProfile() {
+  return state.profiles.find((p) => p.id === state.activeId) || state.profiles[0];
+}
+
+export function addProfile(profile) {
+  state.profiles.push(profile);
+  state.activeId = profile.id;
+  changed();
+}
+
+export function solverConditions() {
+  const { pressureMode, pressureValue, ...rest } = state.conditions;
+  return { ...rest, pressureHpa: pressureMode === 'altitude' ? pressureFromAltitude(pressureValue) : pressureValue };
+}
