@@ -7,12 +7,14 @@ import { initPath, renderPath } from './views/path.js';
 import { initReticle, renderReticle } from './views/reticle.js';
 import { initRange, renderRange, renderLog } from './views/range.js';
 import { initProfiles, renderProfiles, openProfiles } from './views/profiles.js';
+import { initSimple } from './views/simple.js';
 import { initSettings, applySettings } from './views/settings.js';
 
 const VIEWS = { shot: renderShot, path: renderPath, reticle: renderReticle, range: renderRange, profiles: renderProfiles };
 
 function currentView() {
   const name = location.hash.slice(1);
+  if (state.settings.simple && name !== 'profiles') return 'shot';
   return VIEWS[name] ? name : 'shot';
 }
 
@@ -66,6 +68,7 @@ initReticle();
 initRange();
 initProfiles();
 initSettings();
+initSimple();
 $('open-profiles').addEventListener('click', () => { location.hash = 'profiles'; });
 onChange(render);
 window.addEventListener('hashchange', navigate);

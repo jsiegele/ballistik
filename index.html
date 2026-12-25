@@ -25,7 +25,8 @@
 
     <section id="view-shot" class="view">
       <button id="example-hint" type="button" class="notice" hidden>Du rechnest mit einem Beispielprofil. Tippe hier und richte deine Waffe ein.</button>
-      <div id="solution" class="solution" aria-live="polite"></div>
+      <div id="solution" class="solution expert" aria-live="polite"></div>
+      <div id="simple-advice" class="simple solution card" aria-live="polite"></div>
       <div class="shot-inputs">
         <div class="card distance">
           <div class="field-head"><label for="c-distance">Entfernung</label><span class="hint">schräg gemessen</span></div>
@@ -39,7 +40,13 @@
           <button id="distance-undo" type="button" class="notice changed" hidden></button>
         </div>
 
-        <div class="card wind">
+        <div class="card simple">
+          <h2>Wind</h2>
+          <div id="simple-wind" class="wind-choice"></div>
+          <div id="simple-side" class="segments"><button type="button" data-from="270">von links</button><button type="button" data-from="90">von rechts</button></div>
+        </div>
+
+        <div class="card wind expert">
           <svg id="wind-dial" viewBox="-110 -110 220 220" role="slider" tabindex="0" aria-label="Windrichtung" aria-valuemin="0" aria-valuemax="359"></svg>
           <div class="wind-side">
             <div class="field-head"><label for="c-wind">Wind</label><span id="wind-from" class="hint"></span></div>
@@ -52,7 +59,7 @@
           </div>
         </div>
 
-        <div class="card">
+        <div class="card expert">
           <div class="grid">
             <label>Schusswinkel <span>° (bergab −)</span><input data-bind="conditions.lookAngleDeg" type="number" min="-80" max="80" step="any"></label>
             <label>Schussrichtung <span>° ab Nord</span><input data-bind="conditions.azimuthDeg" data-nullable type="number" inputmode="decimal" min="0" max="360" step="any" placeholder="unbekannt"></label>
@@ -63,8 +70,8 @@
         <div class="card">
           <div class="field-head"><h2>Luft</h2><span id="air-summary" class="hint"></span></div>
           <button id="load-weather" type="button">Wetter am Standort holen</button>
-          <div id="weather-result"></div>
-          <div class="grid">
+          <div id="weather-result" class="expert"></div>
+          <div class="grid expert">
             <label>Temperatur <span>°C</span><input data-bind="conditions.tempC" type="number" min="-50" max="60" step="any"></label>
             <label>Luftfeuchte <span>%</span><input data-bind="conditions.humidity" type="number" inputmode="decimal" min="0" max="100" step="any"></label>
             <label>Druck aus
@@ -73,6 +80,11 @@
             <label>Pulvertemperatur <span>°C</span><input data-bind="conditions.powderTempC" data-nullable type="number" min="-50" max="70" step="any" placeholder="wie Luft"></label>
             <label>Breitengrad <span>° für Coriolis</span><input data-bind="conditions.latitudeDeg" data-nullable type="number" min="-90" max="90" step="any" placeholder="aus"></label>
           </div>
+        </div>
+        <div class="card simple">
+          <label>Weiter schieße ich nicht <span>m</span><input data-bind="settings.maxShotM" type="number" inputmode="decimal" min="30" max="500" step="any"></label>
+          <p class="hint">Darüber zeigt die App „Zu weit“. Gerechnet wird für einen waagrechten Schuss und Wind genau von der Seite.</p>
+          <button type="button" data-simple-on="false">Alle Funktionen anzeigen</button>
         </div>
       </div>
       <p class="disclaimer">Alle Werte sind Näherungen eines Rechenmodells. Prüfe sie vor der Jagd am Schießstand auf den tatsächlichen Entfernungen.</p>
@@ -206,14 +218,17 @@
 
   <nav aria-label="Bereiche">
     <a href="#shot"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/></svg>Schuss</a>
-    <a href="#path"><svg viewBox="0 0 24 24"><path d="M3 18C8 5 15 5 21 15M3 21h18"/></svg>Flugbahn</a>
-    <a href="#reticle"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M10 15h4M10 18h4"/></svg>Absehen</a>
-    <a href="#range"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Stand</a>
+    <a href="#path" class="expert"><svg viewBox="0 0 24 24"><path d="M3 18C8 5 15 5 21 15M3 21h18"/></svg>Flugbahn</a>
+    <a href="#reticle" class="expert"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M10 15h4M10 18h4"/></svg>Absehen</a>
+    <a href="#range" class="expert"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Stand</a>
     <a href="#profiles"><svg viewBox="0 0 24 24"><path d="M8 21V9c0-4 2-6 4-7 2 1 4 3 4 7v12zM8 17h8"/></svg>Profile</a>
   </nav>
 
   <dialog id="settings">
     <div class="field-head"><h2>Einstellungen</h2><button type="button" class="icon-button" data-close aria-label="Schließen">✕</button></div>
+    <button type="button" class="expert" data-simple-on="true">Zur einfachen Ansicht</button>
+    <button type="button" class="simple" data-simple-on="false">Alle Funktionen anzeigen</button>
+    <p class="hint expert">Zeigt nur, wohin du halten musst, zum Beispiel „14 cm höher halten“.</p>
     <label>Darstellung<select data-bind="settings.theme"><option value="auto">Wie das Gerät</option><option value="day">Tag</option><option value="night">Nacht</option><option value="red">Rotlicht</option></select></label>
     <label>Wind in<select data-bind="settings.windUnit"><option value="ms">m/s</option><option value="kmh">km/h</option></select></label>
     <label>Waffen- und Geschossdaten in<select data-bind="settings.loadUnits"><option value="metric">Gramm, mm, m/s</option><option value="imperial">Grain, Zoll, fps</option></select></label>

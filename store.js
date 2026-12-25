@@ -37,7 +37,7 @@ function defaultState() {
     sens: { v1: null, t1: null, v2: null, t2: null },
     target: { distance: 100, sizeCm: 20, dialed: false, hits: [] },
     log: [],
-    settings: { theme: 'auto', windUnit: 'ms', loadUnits: 'metric', keepAwake: true },
+    settings: { theme: 'auto', windUnit: 'ms', loadUnits: 'metric', keepAwake: true, simple: false, maxShotM: 200 },
   };
 }
 

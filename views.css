@@ -44,6 +44,21 @@ dd { margin: 0; font-size: 19px; font-weight: 600; font-variant-numeric: tabular
 #wind-dial .arrow path { fill: none; stroke: var(--windage); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
 #wind-dial .calm path { opacity: 0; }
 
+/* Einfache Ansicht */
+#simple-advice { padding: 18px 16px; margin-bottom: 12px; }
+#simple-advice strong { display: block; font-size: clamp(38px, 11.5vw, 60px); line-height: 1.08; letter-spacing: -.01em; }
+#simple-advice strong + strong { margin-top: 10px; }
+#simple-advice p { font-size: 19px; margin: 12px 0 0; }
+#simple-advice.bad { background: var(--bad-bg); color: var(--bad); }
+.wind-choice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.wind-choice button { min-height: 68px; text-align: left; line-height: 1.2; }
+.wind-choice :is(strong, span) { display: block; pointer-events: none; }
+.wind-choice strong { font-size: 20px; }
+.wind-choice span { font-weight: 500; font-size: 15px; color: var(--muted); }
+.wind-choice button[aria-pressed=true] { background: var(--action); color: var(--on-action); }
+.wind-choice button[aria-pressed=true] span { color: inherit; }
+#simple-side { background: var(--field); margin: 8px 0 0; }
+
 /* Flugbahn */
 .segments { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--panel); border-radius: 12px; padding: 4px; margin-bottom: 12px; }
 .segments button { border: 0; padding: 8px 4px; }

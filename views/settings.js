@@ -23,6 +23,7 @@ export function applySettings() {
     document.querySelector('meta[name=theme-color]').content = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
     window.Capacitor?.Plugins?.SystemBars?.setStyle({ style: resolved === 'day' ? 'LIGHT' : 'DARK' });
   }
+  document.documentElement.toggleAttribute('data-simple', state.settings.simple);
   updateWakeLock();
 }
 

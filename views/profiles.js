@@ -30,8 +30,8 @@ const SECTIONS = [
     { key: 'twistRight', label: 'Rechtsdrall', type: 'check' },
   ]],
   ['Einschuss', [
-    { key: 'zeroRangeM', label: 'Entfernung', unit: 'm', min: 10, max: 600 },
-    { key: 'zeroHeightCm', label: 'Treffpunktlage', unit: 'cm hoch', min: -30, max: 30, signed: true },
+    { key: 'zeroRangeM', label: 'Eingeschossen auf', unit: 'm', min: 10, max: 600 },
+    { key: 'zeroHeightCm', label: 'Treffer liegen dort', unit: 'cm hoch', min: -30, max: 30, signed: true },
     { key: 'zeroTempC', label: 'Temperatur', unit: '°C', min: -40, max: 60, signed: true },
     { key: 'zeroPressureHpa', label: 'Luftdruck am Ort', unit: 'hPa', min: 500, max: 1100 },
   ]],
@@ -105,7 +105,7 @@ function renderForm() {
   $('profile-form').innerHTML = SECTIONS.map(([title, fields]) => `<fieldset class="card"><legend>${title}</legend>
     <div class="grid">${fields.map(fieldHtml).join('')}</div>
     ${title === 'Waffe' ? '<p id="twist-note" class="hint"></p><button type="button" id="twist-usual" hidden>Üblichen Drall übernehmen</button><button type="button" id="pick-rifle">Aus Waffenliste wählen</button>' : ''}
-    ${title === 'Einschuss' ? '<button type="button" id="zero-now">Luftwerte vom Schuss-Bildschirm übernehmen</button>' : ''}
+    ${title === 'Einschuss' ? '<p class="hint">Fleck eingeschossen: 0. Vier cm hoch: 4. Zwei cm tief: −2. Temperatur und Luftdruck gelten für den Tag des Einschießens; im Zweifel so lassen.</p><button type="button" id="zero-now">Luftwerte vom Schuss-Bildschirm übernehmen</button>' : ''}
     ${title === 'Geschoss' ? '<p id="stability" class="hint"></p>' : ''}</fieldset>`).join('');
   for (const field of SECTIONS.flatMap(([, fields]) => fields)) {
     const el = $(`p-${field.key}`);

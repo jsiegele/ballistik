@@ -3,10 +3,12 @@ import { toMrad, pressureFromAltitude, altitudeFromPressure } from '../core/ball
 import { state, activeProfile, changed } from '../store.js';
 import { $, fmt, angleText, windText, clockText, compassText, toast } from '../ui.js';
 import { openAngleCamera } from '../angle-camera.js';
+import { renderSimple } from './simple.js';
 import { stabilityIsKnown } from './rifles.js';
 import { fetchWeather, weatherErrorText } from '../weather.js';
 
 const TRANSONIC_MACH = 1.2;
+const SLIDER_MAX_SIMPLE = 400;
 const SLIDER_MAX = 1000; // m; wer weiter schießt, tippt die Entfernung ein, die Skala wächst dann mit
 const TURRET_WINDOW = 14; // sichtbare Klicks links und rechts der Marke
 
@@ -116,7 +118,7 @@ function renderWeather() {
 
 // Muss vor dem Eintragen der Werte laufen, sonst kappt der Browser den Regler am alten Maximum.
 export function fitDistanceSlider() {
-  const max = Math.max(SLIDER_MAX, state.conditions.distance);
+  const max = Math.max(state.settings.simple ? SLIDER_MAX_SIMPLE : SLIDER_MAX, state.conditions.distance);
   $('distance-slider').max = max;
   $('slider-max').textContent = `${fmt(max, 0)} m`;
 }
@@ -127,6 +129,10 @@ export function renderShot(result) {
   $('pressure-mode').value = c.pressureMode;
   $('pressure-label').textContent = c.pressureMode === 'altitude' ? 'Seehöhe in m' : 'Luftdruck in hPa';
   $('air-summary').textContent = `${fmt(c.tempC, 0)} °C, ${fmt(result.pressureHpa, 0)} hPa, ${fmt(c.humidity, 0)} %`;
+  if (state.settings.simple) {
+    renderSimple(result, activeProfile());
+    return;
+  }
   renderSolution(result);
   renderWindDial();
   renderWindHint(result);
