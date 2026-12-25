@@ -1,0 +1,88 @@
+# Verlauf der Ballistik-App
+
+Was wann geändert wurde, warum, und was noch offen ist. Bedienung und Technik stehen in `README.md`.
+
+## Aktueller Stand (25.12.2026)
+
+- Version **2.7**, Branch `modern-app`, Commit `1460493`. `main` steht noch auf Version 1.
+- Releases mit APK: https://github.com/jsiegele/ballistik/releases
+- 57 Tests bestehen. Die Bedienung ist nur im Browser geprüft, eine vollständige Prüfung am Handy steht aus.
+
+## Versionen
+
+### 2.7 (25.12.2026)
+- Profilauswahl über die Kopfzeile: auswählen, OK. „Neues Profil hinzufügen“ legt eines an und öffnet es zum Bearbeiten.
+- Langes Drücken (0,5 s) auf ein Profil zeigt alle Werte als Popup.
+
+### 2.6 (25.12.2026)
+- Behoben: Beim Ziehen des Entfernungsreglers sprang der Bildschirm um bis zu 263 Pixel. Ursache war das ausgeblendete Ergebnis aus 2.5.
+- Der Knopf „Berechnen“ ist wieder weg, die Klicks ändern sich sofort mit.
+- Unter den Klicks stehen alle Werte, mit denen gerechnet wurde.
+- Beide Ansichten nehmen den Luftdruck vom Einschießen aus dem Profil. In der vollen Ansicht gelten stattdessen Wetter, eigener Wert oder Seehöhe, wenn man sie wählt.
+
+### 2.5 (25.12.2026)
+- Profiländerungen gelten erst nach „Speichern“, mit „Verwerfen“ und Nachfrage vor dem Verlassen.
+- Knopf „Berechnen“ eingeführt (in 2.6 wieder entfernt).
+- Geschossgewicht in Gramm oder Grain. Verwechslungen wie 178 g statt 178 Grain meldet die App.
+- Einfache Ansicht auf Höhe, Entfernung (0 bis 1500 m) und Schusswinkel reduziert.
+- Vier Fälle aus Strelok Pro als feste Tests.
+
+### 2.4 (25.12.2026)
+- Geführtes Einrichten in fünf Schritten, Prüfung am Stand, Erinnerung an die Sicherung.
+- Davor: Rechenkern mit weiteren Fällen gegen py_ballisticcalc abgesichert, auch mit Coriolis.
+
+### 2.3 (25.12.2026)
+- Schusswinkel und Klicks in der einfachen Ansicht.
+
+### 2.2 (25.12.2026)
+- Einfache Ansicht eingeführt.
+
+### 2.1 (25.12.2026)
+- Waffenliste mit Dralllängen. Behoben: Jedes Profil aus der Munitionsliste bekam 279 mm Drall.
+- Export und Import einzelner Profile.
+- Regler und Windrose lassen sich nur noch am Griff verstellen, nicht durch versehentliches Berühren.
+
+### 2.0 (25.12.2026)
+- Oberfläche komplett neu, deutlich mehr Funktionen.
+
+### 1.0 (18.10.2026)
+- Erste Web-App und Android-App mit eigenem Rechenkern.
+
+## Rückmeldungen aus der Praxis
+
+Aus dem jagdlichen Einsatz:
+
+- Die App wird erst ab etwa 300 m relevant.
+- Es zählt vor allem die Höhe, nicht die Seite. Deshalb fehlen Seite, Wind und Luft in der einfachen Ansicht. In der vollen bleiben sie.
+- Eine persönliche Höchstentfernung wird nicht gebraucht.
+
+## Vergleich mit Strelok Pro
+
+Einschuss 200 m, Visierhöhe 5 cm, 15 °C, 850 hPa, ohne Wind:
+
+| Fall | Strelok Pro | Diese App |
+|---|---|---|
+| .300 Win Mag, 437 m, −3° | 29 Klicks, 64 cm | 29 Klicks, 64,3 cm |
+| .300 Win Mag, 500 m, 16° | 36 Klicks, 91 cm | 36 Klicks, 91,1 cm |
+| .338 Lapua Mag, 500 m, 16° | 29 Klicks, 106 cm | 29 Klicks, 105,9 cm |
+| .300 RUM, 500 m, 16° | 23 Klicks, 83 cm | 23 Klicks, 83,6 cm |
+
+Die Übereinstimmung zeigt nur, dass beide gleich rechnen. Ein Kontrollschießen ersetzt sie nicht.
+
+Der Luftdruck macht viel aus: Bei der .338 ergeben 1013 statt 850 hPa auf 500 m 31 statt 29 Klicks. Bei der .300 Win Mag sind es auf 1000 m rund 88 cm.
+
+## Entscheidungen
+
+- **Kein „Berechnen“-Knopf:** ausprobiert und verworfen. Die Werte unter den Klicks zeigen besser, was gerechnet wurde.
+- **Nichts über dem Entfernungsregler darf beim Ziehen seine Höhe ändern.** Warnungen stehen deshalb unter der Entfernung.
+- **Luftdruck aus dem Profil:** Er ist nur richtig, wenn der Wert beim Einschießen stimmt. Neue Profile stehen auf 1013 hPa. Für weite Schüsse in anderer Höhenlage das Wetter holen.
+- **Neues Profil:** ist sofort aktiv und enthält Startwerte einer .308, also zuerst die eigenen Werte eintragen.
+
+## Offen
+
+- [ ] Am Handy prüfen: Regler, langes Drücken, Kamera, Kompass, Standort, Teilen, Profile nach dem Update.
+- [ ] Profile am Stand bestätigen, am besten auf 300 m oder weiter.
+- [ ] Beim .338-Vergleichsfall den BC 0,775 mit der Packung vergleichen, er wirkt hoch. Die Geschosslänge ist geschätzt.
+- [ ] Eigenen Signaturschlüssel anlegen und sichern. Die APK ist mit dem Debug-Schlüssel des Macs signiert. Geht er verloren, sind Updates nur noch nach Neuinstallation möglich.
+- [ ] `modern-app` in `main` übernehmen, sobald der Handy-Test passt.
+- [ ] iPhone: Die APK läuft nur auf Android. Dafür müsste die Web-App über HTTPS erreichbar sein.
