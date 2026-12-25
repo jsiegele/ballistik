@@ -46,6 +46,13 @@
           <div id="simple-side" class="segments"><button type="button" data-from="270">von links</button><button type="button" data-from="90">von rechts</button></div>
         </div>
 
+        <div class="card simple">
+          <div class="field-head"><h2>Gelände</h2><span id="simple-angle-text" class="hint"></span></div>
+          <div id="simple-angle" class="wind-choice"></div>
+          <button type="button" data-measure-angle>Mit der Kamera messen</button>
+          <p class="hint">Bergauf und bergab wirken gleich. Entfernung so eingeben, wie der Entfernungsmesser sie anzeigt.</p>
+        </div>
+
         <div class="card wind expert">
           <svg id="wind-dial" viewBox="-110 -110 220 220" role="slider" tabindex="0" aria-label="Windrichtung" aria-valuemin="0" aria-valuemax="359"></svg>
           <div class="wind-side">
@@ -64,7 +71,7 @@
             <label>Schusswinkel <span>° (bergab −)</span><input data-bind="conditions.lookAngleDeg" type="number" min="-80" max="80" step="any"></label>
             <label>Schussrichtung <span>° ab Nord</span><input data-bind="conditions.azimuthDeg" data-nullable type="number" inputmode="decimal" min="0" max="360" step="any" placeholder="unbekannt"></label>
           </div>
-          <button id="measure-angle" type="button">Winkel und Richtung mit der Kamera messen</button>
+          <button type="button" data-measure-angle>Winkel und Richtung mit der Kamera messen</button>
         </div>
 
         <div class="card">
@@ -83,7 +90,7 @@
         </div>
         <div class="card simple">
           <label>Weiter schieße ich nicht <span>m</span><input data-bind="settings.maxShotM" type="number" inputmode="decimal" min="30" max="500" step="any"></label>
-          <p class="hint">Darüber zeigt die App „Zu weit“. Gerechnet wird für einen waagrechten Schuss und Wind genau von der Seite.</p>
+          <p class="hint">Darüber zeigt die App „Zu weit“. Gerechnet wird mit Wind genau von der Seite.</p>
           <button type="button" data-simple-on="false">Alle Funktionen anzeigen</button>
         </div>
       </div>

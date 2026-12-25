@@ -1,5 +1,5 @@
 // Offline-Cache für die App-Hülle. Version erhöhen, wenn sich Dateien ändern.
-const CACHE = 'ballistik-v7';
+const CACHE = 'ballistik-v8';
 const FILES = [
   './', 'index.html', 'style.css', 'views.css', 'app.js', 'store.js', 'ui.js', 'share.js', 'weather.js', 'loads.js', 'rifles.js', 'angle-camera.js',
   'core/ballistics.js', 'core/drag-tables.js', 'core/hit-probability.js', 'core/target.js',

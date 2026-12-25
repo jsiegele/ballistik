@@ -218,11 +218,12 @@ export function initShot() {
       changed();
     });
   }
-  $('measure-angle').addEventListener('click', () => openAngleCamera((angle, azimuth) => {
+  const takeAngle = (angle, azimuth) => {
     state.conditions.lookAngleDeg = angle;
-    if (azimuth !== null) state.conditions.azimuthDeg = azimuth;
+    if (azimuth !== null && !state.settings.simple) state.conditions.azimuthDeg = azimuth;
     changed();
-  }));
+  };
+  for (const button of document.querySelectorAll('[data-measure-angle]')) button.addEventListener('click', () => openAngleCamera(takeAngle));
   $('load-weather').addEventListener('click', loadWeather);
   $('pressure-mode').addEventListener('change', switchPressureMode);
   $('example-hint').addEventListener('click', () => { location.hash = 'profiles'; });
