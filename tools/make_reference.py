@@ -45,6 +45,36 @@ CASES = [
                        "lookAngleDeg": -25},
     },
 ]
+
+
+def extra_case(name, profile, conditions, distances=None):
+    # profile: Visierhöhe cm, Einschuss m, Drall mm, Gewicht g, Durchmesser mm, Länge mm, BC, Modell, V0, Einschuss-°C, Einschuss-hPa
+    keys = ["sightHeightCm", "zeroRangeM", "twistMm", "weightG", "diameterMm", "lengthMm", "bc", "dragModel", "v0",
+            "zeroTempC", "zeroPressureHpa"]
+    return {"name": name,
+            "profile": {**dict(zip(keys, profile)), "twistRight": True, "v0TempC": 15, "powderSens": 0},
+            "conditions": {"humidity": 50, "windSpeed": 0, "windFromDeg": 0, "lookAngleDeg": 0, **conditions},
+            **({"distances": distances} if distances else {})}
+
+
+CASES += [
+    extra_case(".22 LR, Unterschall, kurze Distanz", [4, 50, 406, 2.6, 5.7, 12, 0.13, "G1", 330, 15, 1000],
+               {"tempC": 5, "pressureHpa": 990, "windSpeed": 3, "windFromDeg": 90}, [50, 100, 150, 200]),
+    extra_case(".223 Rem G7, starker Wind, Winter", [6, 100, 203, 4.47, 5.69, 23, 0.17, "G7", 850, 20, 1010],
+               {"tempC": -18, "pressureHpa": 1025, "windSpeed": 9, "windFromDeg": 250}),
+    extra_case("9,3x62, steil bergauf mit Wind", [5, 100, 360, 18.5, 9.3, 32, 0.36, "G1", 720, 10, 950],
+               {"tempC": 12, "pressureHpa": 850, "windSpeed": 5, "windFromDeg": 60, "lookAngleDeg": 42}),
+    extra_case(".300 Win Mag, dünne Hochgebirgsluft, steil bergab", [5, 200, 254, 11.7, 7.82, 35, 0.27, "G7", 900, 15, 1000],
+               {"tempC": -5, "pressureHpa": 720, "lookAngleDeg": -38}),
+    extra_case("6,5 Creedmoor, Hitze, feucht", [4.5, 100, 203, 9.27, 6.71, 34, 0.31, "G7", 820, 15, 1013],
+               {"tempC": 36, "pressureHpa": 1005, "humidity": 95, "windSpeed": 6, "windFromDeg": 180}),
+    extra_case("Coriolis: Österreich, Schuss nach Nordost", [4.5, 100, 203, 9.27, 6.71, 34, 0.31, "G7", 820, 15, 1013],
+               {"tempC": 15, "pressureHpa": 960, "latitudeDeg": 47, "azimuthDeg": 40}),
+    extra_case("Coriolis: Österreich, Schuss nach Westen mit Wind", [4.5, 100, 279, 10.9, 7.82, 31.2, 0.223, "G7", 790, 15, 1013],
+               {"tempC": 15, "pressureHpa": 960, "windSpeed": 4, "windFromDeg": 270, "latitudeDeg": 47, "azimuthDeg": 270}),
+    extra_case("Coriolis: Südhalbkugel, Schuss nach Osten", [4.5, 100, 279, 10.9, 7.82, 31.2, 0.223, "G7", 790, 15, 1013],
+               {"tempC": 15, "pressureHpa": 1000, "latitudeDeg": -35, "azimuthDeg": 90}),
+]
 DISTANCES = [100, 200, 300, 400, 500, 600, 800, 1000]
 
 
@@ -69,20 +99,22 @@ def compute(case):
     atmo = Atmo(altitude=0, pressure=Unit.hPa(c["pressureHpa"]), temperature=Unit.Celsius(c["tempC"]),
                 humidity=c["humidity"])
     wind = Wind(Unit.MPS(c["windSpeed"]), Unit.Degree((c["windFromDeg"] + 180) % 360))
-    shot = Shot(weapon=weapon, ammo=ammo, atmo=atmo, winds=[wind], look_angle=Unit.Degree(c["lookAngleDeg"]))
+    shot = Shot(weapon=weapon, ammo=ammo, atmo=atmo, winds=[wind], look_angle=Unit.Degree(c["lookAngleDeg"]),
+                latitude=c.get("latitudeDeg"), azimuth=c.get("azimuthDeg"))
     cos_look = math.cos(math.radians(c["lookAngleDeg"]))
+    distances = case.get("distances", DISTANCES)
     # py_ballisticcalc tabelliert horizontal; die App rechnet in Schrägentfernung.
-    result = calc.fire(shot, Unit.Meter(max(DISTANCES) + 50), Unit.Meter(1), raise_range_error=False)
+    result = calc.fire(shot, Unit.Meter(max(distances) + 50), Unit.Meter(1), raise_range_error=False)
     reached = result.records[-1].distance >> Unit.Meter
     rows = []
-    for slant in DISTANCES:
+    for slant in distances:
         if slant * cos_look > reached:
             break
         row = result.get_at("slant_distance", Unit.Meter(slant))
         rows.append({
             "distance": slant,
             "elevationMrad": -(row.drop_angle >> Unit.MRad),
-            "windageMrad": -(row.windage_angle >> Unit.MRad),
+            "sideCm": row.windage >> Unit.Centimeter,
             "velocity": row.velocity >> Unit.MPS,
             "timeS": row.time,
         })

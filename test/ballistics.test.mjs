@@ -13,7 +13,6 @@ for (const ref of cases) {
     const rows = solve(profile, ref.conditions, ref.rows.map((r) => r.distance));
     // py_ballisticcalc versetzt die Visierhöhe senkrecht, die App rechtwinklig zur Visierlinie
     // (so sitzt das Zielfernrohr auf der Waffe). Bei Schusswinkel ergibt das h·(1−cos α)/d.
-    // Außerdem bezieht py_ballisticcalc den Seitenwinkel auf die Horizontal-, die App auf die Schrägentfernung.
     const h = profile.sightHeightCm / 100;
     // Den aerodynamischen Sprung rechnet nur die App.
     const { conditions: c } = ref;
@@ -24,7 +23,7 @@ for (const ref of cases) {
       const expected = {
         ...row,
         elevationMrad: row.elevationMrad + h * (1 - cosLook) / row.distance * 1000 - jump,
-        windageMrad: row.windageMrad * cosLook,
+        windageMrad: -row.sideCm * 10 / row.distance,
       };
       const got = rows[i];
       const at = `${expected.distance} m`;

@@ -71,6 +71,7 @@ Fadenkreuz aufs Ziel, „Übernehmen“ setzt den gerundeten Winkel und, falls e
 
 ## Genauigkeit
 
+Am 25.12.2026 mit 210 Fällen (1412 Punkte, alle Patronen der Munitionsliste) verglichen, zwölf davon sind fest in den Tests.
 Abweichung zu py_ballisticcalc 3.1.1 bis 1000 m: ≤ 0,5 % bzw. ≤ 0,03 mrad (Höhe, Seite, Geschwindigkeit).
 Bewusste Unterschiede (in den Tests dokumentiert), die ersten beiden nur bei Schusswinkel:
 - Visierhöhe rechtwinklig zur Visierlinie statt senkrecht (≈ 0,04 mrad bei 25° auf 100 m).

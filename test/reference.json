@@ -29,56 +29,56 @@
    {
     "distance": 100,
     "elevationMrad": 6.93379575977815e-07,
-    "windageMrad": -0.02470724214820308,
+    "sideCm": 0.24707242153280234,
     "velocity": 723.840218562392,
     "timeS": 0.13224546558724162
    },
    {
     "distance": 200,
     "elevationMrad": 0.7138662330352978,
-    "windageMrad": -0.04774293164900481,
+    "sideCm": 0.9548586337055956,
     "velocity": 660.9839887250524,
     "timeS": 0.2768270684401158
    },
    {
     "distance": 300,
     "elevationMrad": 1.7026020538256568,
-    "windageMrad": -0.07291343591504414,
+    "sideCm": 2.1874030813276857,
     "velocity": 601.4437303688179,
     "timeS": 0.43543592669041814
    },
    {
     "distance": 400,
     "elevationMrad": 2.8773683412383613,
-    "windageMrad": -0.10138447911505223,
+    "sideCm": 4.055379178496921,
     "velocity": 544.7574029449809,
     "timeS": 0.6101385107102355
    },
    {
     "distance": 500,
     "elevationMrad": 4.246096653173659,
-    "windageMrad": -0.13425279937173684,
+    "sideCm": 6.712640008924849,
     "velocity": 490.58436922233875,
     "timeS": 0.8035725611647287
    },
    {
     "distance": 600,
     "elevationMrad": 5.841179269717944,
-    "windageMrad": -0.17281514620659522,
+    "sideCm": 10.368908875608163,
     "velocity": 438.84581909999565,
     "timeS": 1.0190985699577741
    },
    {
     "distance": 800,
     "elevationMrad": 9.926829651631449,
-    "windageMrad": -0.2739174071519429,
+    "sideCm": 21.913393120214977,
     "velocity": 344.73597346772885,
     "timeS": 1.5339069615097185
    },
    {
     "distance": 1000,
     "elevationMrad": 15.64399825511601,
-    "windageMrad": -0.4104310176383764,
+    "sideCm": 41.04310406845809,
     "velocity": 302.94311837954814,
     "timeS": 2.1613386839274282
    }
@@ -114,56 +114,56 @@
    {
     "distance": 100,
     "elevationMrad": -0.003082985124525095,
-    "windageMrad": 0.1866546392350621,
+    "sideCm": -1.8665464140292596,
     "velocity": 727.8216610878635,
     "timeS": 0.13188150173187826
    },
    {
     "distance": 200,
     "elevationMrad": 0.700190534154762,
-    "windageMrad": 0.3931516771371104,
+    "sideCm": -7.863033947867335,
     "velocity": 668.466370361644,
     "timeS": 0.2752546222119151
    },
    {
     "distance": 300,
     "elevationMrad": 1.6683643433118576,
-    "windageMrad": 0.6175193832711763,
+    "sideCm": -18.52558385292359,
     "velocity": 612.0767755010463,
     "timeS": 0.43160096539172754
    },
    {
     "distance": 400,
     "elevationMrad": 2.809026033794867,
-    "windageMrad": 0.8611572390980207,
+    "sideCm": -34.4462980789519,
     "velocity": 558.4425425886026,
     "timeS": 0.6026503830335226
    },
    {
     "distance": 500,
     "elevationMrad": 4.1247114961073805,
-    "windageMrad": 1.1269995335987382,
+    "sideCm": -56.35000053718474,
     "velocity": 507.1669450348207,
     "timeS": 0.7905562082067714
    },
    {
     "distance": 600,
     "elevationMrad": 5.640004479441796,
-    "windageMrad": 1.4190426432398873,
+    "sideCm": -85.14261574444735,
     "velocity": 458.0452550924499,
     "timeS": 0.9980392920322249
    },
    {
     "distance": 800,
     "elevationMrad": 9.4377611804187,
-    "windageMrad": 2.101330269861851,
+    "sideCm": -168.10666901900268,
     "velocity": 366.7334424135559,
     "timeS": 1.4861582367997288
    },
    {
     "distance": 1000,
     "elevationMrad": 14.68212046189499,
-    "windageMrad": 2.9165491860364496,
+    "sideCm": -291.65574557057016,
     "velocity": 304.55862217012736,
     "timeS": 2.0947239848735006
    }
@@ -199,56 +199,56 @@
    {
     "distance": 100,
     "elevationMrad": -0.5948834036844097,
-    "windageMrad": -0.1504992251635251,
+    "sideCm": 1.504992262997759,
     "velocity": 768.4060571729655,
     "timeS": 0.1252225929770745
    },
    {
     "distance": 200,
     "elevationMrad": -0.012383317676336467,
-    "windageMrad": -0.30814499672059575,
+    "sideCm": 6.162900129474576,
     "velocity": 709.4758051157329,
     "timeS": 0.26066290010934634
    },
    {
     "distance": 300,
     "elevationMrad": 0.8330511734113324,
-    "windageMrad": -0.47838433432644967,
+    "sideCm": 14.351531124583747,
     "velocity": 653.1013373551664,
     "timeS": 0.40757361013226784
    },
    {
     "distance": 400,
     "elevationMrad": 1.83239217647552,
-    "windageMrad": -0.6636872172386112,
+    "sideCm": 26.547492587430824,
     "velocity": 599.3606114691343,
     "timeS": 0.567417215913148
    },
    {
     "distance": 500,
     "elevationMrad": 2.979915805170652,
-    "windageMrad": -0.8662334097340185,
+    "sideCm": 43.3116813198216,
     "velocity": 548.4689558812997,
     "timeS": 0.7418544840901009
    },
    {
     "distance": 600,
     "elevationMrad": 4.2903488117054245,
-    "windageMrad": -1.088052757156177,
+    "sideCm": 65.28319119140303,
     "velocity": 500.78454190687705,
     "timeS": 0.9327135920690557
    },
    {
     "distance": 800,
     "elevationMrad": 7.499637569428853,
-    "windageMrad": -1.595254135272857,
+    "sideCm": 127.62043907953323,
     "velocity": 417.17257579906044,
     "timeS": 1.371132370884356
    },
    {
     "distance": 1000,
     "elevationMrad": 11.699590144492143,
-    "windageMrad": -2.1841275653538226,
+    "sideCm": 218.4131038424154,
     "velocity": 354.0920202332396,
     "timeS": 1.893834496113092
    }
@@ -284,58 +284,702 @@
    {
     "distance": 100,
     "elevationMrad": -0.12031850112537157,
-    "windageMrad": -0.027234667844933114,
+    "sideCm": 0.2468437850551688,
     "velocity": 724.2588319928599,
     "timeS": 0.1321785731186047
    },
    {
     "distance": 200,
     "elevationMrad": 0.5254324753938278,
-    "windageMrad": -0.05262995205024268,
+    "sideCm": 0.953744969982772,
     "velocity": 661.574155055827,
     "timeS": 0.27665059205879805
    },
    {
     "distance": 300,
     "elevationMrad": 1.4192234537340198,
-    "windageMrad": -0.08039374207902128,
+    "sideCm": 2.184397664082785,
     "velocity": 602.0213630720579,
     "timeS": 0.4351088983940129
    },
    {
     "distance": 400,
     "elevationMrad": 2.4803298706803645,
-    "windageMrad": -0.11183315636209556,
+    "sideCm": 4.049521334388567,
     "velocity": 545.1714401044364,
     "timeS": 0.6096567563334215
    },
    {
     "distance": 500,
     "elevationMrad": 3.715767073058096,
-    "windageMrad": -0.14819040627767066,
+    "sideCm": 6.703670399627928,
     "velocity": 490.71514719095444,
     "timeS": 0.8029856323031662
    },
    {
     "distance": 600,
     "elevationMrad": 5.154705351253064,
-    "windageMrad": -0.1909454092108298,
+    "sideCm": 10.358360413650047,
     "velocity": 438.6154917160017,
     "timeS": 1.0185319118659124
    },
    {
     "distance": 800,
     "elevationMrad": 8.837881568660944,
-    "windageMrad": -0.3035601850234215,
+    "sideCm": 21.91881006453298,
     "velocity": 343.96453582354644,
     "timeS": 1.5341141516381833
    },
    {
     "distance": 1000,
     "elevationMrad": 13.971285381381815,
-    "windageMrad": -0.45542454798086496,
+    "sideCm": 41.006560408797,
     "velocity": 304.3974324741017,
     "timeS": 2.160286888533032
+   }
+  ]
+ },
+ {
+  "name": ".22 LR, Unterschall, kurze Distanz",
+  "profile": {
+   "sightHeightCm": 4,
+   "zeroRangeM": 50,
+   "twistMm": 406,
+   "weightG": 2.6,
+   "diameterMm": 5.7,
+   "lengthMm": 12,
+   "bc": 0.13,
+   "dragModel": "G1",
+   "v0": 330,
+   "zeroTempC": 15,
+   "zeroPressureHpa": 1000,
+   "twistRight": true,
+   "v0TempC": 15,
+   "powderSens": 0
+  },
+  "conditions": {
+   "humidity": 50,
+   "windSpeed": 3,
+   "windFromDeg": 90,
+   "lookAngleDeg": 0,
+   "tempC": 5,
+   "pressureHpa": 990
+  },
+  "rows": [
+   {
+    "distance": 50,
+    "elevationMrad": 0.013660532481196697,
+    "sideCm": -2.300030286764731,
+    "velocity": 297.5161011304403,
+    "timeS": 0.16011674817672306
+   },
+   {
+    "distance": 100,
+    "elevationMrad": 2.3795623164111213,
+    "sideCm": -8.567450740187276,
+    "velocity": 275.00407012616,
+    "timeS": 0.3352004462345708
+   },
+   {
+    "distance": 150,
+    "elevationMrad": 5.329203240277636,
+    "sideCm": -18.206046289805325,
+    "velocity": 257.14895078715284,
+    "timeS": 0.5233949385597509
+   },
+   {
+    "distance": 200,
+    "elevationMrad": 8.658810832107886,
+    "sideCm": -30.95052831005144,
+    "velocity": 241.90648576189557,
+    "timeS": 0.7240089606523107
+   }
+  ]
+ },
+ {
+  "name": ".223 Rem G7, starker Wind, Winter",
+  "profile": {
+   "sightHeightCm": 6,
+   "zeroRangeM": 100,
+   "twistMm": 203,
+   "weightG": 4.47,
+   "diameterMm": 5.69,
+   "lengthMm": 23,
+   "bc": 0.17,
+   "dragModel": "G7",
+   "v0": 850,
+   "zeroTempC": 20,
+   "zeroPressureHpa": 1010,
+   "twistRight": true,
+   "v0TempC": 15,
+   "powderSens": 0
+  },
+  "conditions": {
+   "humidity": 50,
+   "windSpeed": 9,
+   "windFromDeg": 250,
+   "lookAngleDeg": 0,
+   "tempC": -18,
+   "pressureHpa": 1025
+  },
+  "rows": [
+   {
+    "distance": 100,
+    "elevationMrad": 0.006893426816034776,
+    "sideCm": 6.565075431309142,
+    "velocity": 751.3684435846203,
+    "timeS": 0.125131226744797
+   },
+   {
+    "distance": 200,
+    "elevationMrad": 0.5811219869444717,
+    "sideCm": 27.959176018925014,
+    "velocity": 659.2555747484295,
+    "timeS": 0.2672298712631397
+   },
+   {
+    "distance": 300,
+    "elevationMrad": 1.529651907455313,
+    "sideCm": 67.26612151017368,
+    "velocity": 574.1543851198186,
+    "timeS": 0.42979420587985667
+   },
+   {
+    "distance": 400,
+    "elevationMrad": 2.752983944287719,
+    "sideCm": 128.49858197444834,
+    "velocity": 495.21218707609165,
+    "timeS": 0.617329602899507
+   },
+   {
+    "distance": 500,
+    "elevationMrad": 4.29337415065234,
+    "sideCm": 217.34389970575344,
+    "velocity": 421.5048423897048,
+    "timeS": 0.8361974762224313
+   },
+   {
+    "distance": 600,
+    "elevationMrad": 6.248778982679504,
+    "sideCm": 341.81471767874694,
+    "velocity": 353.6280765720901,
+    "timeS": 1.095314370483043
+   },
+   {
+    "distance": 800,
+    "elevationMrad": 11.972883513001472,
+    "sideCm": 708.4102348605644,
+    "velocity": 284.0050831345595,
+    "timeS": 1.7446677429384263
+   },
+   {
+    "distance": 1000,
+    "elevationMrad": 20.250589807950135,
+    "sideCm": 1167.8843751735983,
+    "velocity": 253.4466318053742,
+    "timeS": 2.4926266386347864
+   }
+  ]
+ },
+ {
+  "name": "9,3x62, steil bergauf mit Wind",
+  "profile": {
+   "sightHeightCm": 5,
+   "zeroRangeM": 100,
+   "twistMm": 360,
+   "weightG": 18.5,
+   "diameterMm": 9.3,
+   "lengthMm": 32,
+   "bc": 0.36,
+   "dragModel": "G1",
+   "v0": 720,
+   "zeroTempC": 10,
+   "zeroPressureHpa": 950,
+   "twistRight": true,
+   "v0TempC": 15,
+   "powderSens": 0
+  },
+  "conditions": {
+   "humidity": 50,
+   "windSpeed": 5,
+   "windFromDeg": 60,
+   "lookAngleDeg": 42,
+   "tempC": 12,
+   "pressureHpa": 850
+  },
+  "rows": [
+   {
+    "distance": 100,
+    "elevationMrad": -0.508565615046308,
+    "sideCm": -2.5343806548732974,
+    "velocity": 653.9407119592709,
+    "timeS": 0.1457944029382921
+   },
+   {
+    "distance": 200,
+    "elevationMrad": 0.03777979313346336,
+    "sideCm": -10.73342557546105,
+    "velocity": 591.6813661568741,
+    "timeS": 0.30657387257639135
+   },
+   {
+    "distance": 300,
+    "elevationMrad": 0.8236114704223141,
+    "sideCm": -25.413265386872823,
+    "velocity": 533.4078877593328,
+    "timeS": 0.48460712310255133
+   },
+   {
+    "distance": 400,
+    "elevationMrad": 1.7814386957604178,
+    "sideCm": -47.424550238153756,
+    "velocity": 479.558558803363,
+    "timeS": 0.6823901137048499
+   },
+   {
+    "distance": 500,
+    "elevationMrad": 2.923975346517338,
+    "sideCm": -77.59225234341689,
+    "velocity": 430.80761628780493,
+    "timeS": 0.9025219116258958
+   },
+   {
+    "distance": 600,
+    "elevationMrad": 4.282356821770694,
+    "sideCm": -116.55804744954472,
+    "velocity": 388.0543703716698,
+    "timeS": 1.1473298915886807
+   },
+   {
+    "distance": 800,
+    "elevationMrad": 7.802899170396671,
+    "sideCm": -220.71455828962922,
+    "velocity": 324.7252432730488,
+    "timeS": 1.7142913470328032
+   },
+   {
+    "distance": 1000,
+    "elevationMrad": 12.60250896528703,
+    "sideCm": -352.47418721022933,
+    "velocity": 286.9160990794747,
+    "timeS": 2.372532359689368
+   }
+  ]
+ },
+ {
+  "name": ".300 Win Mag, dünne Hochgebirgsluft, steil bergab",
+  "profile": {
+   "sightHeightCm": 5,
+   "zeroRangeM": 200,
+   "twistMm": 254,
+   "weightG": 11.7,
+   "diameterMm": 7.82,
+   "lengthMm": 35,
+   "bc": 0.27,
+   "dragModel": "G7",
+   "v0": 900,
+   "zeroTempC": 15,
+   "zeroPressureHpa": 1000,
+   "twistRight": true,
+   "v0TempC": 15,
+   "powderSens": 0
+  },
+  "conditions": {
+   "humidity": 50,
+   "windSpeed": 0,
+   "windFromDeg": 0,
+   "lookAngleDeg": -38,
+   "tempC": -5,
+   "pressureHpa": 720
+  },
+  "rows": [
+   {
+    "distance": 100,
+    "elevationMrad": -0.6881836541738906,
+    "sideCm": 0.219858860109236,
+    "velocity": 856.3963056131412,
+    "timeS": 0.11386538568334474
+   },
+   {
+    "distance": 200,
+    "elevationMrad": -0.3577752107308818,
+    "sideCm": 0.8193705976050801,
+    "velocity": 813.5354653416313,
+    "timeS": 0.23366702224055175
+   },
+   {
+    "distance": 300,
+    "elevationMrad": 0.14185478184236544,
+    "sideCm": 1.8060398121104584,
+    "velocity": 771.5507991110757,
+    "timeS": 0.3598852632230533
+   },
+   {
+    "distance": 400,
+    "elevationMrad": 0.7161514426821114,
+    "sideCm": 3.2135689885697625,
+    "velocity": 730.543656873305,
+    "timeS": 0.49308107066786755
+   },
+   {
+    "distance": 500,
+    "elevationMrad": 1.3499835422927653,
+    "sideCm": 5.088719392717971,
+    "velocity": 690.580246796278,
+    "timeS": 0.6338708435263214
+   },
+   {
+    "distance": 600,
+    "elevationMrad": 2.0419836381568857,
+    "sideCm": 7.489669920826801,
+    "velocity": 651.7362706728047,
+    "timeS": 0.782932585781886
+   }
+  ]
+ },
+ {
+  "name": "6,5 Creedmoor, Hitze, feucht",
+  "profile": {
+   "sightHeightCm": 4.5,
+   "zeroRangeM": 100,
+   "twistMm": 203,
+   "weightG": 9.27,
+   "diameterMm": 6.71,
+   "lengthMm": 34,
+   "bc": 0.31,
+   "dragModel": "G7",
+   "v0": 820,
+   "zeroTempC": 15,
+   "zeroPressureHpa": 1013,
+   "twistRight": true,
+   "v0TempC": 15,
+   "powderSens": 0
+  },
+  "conditions": {
+   "humidity": 95,
+   "windSpeed": 6,
+   "windFromDeg": 180,
+   "lookAngleDeg": 0,
+   "tempC": 36,
+   "pressureHpa": 1005
+  },
+  "rows": [
+   {
+    "distance": 100,
+    "elevationMrad": -0.002724456396485664,
+    "sideCm": 0.22800285343763485,
+    "velocity": 775.4761927285017,
+    "timeS": 0.12540526662952867
+   },
+   {
+    "distance": 200,
+    "elevationMrad": 0.588613452224037,
+    "sideCm": 0.8542774111983373,
+    "velocity": 732.3777429624392,
+    "timeS": 0.25810144913710076
+   },
+   {
+    "distance": 300,
+    "elevationMrad": 1.395645012368979,
+    "sideCm": 1.893251362117681,
+    "velocity": 690.7592250733472,
+    "timeS": 0.3987016325978441
+   },
+   {
+    "distance": 400,
+    "elevationMrad": 2.3131743836731693,
+    "sideCm": 3.386962558432143,
+    "velocity": 650.6092428008637,
+    "timeS": 0.547875598567251
+   },
+   {
+    "distance": 500,
+    "elevationMrad": 3.3270455742759886,
+    "sideCm": 5.392222245646958,
+    "velocity": 611.7913436075542,
+    "timeS": 0.7063845414951664
+   },
+   {
+    "distance": 600,
+    "elevationMrad": 4.439476139106446,
+    "sideCm": 7.980026824178231,
+    "velocity": 574.16095352428,
+    "timeS": 0.8751180332095368
+   },
+   {
+    "distance": 800,
+    "elevationMrad": 6.996676903098935,
+    "sideCm": 15.26972319896647,
+    "velocity": 502.1939830135242,
+    "timeS": 1.24758560865591
+   },
+   {
+    "distance": 1000,
+    "elevationMrad": 10.093344827692265,
+    "sideCm": 26.202217904506668,
+    "velocity": 434.61530100880515,
+    "timeS": 1.675776892773723
+   }
+  ]
+ },
+ {
+  "name": "Coriolis: Österreich, Schuss nach Nordost",
+  "profile": {
+   "sightHeightCm": 4.5,
+   "zeroRangeM": 100,
+   "twistMm": 203,
+   "weightG": 9.27,
+   "diameterMm": 6.71,
+   "lengthMm": 34,
+   "bc": 0.31,
+   "dragModel": "G7",
+   "v0": 820,
+   "zeroTempC": 15,
+   "zeroPressureHpa": 1013,
+   "twistRight": true,
+   "v0TempC": 15,
+   "powderSens": 0
+  },
+  "conditions": {
+   "humidity": 50,
+   "windSpeed": 0,
+   "windFromDeg": 0,
+   "lookAngleDeg": 0,
+   "tempC": 15,
+   "pressureHpa": 960,
+   "latitudeDeg": 47,
+   "azimuthDeg": 40
+  },
+  "rows": [
+   {
+    "distance": 100,
+    "elevationMrad": -0.005734831526105211,
+    "sideCm": 0.2912734509720966,
+    "velocity": 773.7676321878461,
+    "timeS": 0.12554294992965814
+   },
+   {
+    "distance": 200,
+    "elevationMrad": 0.5852651869788438,
+    "sideCm": 1.115354050136554,
+    "velocity": 728.9982224107482,
+    "timeS": 0.25869245826417386
+   },
+   {
+    "distance": 300,
+    "elevationMrad": 1.3953531812961022,
+    "sideCm": 2.498127435855513,
+    "velocity": 685.746331508254,
+    "timeS": 0.4001313087418392
+   },
+   {
+    "distance": 400,
+    "elevationMrad": 2.3202258935152527,
+    "sideCm": 4.494351941121834,
+    "velocity": 644.07052559212,
+    "timeS": 0.5506088510320367
+   },
+   {
+    "distance": 500,
+    "elevationMrad": 3.3467553258219596,
+    "sideCm": 7.175162628283011,
+    "velocity": 603.8854085638346,
+    "timeS": 0.7109610467522344
+   },
+   {
+    "distance": 600,
+    "elevationMrad": 4.478350520529695,
+    "sideCm": 10.62795243329139,
+    "velocity": 565.0223112809176,
+    "timeS": 0.8821629432343873
+   },
+   {
+    "distance": 800,
+    "elevationMrad": 7.099771073659455,
+    "sideCm": 20.297104758866208,
+    "velocity": 490.8331951100395,
+    "timeS": 1.2619431125685074
+   },
+   {
+    "distance": 1000,
+    "elevationMrad": 10.31117972121252,
+    "sideCm": 34.657769845778084,
+    "velocity": 421.193847016324,
+    "timeS": 1.7018832761302738
+   }
+  ]
+ },
+ {
+  "name": "Coriolis: Österreich, Schuss nach Westen mit Wind",
+  "profile": {
+   "sightHeightCm": 4.5,
+   "zeroRangeM": 100,
+   "twistMm": 279,
+   "weightG": 10.9,
+   "diameterMm": 7.82,
+   "lengthMm": 31.2,
+   "bc": 0.223,
+   "dragModel": "G7",
+   "v0": 790,
+   "zeroTempC": 15,
+   "zeroPressureHpa": 1013,
+   "twistRight": true,
+   "v0TempC": 15,
+   "powderSens": 0
+  },
+  "conditions": {
+   "humidity": 50,
+   "windSpeed": 4,
+   "windFromDeg": 270,
+   "lookAngleDeg": 0,
+   "tempC": 15,
+   "pressureHpa": 960,
+   "latitudeDeg": 47,
+   "azimuthDeg": 270
+  },
+  "rows": [
+   {
+    "distance": 100,
+    "elevationMrad": 0.003704612109967087,
+    "sideCm": 2.4582364852253207,
+    "velocity": 727.4413843329805,
+    "timeS": 0.1319171179338516
+   },
+   {
+    "distance": 200,
+    "elevationMrad": 0.714806327042924,
+    "sideCm": 10.15969569906319,
+    "velocity": 667.8201064846265,
+    "timeS": 0.2753989604908662
+   },
+   {
+    "distance": 300,
+    "elevationMrad": 1.6920002492620148,
+    "sideCm": 23.769626662746365,
+    "velocity": 611.1858442069879,
+    "timeS": 0.4319318944817511
+   },
+   {
+    "distance": 400,
+    "elevationMrad": 2.84322318183359,
+    "sideCm": 44.11730438606409,
+    "velocity": 557.168395437379,
+    "timeS": 0.6032972791077273
+   },
+   {
+    "distance": 500,
+    "elevationMrad": 4.171776345228473,
+    "sideCm": 72.25597216916894,
+    "velocity": 505.44135139791916,
+    "timeS": 0.7917355248846131
+   },
+   {
+    "distance": 600,
+    "elevationMrad": 5.70337355481465,
+    "sideCm": 109.52125736486781,
+    "velocity": 455.8721833885982,
+    "timeS": 1.0000667926103857
+   },
+   {
+    "distance": 800,
+    "elevationMrad": 9.550220164708131,
+    "sideCm": 218.50144624993078,
+    "velocity": 364.2593058200143,
+    "timeS": 1.4911243274324857
+   },
+   {
+    "distance": 1000,
+    "elevationMrad": 14.851092187609272,
+    "sideCm": 381.7736324807145,
+    "velocity": 310.6500306017103,
+    "timeS": 2.096290933669695
+   }
+  ]
+ },
+ {
+  "name": "Coriolis: Südhalbkugel, Schuss nach Osten",
+  "profile": {
+   "sightHeightCm": 4.5,
+   "zeroRangeM": 100,
+   "twistMm": 279,
+   "weightG": 10.9,
+   "diameterMm": 7.82,
+   "lengthMm": 31.2,
+   "bc": 0.223,
+   "dragModel": "G7",
+   "v0": 790,
+   "zeroTempC": 15,
+   "zeroPressureHpa": 1013,
+   "twistRight": true,
+   "v0TempC": 15,
+   "powderSens": 0
+  },
+  "conditions": {
+   "humidity": 50,
+   "windSpeed": 0,
+   "windFromDeg": 0,
+   "lookAngleDeg": 0,
+   "tempC": 15,
+   "pressureHpa": 1000,
+   "latitudeDeg": -35,
+   "azimuthDeg": 90
+  },
+  "rows": [
+   {
+    "distance": 100,
+    "elevationMrad": -0.008579671938679923,
+    "sideCm": 0.19482207812176983,
+    "velocity": 724.8893713996545,
+    "timeS": 0.13214954875908078
+   },
+   {
+    "distance": 200,
+    "elevationMrad": 0.6942221052865982,
+    "sideCm": 0.7376276906428869,
+    "velocity": 662.9731157396063,
+    "timeS": 0.2764091576532215
+   },
+   {
+    "distance": 300,
+    "elevationMrad": 1.668668123821683,
+    "sideCm": 1.6797936905619968,
+    "velocity": 604.2761349866058,
+    "timeS": 0.43440843404580615
+   },
+   {
+    "distance": 400,
+    "elevationMrad": 2.824875996801558,
+    "sideCm": 3.1171133921379126,
+    "velocity": 548.3631198597019,
+    "timeS": 0.6081274652357236
+   },
+   {
+    "distance": 500,
+    "elevationMrad": 4.169284517824501,
+    "sideCm": 5.18517782751579,
+    "velocity": 494.89689377195316,
+    "timeS": 0.8000830197079715
+   },
+   {
+    "distance": 600,
+    "elevationMrad": 5.732135452208187,
+    "sideCm": 8.070604602872354,
+    "velocity": 443.77840965343404,
+    "timeS": 1.0134706574972774
+   },
+   {
+    "distance": 800,
+    "elevationMrad": 9.71615738547087,
+    "sideCm": 17.402347345164163,
+    "velocity": 350.27699815064926,
+    "timeS": 1.5211977246508128
+   },
+   {
+    "distance": 1000,
+    "elevationMrad": 15.277424522039828,
+    "sideCm": 33.35722000017121,
+    "velocity": 305.1035053113333,
+    "timeS": 2.1426433023802467
    }
   ]
  }
