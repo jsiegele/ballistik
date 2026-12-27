@@ -2,15 +2,19 @@
 
 Was wann geändert wurde, warum, und was noch offen ist. Bedienung und Technik stehen in `README.md`.
 
-## Aktueller Stand (25.12.2026)
+## Aktueller Stand (27.12.2026)
 
-- Version **2.9** auf `main`.
+- Version **2.9.1** auf `main`.
 - Open Source unter GPL-3.0.
 - Web-App fürs iPhone: https://jsiegele.github.io/ballistik-app/ (öffentliches Repo `ballistik-app`, nur die fertigen Dateien).
 - Releases mit APK: https://github.com/jsiegele/ballistik/releases
 - 59 Tests bestehen. Die Bedienung ist nur im Browser geprüft, eine vollständige Prüfung am Handy steht aus.
 
 ## Versionen
+
+### 2.9.1 (27.12.2026)
+- Behoben: Nach dem Bearbeiten eines Felds sprang die Ansicht beim Schieben der Entfernung zu diesem Feld zurück. Der Regler nimmt am Handy den Fokus nicht an, deshalb verlässt die App das Feld jetzt selbst.
+- Behoben: War das Entfernungsfeld aktiv, zeigte es beim Schieben weiter die alte Entfernung. Gerechnet wurde richtig.
 
 ### 2.9 (25.12.2026)
 - Haftungsausschluss beim ersten Start, einmal mit „Verstanden“ zu bestätigen und in den Einstellungen nachlesbar. Auch ganz oben in der README.

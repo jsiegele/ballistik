@@ -55,7 +55,16 @@ function readInput(el) {
   changed();
 }
 
+// Regler, Windrose und am iPhone auch Knöpfe nehmen einem Eingabefeld den Fokus nicht ab. Es bliebe aktiv: Das Handy
+// holt es bei jeder Änderung zurück ins Bild, und syncInputs() würde seinen Inhalt nicht mehr nachführen.
+function leaveField(e) {
+  const field = document.activeElement;
+  if (field.matches('input') && e.target !== field && e.target.closest('label')?.control !== field) field.blur();
+}
+
 export function bindInputs() {
+  document.addEventListener('pointerdown', (e) => { if (e.target.closest('input[type=range], #wind-dial')) leaveField(e); }, true);
+  document.addEventListener('click', leaveField, true);
   for (const el of document.querySelectorAll('[data-bind]')) {
     el.addEventListener('input', () => readInput(el));
     el.addEventListener('blur', syncInputs);
