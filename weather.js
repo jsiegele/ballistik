@@ -1,9 +1,21 @@
 // Wetter am Standort von Open-Meteo (frei, ohne Schlüssel). Wird nur auf Knopfdruck abgerufen.
 
-function currentPosition() {
+const PERMISSION_DENIED = 1;
+
+function locate(options) {
   return new Promise((resolve, reject) => {
-    navigator.geolocation.getCurrentPosition(resolve, reject, { timeout: 15000, maximumAge: 600000 });
+    navigator.geolocation.getCurrentPosition(resolve, reject, { maximumAge: 600000, ...options });
   });
+}
+
+// Zuerst die schnelle Ortung über WLAN und Mobilfunk. Findet sie nichts, etwa im Revier, noch einmal mit GPS.
+async function currentPosition() {
+  try {
+    return await locate({ timeout: 20000 });
+  } catch (error) {
+    if (error.code === PERMISSION_DENIED) throw error;
+    return locate({ timeout: 40000, enableHighAccuracy: true });
+  }
 }
 
 export async function fetchWeather() {
@@ -28,7 +40,7 @@ export async function fetchWeather() {
 }
 
 export function weatherErrorText(error) {
-  if (error.code === 1) return 'Standort nicht freigegeben. Werte bitte von Hand eintragen.';
-  if (error.code === 2 || error.code === 3) return 'Standort nicht gefunden. Werte bitte von Hand eintragen.';
+  if (error.code === PERMISSION_DENIED) return 'Standort nicht freigegeben. Werte bitte von Hand eintragen.';
+  if (error.code === 2 || error.code === 3) return 'Standort nicht gefunden. Versuch es im Freien noch einmal oder trage die Werte von Hand ein.';
   return 'Wetterdienst nicht erreichbar. Werte bitte von Hand eintragen.';
 }

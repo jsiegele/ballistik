@@ -1,7 +1,7 @@
 // Einstieg: Navigation und Neuzeichnen des sichtbaren Bereichs.
 import { solve, stabilityFactor, muzzleVelocity } from './core/ballistics.js';
 import { state, activeProfile, solverConditions, onChange } from './store.js';
-import { $, fmt, bindInputs, syncInputs } from './ui.js';
+import { $, fmt, bindInputs, syncInputs, toast } from './ui.js';
 import { initShot, renderShot, fitDistanceSlider } from './views/shot.js';
 import { initPath, renderPath } from './views/path.js';
 import { initReticle, renderReticle } from './views/reticle.js';
@@ -92,6 +92,13 @@ initCheck();
 initSetup();
 initPicker();
 onChange(render);
+
+function showOffline() { $('offline-badge').hidden = navigator.onLine; }
+showOffline();
+window.addEventListener('online', showOffline);
+window.addEventListener('offline', showOffline);
+$('offline-badge').addEventListener('click', () => toast('Kein Netz. Die App rechnet normal weiter, nur neues Wetter kann sie nicht holen.'));
+
 window.addEventListener('hashchange', navigate);
 window.addEventListener('resize', render);
 document.fonts.ready.then(() => { navigate(); remindBackup(); remindTerms(); });

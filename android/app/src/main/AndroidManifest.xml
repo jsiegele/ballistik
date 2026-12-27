@@ -38,6 +38,8 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Für die Anzeige „Offline“: ohne sie meldet der WebView immer Verbindung -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- Rückkamera für die Winkelmessung (getUserMedia im WebView) -->
     <uses-permission android:name="android.permission.CAMERA" />
     <!-- Standort nur für „Wetter am Standort holen“ -->

@@ -4,13 +4,18 @@ Was wann geändert wurde, warum, und was noch offen ist. Bedienung und Technik s
 
 ## Aktueller Stand (27.12.2026)
 
-- Version **2.9.1** auf `main`.
+- Version **2.9.2** auf `main`.
 - Open Source unter GPL-3.0.
 - Web-App fürs iPhone: https://jsiegele.github.io/ballistik-app/ (öffentliches Repo `ballistik-app`, nur die fertigen Dateien).
 - Releases mit APK: https://github.com/jsiegele/ballistik/releases
-- 59 Tests bestehen. Die Bedienung ist nur im Browser geprüft, eine vollständige Prüfung am Handy steht aus.
+- 62 Tests bestehen. Die Bedienung ist nur im Browser geprüft, eine vollständige Prüfung am Handy steht aus.
 
 ## Versionen
+
+### 2.9.2 (27.12.2026)
+- Anzeige „Offline“ neben dem Profil, wenn das Gerät kein Netz hat. Die Android-App braucht dafür ACCESS_NETWORK_STATE.
+- Wetter: Findet die schnelle Ortung nichts, sucht die App noch einmal mit GPS.
+- Hinweis zur Geschossstabilität ist zwischen Sg 1,0 und 1,3 kein roter Alarm mehr. Kalte, dichte Luft löst ihn auch bei brauchbaren Ladungen aus, die berechnete Höhe ändert er nicht.
 
 ### 2.9.1 (27.12.2026)
 - Behoben: Nach dem Bearbeiten eines Felds sprang die Ansicht beim Schieben der Entfernung zu diesem Feld zurück. Der Regler nimmt am Handy den Fokus nicht an, deshalb verlässt die App das Feld jetzt selbst.
@@ -105,7 +110,8 @@ Der Luftdruck macht viel aus: Bei der .338 ergeben 1013 statt 850 hPa auf 500 m 
 
 - [ ] Offenlegung (Name und Wohnort) für die Web-App klären.
 - [ ] Vor einem kommerziellen Produkt: Open-Meteo klären, der kostenlose Zugang gilt nur für nichtkommerzielle Nutzung.
-- [ ] Am Handy prüfen: Regler, langes Drücken, Kamera, Kompass, Standort, Teilen, Profile nach dem Update.
+- [x] Am Handy bestätigt (27.12.2026): Regler, langes Drücken, Winkel per Kamera, Wetter am Standort, Profile nach dem Update, Start ohne Empfang.
+- [ ] Am Handy noch prüfen: Kompass, Sichern und Exportieren.
 - [ ] Profile am Stand bestätigen, am besten auf 300 m oder weiter.
 - [ ] Beim .338-Vergleichsfall den BC 0,775 mit der Packung vergleichen, er wirkt hoch. Die Geschosslänge ist geschätzt.
 - [ ] Eigenen Signaturschlüssel anlegen und sichern. Die APK ist mit dem Debug-Schlüssel des Macs signiert. Geht er verloren, sind Updates nur noch nach Neuinstallation möglich.

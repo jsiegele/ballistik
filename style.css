@@ -129,3 +129,4 @@ summary { min-height: 48px; padding: 12px 0; cursor: pointer; }
 #terms ul { padding-left: 20px; }
 #terms li { margin: 10px 0; }
 #terms h2 { outline: none; } /* nur Startpunkt zum Lesen, sonst springt der Browser zum Knopf ans Ende */
+#offline-badge { flex: none; padding: 4px 12px; font-size: 15px; background: var(--bad-bg); color: var(--bad); border-color: var(--bad); }

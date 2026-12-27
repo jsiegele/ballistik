@@ -5,7 +5,7 @@ import { $, fmt, angleText, windText, clockText, compassText, toast } from '../u
 import { openAngleCamera } from '../angle-camera.js';
 import { renderCheckStatus } from './check.js';
 import { basisHtml } from './basis.js';
-import { stabilityIsKnown } from './rifles.js';
+import { stabilityIsKnown, twistText } from './rifles.js';
 import { fetchWeather, weatherErrorText } from '../weather.js';
 
 const TRANSONIC_MACH = 1.2;
@@ -51,11 +51,15 @@ function correctionHtml({ axis, title, clicks, mrad, words, cmText, perRev }) {
 
 function warnings(row, profile, stability) {
   const list = [];
+  const known = stabilityIsKnown(profile);
   if (profile.minEnergyJ > 0 && row.energyJ < profile.minEnergyJ) list.push(`Energie unter deiner Mindestenergie von ${fmt(profile.minEnergyJ, 0)} J.`);
   if (!profile.clickKnown) list.push('Der Klickwert deines Glases ist nicht eingetragen. Die Klicks gelten für 1 cm auf 100 m.');
   if (row.mach < TRANSONIC_MACH) list.push('Geschoss ist hier nahe oder unter Schallgeschwindigkeit. Die Rechnung wird ungenau.');
-  if (stability < 1.3 && stabilityIsKnown(profile)) list.push(`Geschoss knapp stabilisiert (Sg ${fmt(stability, 2)}). Drall und Geschosslänge prüfen.`);
-  return list.map((text) => `<p class="notice bad">${text}</p>`).join('');
+  if (known && stability < 1) list.push(`Geschoss instabil (Sg ${fmt(stability, 2)}). Drall und Geschosslänge prüfen.`);
+  const html = list.map((text) => `<p class="notice bad">${text}</p>`).join('');
+  // Kalte, dichte Luft drückt die Stabilität auch bei brauchbaren Ladungen unter 1,3. Das ist ein Hinweis, kein Alarm.
+  if (!known || stability < 1 || stability >= 1.3) return html;
+  return `${html}<p class="notice">Geschoss bei dieser Luft knapp stabil (Sg ${fmt(stability, 2)}). Stimmt der Drall ${twistText(profile.twistMm)}? Die berechnete Höhe ändert er nicht.</p>`;
 }
 
 // Alles hier steht über dem Entfernungsregler und muss beim Ziehen gleich hoch bleiben, sonst rutscht er unter
@@ -189,7 +193,7 @@ function initDistanceSlider() {
 async function loadWeather() {
   const button = $('load-weather');
   button.disabled = true;
-  button.textContent = 'Wetter wird geholt …';
+  button.textContent = 'Dauert bis zu 1 Minute …';
   try {
     const weather = await fetchWeather();
     state.weather = weather;
