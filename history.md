@@ -4,13 +4,17 @@ Was wann geändert wurde, warum, und was noch offen ist. Bedienung und Technik s
 
 ## Aktueller Stand (27.12.2026)
 
-- Version **2.9.2** auf `main`.
+- Version **2.9.3** auf `main`.
 - Open Source unter GPL-3.0.
 - Web-App fürs iPhone: https://jsiegele.github.io/ballistik-app/ (öffentliches Repo `ballistik-app`, nur die fertigen Dateien).
 - Releases mit APK: https://github.com/jsiegele/ballistik/releases
 - 62 Tests bestehen. Die Bedienung ist nur im Browser geprüft, eine vollständige Prüfung am Handy steht aus.
 
 ## Versionen
+
+### 2.9.3 (27.12.2026)
+- Behoben (Android-App): Mit aktivem VPN, etwa Tailscale, blieb die Anzeige „Offline“ im Flugmodus aus, weil der Browser das VPN als Netz zählt. Die App fragt jetzt Android direkt nach WLAN und Mobilfunk (`NetworkStatusPlugin`). In der Web-App bleibt diese Lücke.
+- Mit und ohne VPN im Android-Emulator geprüft (AVD `ballistik`, Android 15).
 
 ### 2.9.2 (27.12.2026)
 - Anzeige „Offline“ neben dem Profil, wenn das Gerät kein Netz hat. Die Android-App braucht dafür ACCESS_NETWORK_STATE.
