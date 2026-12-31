@@ -42,6 +42,9 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- Rückkamera für die Winkelmessung (getUserMedia im WebView) -->
     <uses-permission android:name="android.permission.CAMERA" />
+    <!-- Bluetooth nur zum Ballistik-Dial, nicht zur Ortung -->
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
     <!-- Standort nur für „Wetter am Standort holen“ -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />

@@ -31,6 +31,7 @@ Gestaltung, Code und Daten eigenständig. Läuft offline im Browser und lässt s
 - **Rechenweg sichtbar**: Unter den Klicks steht, mit welchen Werten gerechnet wurde (Entfernung, Winkel, Wind, Luft, Einschuss, V0, BC, Klickwert). Der Luftdruck kommt vom Einschießen aus dem Profil, bis man das Wetter holt oder ihn selbst eingibt.
 - **Profilauswahl** über die Kopfzeile: auswählen, OK. Langes Drücken auf ein Profil zeigt alle Werte.
 - **Speichern**: Profiländerungen gelten erst nach „Speichern“. Das Geschossgewicht geht in Gramm oder Grain.
+- **Ballistik-Dial** (nur Android, freiwillig): Profile per Bluetooth an den selbst gebauten Klick-Rechner schicken und seine Anzeige mitlesen, siehe unten.
 - **Einstellungen**: Tag/Nacht/Rotlicht, m/s oder km/h, mm und m/s oder Zoll und fps, Sicherung als Datei.
 
 ## Aufbau
@@ -45,11 +46,12 @@ Gestaltung, Code und Daten eigenständig. Läuft offline im Browser und lässt s
 | `ui.js` | Zahlenformat, Einheiten, Bindung der Eingabefelder (`data-bind`) |
 | `views/` | je Bereich eine Datei, dazu Diagramm und Schusskarte |
 | `weather.js`, `share.js`, `angle-camera.js` | Wetterabruf, Teilen/Download, Kamera-Messung |
+| `dial-link.js`, `core/dial.js` | Bluetooth-Verbindung und Datenformat des Ballistik-Dial |
 | `loads.js` | Munitionsliste |
 | `sw.js`, `manifest.webmanifest` | Offline-Betrieb und Installation |
 | `test/`, `tools/make_reference.py` | Unit-Tests und Erzeugung der Referenzwerte (py_ballisticcalc) |
 
-Im Browser keine Abhängigkeiten und kein Build-Schritt. Die APK nutzt Capacitor mit den Plugins Share und Filesystem.
+Im Browser keine Abhängigkeiten und kein Build-Schritt. Die APK nutzt Capacitor mit den Plugins Share, Filesystem und Bluetooth LE.
 
 ## Starten
 
@@ -89,6 +91,19 @@ Nach Änderungen an den Web-Dateien einfach `npm run build:apk` erneut. Die Kame
 
 Die APKs unter [Releases](https://github.com/jsiegele/ballistik/releases) (ab 2.8, älteren fehlten die Lizenztexte) sind Testversionen: mit einem Debug-Schlüssel signiert und
 noch nicht auf einem echten Handy geprüft. Nicht ohne eigenes Kontrollschießen verwenden.
+
+## Ballistik-Dial
+
+Der Ballistik-Dial ist ein eigenes Projekt: ein Klick-Rechner mit Touch-Ring auf dem Board Waveshare ESP32-S3-Touch-AMOLED-1.43.
+Sein Quellcode (`ballistik-dial`) ist derzeit nicht öffentlich.
+Er rechnet mit demselben Kern wie die App, beschränkt auf die Höhe ohne Wind. App und Dial laufen unabhängig voneinander.
+
+Unter Einstellungen → „Mit dem Dial verbinden“, vorher am Dial im Menü „Handy“ auf „an“ stellen und die Verbindung dort bestätigen:
+
+- **Profile übertragen**: Die angehakten Profile ersetzen alle am Dial (höchstens acht). Er schickt sie zurück, und die App vergleicht jeden Wert.
+- **Liveansicht**: zeigt die Anzeige des Dial und rechnet sie nach. Weicht das Ergebnis ab, warnt die App.
+
+Nur in der Android-App: Safari kann kein Bluetooth. Die Bluetooth-Erlaubnis fragt die App erst beim Verbinden ab.
 
 ## Winkelmessung per Kamera
 
@@ -140,7 +155,7 @@ Der Rechenkern ist selbst geschrieben, baut aber auf der Arbeit anderer auf:
 - Don Miller: Formel für die Geschossstabilität.
 - US Army Ballistic Research Laboratory (BRL): Widerstandstabellen G1 und G7.
 - [Open-Meteo](https://open-meteo.com/): Wetterdaten, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Der kostenlose Zugang gilt nur für nichtkommerzielle Nutzung.
-- [Capacitor](https://capacitorjs.com/) (MIT), AndroidX, Kotlin und Apache Cordova (Apache-2.0) in der Android-App.
+- [Capacitor](https://capacitorjs.com/) und [Bluetooth LE für Capacitor](https://github.com/capacitor-community/bluetooth-le) (MIT), AndroidX, Kotlin und Apache Cordova (Apache-2.0) in der Android-App.
 - [Barlow](https://github.com/jpt/barlow) (SIL Open Font License).
 
 Munitions- und Waffendaten stammen von den Herstellern und der C.I.P., die Quelle steht bei jedem Eintrag in `loads.js` und `rifles.js`.

@@ -1,16 +1,17 @@
 {
   "name": "ballistik",
-  "version": "2.9.3",
+  "version": "2.10.0",
   "private": true,
   "license": "GPL-3.0-only",
   "type": "module",
   "scripts": {
     "test": "node --test test/*.test.mjs",
-    "build:web": "rm -rf dist && mkdir dist && cp -R index.html *.css app.js store.js ui.js share.js weather.js loads.js rifles.js angle-camera.js sw.js manifest.webmanifest licenses.txt icon* core views fonts dist/",
+    "build:web": "rm -rf dist && mkdir dist && cp -R index.html *.css app.js store.js ui.js share.js weather.js loads.js rifles.js angle-camera.js dial-link.js sw.js manifest.webmanifest licenses.txt icon* core views fonts dist/",
     "publish:web": "npm test && npm run build:web && sh tools/publish-web.sh",
     "build:apk": "npm run build:web && npx cap sync android && cd android && ./gradlew assembleDebug"
   },
   "dependencies": {
+    "@capacitor-community/bluetooth-le": "8.4.0",
     "@capacitor/android": "8.5.3",
     "@capacitor/core": "8.5.3",
     "@capacitor/filesystem": "8.1.7",

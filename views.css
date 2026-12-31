@@ -181,3 +181,17 @@ body:has(#view-profiles:not([hidden])) #toast { bottom: calc(164px + var(--botto
 .angle-buttons { position: absolute; left: 16px; right: 16px; bottom: calc(16px + var(--bottom)); display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .angle-buttons button { font-size: 20px; min-height: 60px; background: #232d28; color: #fff; border: 0; }
 .angle-buttons [data-action=take] { background: #fff; color: #000; }
+
+/* Liveansicht des Dial: schwarz wie das Gerät, unabhängig von der Darstellung */
+#dial-face { width: min(100%, 340px); aspect-ratio: 1; margin: 12px auto; border-radius: 50%; border: 26px solid #26302a; background: #000; color: #9fb0a5;
+  display: grid; justify-items: center; align-content: center; line-height: 1.15; font-variant-numeric: tabular-nums; }
+#dial-face em { font-style: normal; font-weight: 600; background: #fff; color: #000; border-radius: 8px; padding: 1px 10px; }
+#dial-face i { font-style: normal; font-size: 32px; font-weight: 600; color: #fff; }
+#dial-face b { font-size: 84px; line-height: .95; color: #f2b544; }
+#dial-face strong { font-size: 22px; color: #f2b544; }
+#dial-face.stale { opacity: .4; }
+[data-theme=red] #dial-face, [data-theme=red] #dial-face :is(i, b, strong) { color: var(--text); border-color: var(--line); }
+[data-theme=red] #dial-face em { background: var(--text); }
+#dial-profiles > button { width: 100%; margin-top: 8px; }
+#dial-list label { padding: 6px 0; border-bottom: 1px solid var(--line); line-height: 1.2; }
+#open-dial { width: 100%; }

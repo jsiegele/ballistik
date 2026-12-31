@@ -2,15 +2,21 @@
 
 Was wann geändert wurde, warum, und was noch offen ist. Bedienung und Technik stehen in `README.md`.
 
-## Aktueller Stand (27.12.2026)
+## Aktueller Stand (31.12.2026)
 
-- Version **2.9.3** auf `main`.
+- Version **2.10.0** auf `main`.
 - Open Source unter GPL-3.0.
 - Web-App fürs iPhone: https://jsiegele.github.io/ballistik-app/ (öffentliches Repo `ballistik-app`, nur die fertigen Dateien).
 - Releases mit APK: https://github.com/jsiegele/ballistik/releases
-- 62 Tests bestehen. Die Bedienung ist nur im Browser geprüft, eine vollständige Prüfung am Handy steht aus.
+- 67 Tests bestehen. Die Bedienung ist nur im Browser geprüft, eine vollständige Prüfung am Handy steht aus.
 
 ## Versionen
+
+### 2.10.0 (31.12.2026)
+- Neu (Android-App): Verbindung zum Ballistik-Dial, einem selbst gebauten Klick-Rechner. Profile per Bluetooth übertragen und seine Anzeige live mitlesen, mit Gegenprobe durch den Rechenkern der App.
+- Bewusst kein laufender Abgleich von Entfernung, Winkel oder Luft: App und Dial bleiben unabhängig. Ohne Dial ändert sich nichts.
+- Neue Berechtigungen für Bluetooth, abgefragt erst beim Verbinden. In der Web-App ist der Bereich ausgeblendet, weil Safari kein Bluetooth kann.
+- Liveansicht am echten Handy erprobt. Das Übertragen ist gegen den echten Dial geprüft, aber vom Mac aus und noch nicht vom Handy.
 
 ### 2.9.3 (27.12.2026)
 - Behoben (Android-App): Mit aktivem VPN, etwa Tailscale, blieb die Anzeige „Offline“ im Flugmodus aus, weil der Browser das VPN als Netz zählt. Die App fragt jetzt Android direkt nach WLAN und Mobilfunk (`NetworkStatusPlugin`). In der Web-App bleibt diese Lücke.

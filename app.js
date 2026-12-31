@@ -17,6 +17,7 @@ import { initSettings, applySettings } from './views/settings.js';
 import { initAbout } from './views/about.js';
 import { initTerms, remindTerms } from './views/terms.js';
 import { initOffline } from './views/offline.js';
+import { initDial } from './views/dial.js';
 
 const VIEWS = { shot: renderShot, path: renderPath, reticle: renderReticle, range: renderRange, profiles: renderProfiles };
 
@@ -88,6 +89,7 @@ initSettings();
 initAbout();
 initTerms();
 initOffline();
+initDial();
 initSimple();
 initBackup();
 initCheck();
