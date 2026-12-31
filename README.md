@@ -94,8 +94,7 @@ noch nicht auf einem echten Handy geprüft. Nicht ohne eigenes Kontrollschießen
 
 ## Ballistik-Dial
 
-Der Ballistik-Dial ist ein eigenes Projekt: ein Klick-Rechner mit Touch-Ring auf dem Board Waveshare ESP32-S3-Touch-AMOLED-1.43.
-Sein Quellcode (`ballistik-dial`) ist derzeit nicht öffentlich.
+Der [Ballistik-Dial](https://github.com/jsiegele/ballistik-dial) ist ein eigenes Projekt: ein Klick-Rechner mit Touch-Ring auf dem Board Waveshare ESP32-S3-Touch-AMOLED-1.43.
 Er rechnet mit demselben Kern wie die App, beschränkt auf die Höhe ohne Wind. App und Dial laufen unabhängig voneinander.
 
 Unter Einstellungen → „Mit dem Dial verbinden“, vorher am Dial im Menü „Handy“ auf „an“ stellen und die Verbindung dort bestätigen:
