@@ -4,13 +4,18 @@ Was wann geändert wurde, warum, und was noch offen ist. Bedienung und Technik s
 
 ## Aktueller Stand (31.12.2026)
 
-- Version **2.10.0** auf `main`.
+- Version **2.10.1** auf `main`.
 - Open Source unter GPL-3.0.
 - Web-App fürs iPhone: https://jsiegele.github.io/ballistik-app/ (öffentliches Repo `ballistik-app`, nur die fertigen Dateien).
 - Releases mit APK: https://github.com/jsiegele/ballistik/releases
-- 67 Tests bestehen. Die Bedienung ist nur im Browser geprüft, eine vollständige Prüfung am Handy steht aus.
+- 69 Tests bestehen. Die Bedienung ist nur im Browser geprüft, eine vollständige Prüfung am Handy steht aus.
 
 ## Versionen
+
+### 2.10.1 (31.12.2026)
+- Ballistik-Dial: Die Profilliste zeigt zuerst, was am Dial liegt, mit den abweichenden Werten (Dial → App), danach was es nur in der App gibt.
+- Profile lassen sich einzeln übertragen oder nur am Dial löschen; in der App bleiben sie und können wieder übertragen werden. Anfangs ist nichts angehakt, nicht Angehaktes bleibt unverändert.
+- Verbindung, Übertragen und Löschen am echten Handy mit dem echten Dial erprobt.
 
 ### 2.10.0 (31.12.2026)
 - Neu (Android-App): Verbindung zum Ballistik-Dial, einem selbst gebauten Klick-Rechner. Profile per Bluetooth übertragen und seine Anzeige live mitlesen, mit Gegenprobe durch den Rechenkern der App.

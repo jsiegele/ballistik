@@ -63,27 +63,46 @@ function canCalculate(dialProfile) {
   }
 }
 
-// Auswahlliste fürs Übertragen: erst die Profile der App, dann was es nur am Dial gibt. Angehakt ist, was schon dort liegt.
-export function profileChoices(appProfiles, dialProfiles) {
-  const left = [...dialProfiles];
-  const take = (matches) => { const i = left.findIndex(matches); return i < 0 ? null : left.splice(i, 1)[0]; };
-  const choices = appProfiles.filter((p) => !p.isExample).map((p) => ({ title: p.name, profile: toDialProfile(p) }));
-  for (const choice of choices) choice.stored = take((d) => d.name === choice.profile.name && sameBallistics(d, choice.profile));
-  for (const choice of choices) choice.stored ??= take((d) => sameBallistics(d, choice.profile)) ?? take((d) => d.name === choice.profile.name);
-  return [
-    ...choices.map(({ title, profile, stored }) => {
-      const usable = canCalculate(profile);
-      let note = '';
-      if (!usable) note = 'nicht rechenbar';
-      else if (!stored) note = 'nicht am Dial';
-      else if (!sameBallistics(stored, profile)) note = 'am Dial mit anderen Werten';
-      else if (stored.name !== profile.name) note = `am Dial als „${stored.name}“`;
-      else note = 'am Dial';
-      return { title, profile, note, usable, checked: usable && stored !== null };
-    }),
-    ...left.map((profile) => ({ title: profile.name, profile, note: 'nur am Dial', usable: true, checked: true })),
-  ];
+// Namen der Felder, deren Werte sich unterscheiden
+function changedFields(a, b) {
+  const numbers = Object.keys(ROUNDING).filter((key) => Math.abs(a[key] - b[key]) > ROUNDING[key]);
+  return [...['name', 'model', 'unit'].filter((key) => a[key] !== b[key]), ...numbers];
 }
+
+// Stellt App und Dial gegenüber: erst was am Dial liegt, in seiner Reihenfolge, dann was es nur in der App gibt.
+// stored: Stand am Dial, profile: Stand der App, fields: worin sie sich unterscheiden.
+export function profileChoices(appProfiles, dialProfiles) {
+  const own = appProfiles.filter((p) => !p.isExample).map((p) => ({ title: p.name, profile: toDialProfile(p), stored: null }));
+  for (const choice of own) choice.usable = canCalculate(choice.profile);
+  const open = [...dialProfiles];
+  const match = (same) => {
+    for (const choice of own) {
+      if (!choice.usable || choice.stored) continue;
+      const i = open.findIndex((d) => same(d, choice.profile));
+      if (i >= 0) [choice.stored] = open.splice(i, 1);
+    }
+  };
+  match((d, p) => d.name === p.name && sameBallistics(d, p));
+  match(sameBallistics);
+  match((d, p) => d.name === p.name);
+  const onDial = dialProfiles.map((d) => own.find((choice) => choice.stored === d) ?? { title: d.name, profile: null, stored: d, usable: true });
+  const names = withUniqueNames(onDial.map(({ profile, stored }) => profile ?? stored));
+  onDial.forEach((choice, i) => {
+    if (choice.profile) choice.profile = names[i];
+    choice.fields = choice.profile ? changedFields(choice.stored, choice.profile).map((key) => ({ key, from: choice.stored[key], to: choice.profile[key] })) : [];
+  });
+  return [...onDial, ...own.filter((choice) => !choice.stored).map((choice) => ({ ...choice, fields: [] }))];
+}
+
+export const canSend = ({ stored, usable, fields }) => usable && (!stored || fields.length > 0);
+
+// Neue Liste für den Dial. Was nicht ausgewählt ist, bleibt dort, wie es ist.
+export function listAfterSending(choices, picked) {
+  const send = (choice) => picked.includes(choice) && canSend(choice);
+  return withUniqueNames(choices.filter((choice) => choice.stored || send(choice)).map((choice) => (send(choice) ? choice.profile : choice.stored)));
+}
+
+export const listAfterDeleting = (choices, picked) => choices.filter((choice) => choice.stored && !picked.includes(choice)).map((choice) => choice.stored);
 
 // Der Dial merkt sich die Auswahl nach Namen, deshalb darf keiner doppelt sein.
 export function withUniqueNames(profiles) {

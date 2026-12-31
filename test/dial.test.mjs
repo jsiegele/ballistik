@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { checkDialState, parseMessage, profileChoices, sameBallistics, sameProfiles, toDialProfile, toHex, uploadCommands, withUniqueNames } from '../core/dial.js';
+import { canSend, checkDialState, listAfterDeleting, listAfterSending, parseMessage, profileChoices, sameBallistics, sameProfiles, toDialProfile, toHex, uploadCommands, withUniqueNames } from '../core/dial.js';
 import { newProfile } from '../store.js';
 
 // Ausgaben von test/phone_test.cpp im Projekt des Dial
@@ -35,18 +35,41 @@ test('Dial: Namen passen aufs Display und sind eindeutig', () => {
   assert.ok(names.every((text) => text.length <= 20), names.join());
 });
 
-test('Dial: Auswahlliste erkennt, was schon am Dial liegt', () => {
+test('Dial: Gegenüberstellung zeigt nur, was sich am Dial ändert', () => {
   const stored = parseMessage(toHex(PROFILE)), onlyDial = { ...stored, name: '.338 Lapua', v0: 860 };
-  const changed = { ...magnum, name: '.300 RUM', v0: 975 };
-  const list = profileChoices([{ ...newProfile(), isExample: true }, magnum, changed, { ...magnum, name: 'Neu', v0: 800 }, { ...magnum, name: 'Kaputt', v0: 150, zeroRangeM: 600, bc: 0.03 }],
-    [stored, onlyDial, { ...stored, name: '.300 RUM', v0: 970 }]);
-  assert.deepEqual(list.map(({ title, note, checked }) => [title, note, checked]), [
-    ['Bergbüchse', 'am Dial als „.300 Win Mag“', true],
-    ['.300 RUM', 'am Dial mit anderen Werten', true],
-    ['Neu', 'nicht am Dial', false],
-    ['Kaputt', 'nicht rechenbar', false],
-    ['.338 Lapua', 'nur am Dial', true],
+  const broken = { ...magnum, name: '.338 Lapua', v0: 150, zeroRangeM: 600, bc: 0.03 };
+  const app = [{ ...newProfile(), isExample: true }, { ...magnum, name: 'Neu', v0: 800 }, magnum, { ...magnum, name: '.300 RUM', v0: 975 }, broken];
+  const list = profileChoices(app, [onlyDial, { ...stored, name: '.300 RUM', v0: 970 }, stored]);
+  assert.deepEqual(list.map(({ title, profile, usable, stored: s }) => [title, profile !== null, usable, s !== null]), [
+    ['.338 Lapua', false, true, true], ['.300 RUM', true, true, true], ['Bergbüchse', true, true, true], ['Neu', true, true, false], ['.338 Lapua', true, false, false],
   ]);
+
+  assert.deepEqual(list.map(({ fields }) => fields), [[], [{ key: 'v0', from: 970, to: 975 }], [{ key: 'name', from: '.300 Win Mag', to: 'Bergbüchse' }], [], []]);
+  assert.deepEqual(list.map(canSend), [false, true, true, true, false]);
+});
+
+test('Dial: nur Ausgewähltes wird übertragen oder gelöscht', () => {
+  const stored = parseMessage(toHex(PROFILE)), onlyDial = { ...stored, name: '.338 Lapua', v0: 860 }, rum = { ...stored, name: '.300 RUM', v0: 970 };
+  const app = [{ ...magnum, name: 'Neu', v0: 800 }, { ...magnum, name: '.300 Win Mag' }, { ...magnum, name: '.300 RUM', v0: 975 }];
+  const list = profileChoices(app, [onlyDial, rum, stored]);
+  const brief = (profiles) => profiles.map((p) => [p.name, p.v0]);
+  const [lapua, changed, same, added] = list;
+  assert.deepEqual(brief(listAfterSending(list, [])), [['.338 Lapua', 860], ['.300 RUM', 970], ['.300 Win Mag', 960]]);
+  assert.deepEqual(brief(listAfterSending(list, [added])), [['.338 Lapua', 860], ['.300 RUM', 970], ['.300 Win Mag', 960], ['Neu', 800]]);
+  assert.deepEqual(brief(listAfterSending(list, [lapua, changed, same])), [['.338 Lapua', 860], ['.300 RUM', 975], ['.300 Win Mag', 960]]);
+
+  const left = listAfterDeleting(list, [same, added]);
+  assert.deepEqual(brief(left), [['.338 Lapua', 860], ['.300 RUM', 970]]);
+  const offered = profileChoices(app, left).find(({ title }) => title === '.300 Win Mag');
+  assert.ok(offered.stored === null && canSend(offered), 'Gelöschtes lässt sich wieder übertragen');
+});
+
+test('Dial: nach dem Übertragen gibt es nichts mehr zu ändern, auch bei gleichen Namen', () => {
+  const app = [magnum, { ...magnum, v0: 900 }, { ...magnum, v0: 850 }];
+  const list = profileChoices(app, [parseMessage(toHex(PROFILE))]);
+  const again = profileChoices(app, listAfterSending(list, list));
+  assert.equal(again.length, 3);
+  assert.ok(!again.some(canSend));
 });
 
 test('Dial: Rückmeldung wird Wert für Wert verglichen', () => {

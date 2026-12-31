@@ -99,7 +99,7 @@ Er rechnet mit demselben Kern wie die App, beschränkt auf die Höhe ohne Wind. 
 
 Unter Einstellungen → „Mit dem Dial verbinden“, vorher am Dial im Menü „Handy“ auf „an“ stellen und die Verbindung dort bestätigen:
 
-- **Profile übertragen**: Die angehakten Profile ersetzen alle am Dial (höchstens acht). Er schickt sie zurück, und die App vergleicht jeden Wert.
+- **Profile übertragen**: Die Liste stellt App und Dial gegenüber und zeigt bei Abweichungen beide Werte. Angehakte Profile lassen sich übertragen oder am Dial löschen, alles andere bleibt unverändert. Am Dial haben acht Profile Platz, eines muss bleiben. Löschen am Dial ändert nichts in der App. Er schickt sie zurück, und die App vergleicht jeden Wert.
 - **Liveansicht**: zeigt die Anzeige des Dial und rechnet sie nach. Weicht das Ergebnis ab, warnt die App.
 
 Nur in der Android-App: Safari kann kein Bluetooth. Die Bluetooth-Erlaubnis fragt die App erst beim Verbinden ab.
